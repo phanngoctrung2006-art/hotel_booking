@@ -29,16 +29,16 @@
         <mxCell id="9" value="&lt;b&gt;Frontend&lt;/b&gt;&lt;br&gt;Next.js · giao diện&lt;br&gt;TCP 3000" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#237A57;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="75" y="430" width="290" height="112" />
         </mxCell>
-        <mxCell id="10" value="&lt;b&gt;User Service&lt;/b&gt;&lt;br&gt;JWT / RBAC / Google OIDC / OTP&lt;br&gt;TCP 8080" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#237A57;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+        <mxCell id="10" value="&lt;b&gt;User Service&lt;/b&gt;&lt;br&gt;JWT / RBAC / Google OIDC / OTP&lt;br&gt;TCP 8081" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#237A57;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="395" y="430" width="290" height="112" />
         </mxCell>
-        <mxCell id="11" value="&lt;b&gt;Room Service&lt;/b&gt;&lt;br&gt;Tìm/lọc, ảnh, giữ phòng&lt;br&gt;TCP 8081" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#237A57;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+        <mxCell id="11" value="&lt;b&gt;Room Service&lt;/b&gt;&lt;br&gt;Tìm/lọc, ảnh, giữ phòng&lt;br&gt;TCP 8082" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#237A57;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="715" y="430" width="290" height="112" />
         </mxCell>
-        <mxCell id="12" value="&lt;b&gt;Booking Service&lt;/b&gt;&lt;br&gt;Đặt / hủy / đổi ngày / lưu trú&lt;br&gt;TCP 8082" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#237A57;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+        <mxCell id="12" value="&lt;b&gt;Booking Service&lt;/b&gt;&lt;br&gt;Đặt / hủy / đổi ngày / lưu trú&lt;br&gt;TCP 8083" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#237A57;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="1035" y="430" width="290" height="112" />
         </mxCell>
-        <mxCell id="13" value="&lt;b&gt;Notification Service&lt;/b&gt;&lt;br&gt;Thông báo web + email&lt;br&gt;TCP 8083" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#237A57;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+        <mxCell id="13" value="&lt;b&gt;Notification Service&lt;/b&gt;&lt;br&gt;Thông báo web + email&lt;br&gt;SQS Worker (chưa mở port ALB ở W1)" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#237A57;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="1355" y="430" width="290" height="112" />
         </mxCell>
         <mxCell id="14" value="/* (mặc định)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=12;fontColor=#7950A3;labelBackgroundColor=#FFFFFF;strokeColor=#7950A3;strokeWidth=1.6;endArrow=block;endFill=1;dashed=0;entryX=0.5;entryY=0;" edge="1" parent="1" source="6" target="9">
@@ -53,7 +53,7 @@
         <mxCell id="17" value="/api/bookings/*" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=12;fontColor=#7950A3;labelBackgroundColor=#FFFFFF;strokeColor=#7950A3;strokeWidth=1.6;endArrow=block;endFill=1;dashed=0;entryX=0.5;entryY=0;" edge="1" parent="1" source="6" target="12">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="18" value="/api/notifications/*" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=12;fontColor=#7950A3;labelBackgroundColor=#FFFFFF;strokeColor=#7950A3;strokeWidth=1.6;endArrow=block;endFill=1;dashed=0;entryX=0.5;entryY=0;" edge="1" parent="1" source="6" target="13">
+        <mxCell id="18" value="/api/notifications/* (mở ở W2 nếu cần)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=12;fontColor=#7950A3;labelBackgroundColor=#FFFFFF;strokeColor=#7950A3;strokeWidth=1.6;endArrow=block;endFill=1;dashed=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="6" target="13">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
         <mxCell id="19" value="REST nội bộ: giữ / xác nhận / giải phóng / đổi lịch" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=12;fontColor=#2563A6;labelBackgroundColor=#FFFFFF;strokeColor=#2563A6;strokeWidth=1.6;endArrow=block;endFill=1;dashed=0;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" edge="1" parent="1" source="12" target="11">

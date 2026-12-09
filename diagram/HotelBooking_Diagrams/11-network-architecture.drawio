@@ -1,117 +1,138 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net" version="24.7.17" compressed="false">
   <diagram id="11-network-architecture" name="11  |  Network Architecture Diagram">
-    <mxGraphModel dx="1420" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1720" pageHeight="1290" math="0" shadow="0" background="#FFFFFF">
+    <mxGraphModel dx="1420" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1720" pageHeight="1520" math="0" shadow="0" background="#FFFFFF">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="2" value="11  |  Network Architecture Diagram" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=29;fontColor=#17365D;fontStyle=1;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="35" y="22" width="1650" height="42" />
         </mxCell>
-        <mxCell id="3" value="Phương án Learner Lab tiết kiệm • 4 subnet, 2 AZ • Fargate Public IP, RDS riêng tư, không NAT Gateway" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;fontColor=#526579;fontStyle=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+        <mxCell id="3" value="Cấu hình CloudFormation Tuần 1 • 6 subnet (3 tầng), 2 AZ • Public (ALB), App Private + Gateway Endpoints, DB Private (RDS)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;fontColor=#526579;fontStyle=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="35" y="68" width="1650" height="28" />
         </mxCell>
         <mxCell id="4" value="" style="fillColor=#CBD5E1;strokeColor=none;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="35" y="105" width="1650" height="3" />
         </mxCell>
         <mxCell id="5" value="Internet / Người dùng" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#526579;fillColor=#F1F5F9;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="710" y="135" width="300" height="58" />
+          <mxGeometry as="geometry" x="710" y="130" width="300" height="58" />
         </mxCell>
         <mxCell id="6" value="VPC hotel-vpc  •  10.0.0.0/16  •  us-east-1" style="rounded=1;arcSize=6;strokeColor=#237A57;strokeWidth=1.5;dashed=1;fillColor=#F6FBF7;verticalAlign=top;align=left;spacingTop=9;spacingLeft=12;fontStyle=1;fontSize=15;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="55" y="235" width="1610" height="650" />
+          <mxGeometry as="geometry" x="55" y="230" width="1610" height="880" />
         </mxCell>
         <mxCell id="7" value="Internet Gateway&lt;br&gt;hotel-igw" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#7950A3;fillColor=#F5F0FF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="710" y="210" width="300" height="58" />
+          <mxGeometry as="geometry" x="710" y="205" width="300" height="56" />
         </mxCell>
         <mxCell id="8" value="HTTP(S)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=12;fontColor=#526579;labelBackgroundColor=#FFFFFF;strokeColor=#526579;strokeWidth=1.6;endArrow=block;endFill=1;dashed=0;" edge="1" parent="1" source="5" target="7">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
         <mxCell id="9" value="Availability Zone A" style="rounded=1;arcSize=6;strokeColor=#526579;strokeWidth=1.5;dashed=1;fillColor=#FFFFFF;verticalAlign=top;align=left;spacingTop=9;spacingLeft=12;fontStyle=1;fontSize=15;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="90" y="320" width="740" height="520" />
+          <mxGeometry as="geometry" x="90" y="310" width="740" height="760" />
         </mxCell>
         <mxCell id="10" value="Availability Zone B" style="rounded=1;arcSize=6;strokeColor=#526579;strokeWidth=1.5;dashed=1;fillColor=#FFFFFF;verticalAlign=top;align=left;spacingTop=9;spacingLeft=12;fontStyle=1;fontSize=15;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="890" y="320" width="740" height="520" />
+          <mxGeometry as="geometry" x="890" y="310" width="740" height="760" />
         </mxCell>
-        <mxCell id="11" value="Public Subnet A · 10.0.1.0/24" style="rounded=1;arcSize=6;strokeColor=#237A57;strokeWidth=1.5;dashed=1;fillColor=#EFFAF3;verticalAlign=top;align=left;spacingTop=9;spacingLeft=12;fontStyle=1;fontSize=15;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="110" y="365" width="700" height="275" />
+        <mxCell id="11" value="Public Subnet A (hotel-public-a) · 10.0.0.0/24" style="rounded=1;arcSize=6;strokeColor=#237A57;strokeWidth=1.5;dashed=1;fillColor=#EFFAF3;verticalAlign=top;align=left;spacingTop=9;spacingLeft=12;fontStyle=1;fontSize=15;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="110" y="355" width="700" height="140" />
         </mxCell>
-        <mxCell id="12" value="Private DB Subnet A · 10.0.11.0/24" style="rounded=1;arcSize=6;strokeColor=#2563A6;strokeWidth=1.5;dashed=1;fillColor=#EFF6FF;verticalAlign=top;align=left;spacingTop=9;spacingLeft=12;fontStyle=1;fontSize=15;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="110" y="680" width="700" height="135" />
+        <mxCell id="13" value="ALB node&lt;br&gt;hotel-alb-sg · HTTP 80 / HTTPS 443" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#7950A3;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="260" y="405" width="400" height="65" />
         </mxCell>
-        <mxCell id="13" value="ALB node&lt;br&gt;sg-alb · HTTP 80" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#7950A3;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="135" y="405" width="210" height="65" />
+        <mxCell id="101" value="App Private Subnet A (hotel-app-private-a) · 10.0.2.0/24" style="rounded=1;arcSize=6;strokeColor=#B86B21;strokeWidth=1.5;dashed=1;fillColor=#FFF8EF;verticalAlign=top;align=left;spacingTop=9;spacingLeft=12;fontStyle=1;fontSize=15;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="110" y="545" width="700" height="320" />
         </mxCell>
-        <mxCell id="14" value="ECS Fargate Tasks&lt;br&gt;ENI + Public IPv4" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#B86B21;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="390" y="405" width="370" height="65" />
+        <mxCell id="14" value="ECS Fargate Tasks (hotel-cluster)&lt;br&gt;Triển khai trong App Private Subnet" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#B86B21;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="210" y="595" width="500" height="65" />
         </mxCell>
-        <mxCell id="15" value="Frontend :3000 | User :8080 | Room :8081&lt;br&gt;Booking :8082 | Notification :8083" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=14;fontColor=#526579;fontStyle=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="375" y="485" width="400" height="75" />
+        <mxCell id="15" value="Frontend :3000 (hotel-frontend-sg) | User :8081 (hotel-user-sg)&lt;br&gt;Room :8082 (hotel-room-sg) | Booking :8083 (hotel-booking-sg)&lt;br&gt;Notification (hotel-notification-sg)" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=13;fontColor=#526579;fontStyle=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="135" y="675" width="650" height="85" />
         </mxCell>
-        <mxCell id="16" value="Inbound chỉ từ sg-alb (REST nội bộ theo SG).&lt;br&gt;Outbound qua IGW; AWS API qua HTTPS 443." style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=13;fontColor=#526579;fontStyle=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="135" y="570" width="650" height="52" />
+        <mxCell id="16" value="Inbound chỉ từ hotel-alb-sg (và Booking → Room :8082).&lt;br&gt;Truy cập S3 &amp; DynamoDB qua VPC Gateway Endpoints." style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=13;fontColor=#526579;fontStyle=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="135" y="775" width="650" height="65" />
         </mxCell>
-        <mxCell id="17" value="DB subnet group • RDS không Public IP" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=14;fontColor=#2563A6;fontStyle=1;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="130" y="745" width="650" height="35" />
+        <mxCell id="12" value="DB Private Subnet A (hotel-db-private-a) · 10.0.4.0/24" style="rounded=1;arcSize=6;strokeColor=#2563A6;strokeWidth=1.5;dashed=1;fillColor=#EFF6FF;verticalAlign=top;align=left;spacingTop=9;spacingLeft=12;fontStyle=1;fontSize=15;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="110" y="915" width="700" height="130" />
         </mxCell>
-        <mxCell id="18" value="Public Subnet B · 10.0.2.0/24" style="rounded=1;arcSize=6;strokeColor=#237A57;strokeWidth=1.5;dashed=1;fillColor=#EFFAF3;verticalAlign=top;align=left;spacingTop=9;spacingLeft=12;fontStyle=1;fontSize=15;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="910" y="365" width="700" height="275" />
+        <mxCell id="17" value="hotel-db-subnet-group • RDS không Public IP" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=14;fontColor=#2563A6;fontStyle=1;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="130" y="975" width="650" height="40" />
         </mxCell>
-        <mxCell id="19" value="Private DB Subnet B · 10.0.12.0/24" style="rounded=1;arcSize=6;strokeColor=#2563A6;strokeWidth=1.5;dashed=1;fillColor=#EFF6FF;verticalAlign=top;align=left;spacingTop=9;spacingLeft=12;fontStyle=1;fontSize=15;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="910" y="680" width="700" height="135" />
+        <mxCell id="18" value="Public Subnet B (hotel-public-b) · 10.0.1.0/24" style="rounded=1;arcSize=6;strokeColor=#237A57;strokeWidth=1.5;dashed=1;fillColor=#EFFAF3;verticalAlign=top;align=left;spacingTop=9;spacingLeft=12;fontStyle=1;fontSize=15;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="910" y="355" width="700" height="140" />
         </mxCell>
-        <mxCell id="20" value="ALB node&lt;br&gt;sg-alb · HTTP 80" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#7950A3;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="935" y="405" width="210" height="65" />
+        <mxCell id="20" value="ALB node&lt;br&gt;hotel-alb-sg · HTTP 80 / HTTPS 443" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#7950A3;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1060" y="405" width="400" height="65" />
         </mxCell>
-        <mxCell id="21" value="ECS Fargate Tasks&lt;br&gt;ENI + Public IPv4" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#B86B21;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="1190" y="405" width="370" height="65" />
+        <mxCell id="102" value="App Private Subnet B (hotel-app-private-b) · 10.0.3.0/24" style="rounded=1;arcSize=6;strokeColor=#B86B21;strokeWidth=1.5;dashed=1;fillColor=#FFF8EF;verticalAlign=top;align=left;spacingTop=9;spacingLeft=12;fontStyle=1;fontSize=15;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="910" y="545" width="700" height="320" />
         </mxCell>
-        <mxCell id="22" value="Frontend :3000 | User :8080 | Room :8081&lt;br&gt;Booking :8082 | Notification :8083" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=14;fontColor=#526579;fontStyle=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="1175" y="485" width="400" height="75" />
+        <mxCell id="21" value="ECS Fargate Tasks (hotel-cluster)&lt;br&gt;Triển khai trong App Private Subnet" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#B86B21;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1010" y="595" width="500" height="65" />
         </mxCell>
-        <mxCell id="23" value="Inbound chỉ từ sg-alb (REST nội bộ theo SG).&lt;br&gt;Outbound qua IGW; AWS API qua HTTPS 443." style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=13;fontColor=#526579;fontStyle=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="935" y="570" width="650" height="52" />
+        <mxCell id="22" value="Frontend :3000 (hotel-frontend-sg) | User :8081 (hotel-user-sg)&lt;br&gt;Room :8082 (hotel-room-sg) | Booking :8083 (hotel-booking-sg)&lt;br&gt;Notification (hotel-notification-sg)" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=13;fontColor=#526579;fontStyle=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="935" y="675" width="650" height="85" />
         </mxCell>
-        <mxCell id="24" value="DB subnet group • RDS không Public IP" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=14;fontColor=#2563A6;fontStyle=1;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="930" y="745" width="650" height="35" />
+        <mxCell id="23" value="Inbound chỉ từ hotel-alb-sg (và Booking → Room :8082).&lt;br&gt;Truy cập S3 &amp; DynamoDB qua VPC Gateway Endpoints." style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=13;fontColor=#526579;fontStyle=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="935" y="775" width="650" height="65" />
         </mxCell>
-        <mxCell id="25" value="&lt;b&gt;Public Route Table&lt;/b&gt;&lt;br&gt;10.0.0.0/16 → local&lt;br&gt;0.0.0.0/0 → IGW" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#237A57;fillColor=#F3FAF6;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="75" y="920" width="470" height="105" />
+        <mxCell id="19" value="DB Private Subnet B (hotel-db-private-b) · 10.0.5.0/24" style="rounded=1;arcSize=6;strokeColor=#2563A6;strokeWidth=1.5;dashed=1;fillColor=#EFF6FF;verticalAlign=top;align=left;spacingTop=9;spacingLeft=12;fontStyle=1;fontSize=15;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="910" y="915" width="700" height="130" />
         </mxCell>
-        <mxCell id="26" value="&lt;b&gt;Private Route Table&lt;/b&gt;&lt;br&gt;10.0.0.0/16 → local&lt;br&gt;Không có default route Internet" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#2563A6;fillColor=#F0F6FF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="625" y="920" width="470" height="105" />
+        <mxCell id="24" value="hotel-db-subnet-group • RDS không Public IP" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=14;fontColor=#2563A6;fontStyle=1;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="930" y="975" width="650" height="40" />
         </mxCell>
-        <mxCell id="27" value="&lt;b&gt;Security Group RDS&lt;/b&gt;&lt;br&gt;TCP 3306 từ sg-user, sg-room, sg-booking&lt;br&gt;Không mở MySQL ra Internet" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#2563A6;fillColor=#F0F6FF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="1175" y="920" width="470" height="105" />
+        <mxCell id="25" value="&lt;b&gt;Public Route Table (hotel-public-rt)&lt;/b&gt;&lt;br&gt;10.0.0.0/16 → local&lt;br&gt;0.0.0.0/0 → hotel-igw" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#237A57;fillColor=#F3FAF6;fontSize=14;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="55" y="1140" width="385" height="115" />
+        </mxCell>
+        <mxCell id="105" value="&lt;b&gt;App Route Table (hotel-app-rt)&lt;/b&gt;&lt;br&gt;10.0.0.0/16 → local&lt;br&gt;Gateway Endpoints → S3 &amp; DynamoDB" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#B86B21;fillColor=#FFF8EF;fontSize=14;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="463" y="1140" width="385" height="115" />
+        </mxCell>
+        <mxCell id="26" value="&lt;b&gt;DB Route Table (hotel-db-rt)&lt;/b&gt;&lt;br&gt;10.0.0.0/16 → local&lt;br&gt;Không có default route Internet" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#2563A6;fillColor=#F0F6FF;fontSize=14;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="871" y="1140" width="385" height="115" />
+        </mxCell>
+        <mxCell id="27" value="&lt;b&gt;Security Group RDS (hotel-rds-sg)&lt;/b&gt;&lt;br&gt;TCP 3306 từ user, room, booking SG&lt;br&gt;Egress khóa 127.0.0.1/32" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#2563A6;fillColor=#F0F6FF;fontSize=14;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1280" y="1140" width="385" height="115" />
         </mxCell>
         <mxCell id="28" value="IGW / public route" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#237A57;labelBackgroundColor=#FFFFFF;strokeColor=#237A57;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;" edge="1" parent="1">
           <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="860" y="268" />
-            <mxPoint as="targetPoint" x="460" y="365" />
+            <mxPoint as="sourcePoint" x="860" y="261" />
+            <mxPoint as="targetPoint" x="460" y="355" />
           </mxGeometry>
         </mxCell>
         <mxCell id="29" value="IGW / public route" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#237A57;labelBackgroundColor=#FFFFFF;strokeColor=#237A57;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;" edge="1" parent="1">
           <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="860" y="268" />
-            <mxPoint as="targetPoint" x="1260" y="365" />
+            <mxPoint as="sourcePoint" x="860" y="261" />
+            <mxPoint as="targetPoint" x="1260" y="355" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="103" value="ALB → 3000, 8081–8083" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#7950A3;labelBackgroundColor=#FFFFFF;strokeColor=#7950A3;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="460" y="495" />
+            <mxPoint as="targetPoint" x="460" y="545" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="104" value="ALB → 3000, 8081–8083" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#7950A3;labelBackgroundColor=#FFFFFF;strokeColor=#7950A3;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1260" y="495" />
+            <mxPoint as="targetPoint" x="1260" y="545" />
           </mxGeometry>
         </mxCell>
         <mxCell id="30" value="MySQL 3306" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#2563A6;labelBackgroundColor=#FFFFFF;strokeColor=#2563A6;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;" edge="1" parent="1">
           <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="460" y="640" />
-            <mxPoint as="targetPoint" x="460" y="680" />
+            <mxPoint as="sourcePoint" x="460" y="865" />
+            <mxPoint as="targetPoint" x="460" y="915" />
           </mxGeometry>
         </mxCell>
         <mxCell id="31" value="MySQL 3306" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#2563A6;labelBackgroundColor=#FFFFFF;strokeColor=#2563A6;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;" edge="1" parent="1">
           <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="1260" y="640" />
-            <mxPoint as="targetPoint" x="1260" y="680" />
+            <mxPoint as="sourcePoint" x="1260" y="865" />
+            <mxPoint as="targetPoint" x="1260" y="915" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="32" value="ALB trải trên 2 AZ. Mỗi ECS Service chọn cả hai public subnet, AssignPublicIp=ENABLED. SG không cho Internet truy cập trực tiếp task. RDS DB subnet group có 2 AZ, không đồng nghĩa RDS Multi-AZ. Route table là bảng định tuyến, không phải firewall." style="shape=note;size=15;fillColor=#FFF8E6;strokeColor=#C89B41;fontSize=13;align=left;verticalAlign=middle;spacing=12;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="75" y="1050" width="1570" height="77" />
+        <mxCell id="32" value="CloudFormation Tuần 1 tạo 6 subnets trên 2 AZ, 5 ECR repositories, S3 bucket, Gateway Endpoints (S3 &amp; DynamoDB), 7 Security Groups và DbSubnetGroup. Tags đồng bộ: Project=HotelBooking, Owner=PhanNgocTrung-24110366, Environment=Dev, Week=1, ManagedBy=CloudFormation." style="shape=note;size=15;fillColor=#FFF8E6;strokeColor=#C89B41;fontSize=13;align=left;verticalAlign=middle;spacing=12;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="55" y="1280" width="1610" height="80" />
         </mxCell>
-        <mxCell id="33" value="Outbound: User → Google OIDC HTTPS 443; Room → S3 HTTPS 443; các service → AWS API HTTPS 443; Notification → SMTP TCP 587 với STARTTLS bắt buộc. Google callback qua ALB HTTPS. Không mở inbound 587 hoặc inbound trực tiếp từ Internet vào task. Kiểm tra kết nối SMTP trong Learner Lab." style="shape=note;size=15;fillColor=#FFF8E6;strokeColor=#C89B41;fontSize=13;align=left;verticalAlign=middle;spacing=12;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="75" y="1165" width="1570" height="100" />
+        <mxCell id="33" value="Lưu ý triển khai Tuần 2 (Learner Lab): App Route Table hiện chưa có NAT Gateway hay Interface Endpoints. Để ECS Tasks có thể pull image từ ECR, ghi CloudWatch Logs, gọi SNS/SQS, Google OIDC và SMTP 587 ở Tuần 2, có thể chạy ECS Tasks tại Public Subnet (AssignPublicIp=ENABLED) hoặc bổ sung NAT Gateway / Interface Endpoints." style="shape=note;size=15;fillColor=#FFF8E6;strokeColor=#C89B41;fontSize=13;align=left;verticalAlign=middle;spacing=12;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="55" y="1380" width="1610" height="105" />
         </mxCell>
       </root>
     </mxGraphModel>

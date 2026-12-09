@@ -1,14 +1,14 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net" version="24.7.17" compressed="false">
   <diagram id="12-aws-architecture" name="12  |  AWS Architecture Diagram">
-    <mxGraphModel dx="1420" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1640" math="0" shadow="0" background="#FFFFFF">
+    <mxGraphModel dx="1420" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1780" math="0" shadow="0" background="#FFFFFF">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="2" value="12  |  AWS Architecture Diagram" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=29;fontColor=#17365D;fontStyle=1;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="35" y="22" width="1830" height="42" />
         </mxCell>
-        <mxCell id="3" value="Kiến trúc đích • Next.js + 4 Spring Boot Microservices • ECS Fargate, Multi-AZ, Observability và IaC" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;fontColor=#526579;fontStyle=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+        <mxCell id="3" value="Kiến trúc đồng bộ IaC • Next.js + 4 Spring Boot Microservices • VPC 3 tầng subnet (6 subnets, 2 AZ), ECS Fargate, Observability và CloudFormation" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;fontColor=#526579;fontStyle=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="35" y="68" width="1830" height="28" />
         </mxCell>
         <mxCell id="4" value="" style="fillColor=#CBD5E1;strokeColor=none;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
@@ -18,130 +18,154 @@
           <mxGeometry as="geometry" x="800" y="130" width="300" height="64" />
         </mxCell>
         <mxCell id="6" value="AWS Region us-east-1" style="rounded=1;arcSize=6;strokeColor=#17365D;strokeWidth=1.5;dashed=1;fillColor=#F8FAFC;verticalAlign=top;align=left;spacingTop=9;spacingLeft=12;fontStyle=1;fontSize=15;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="30" y="215" width="1840" height="1190" />
+          <mxGeometry as="geometry" x="30" y="215" width="1840" height="1325" />
         </mxCell>
-        <mxCell id="7" value="VPC 10.0.0.0/16" style="rounded=1;arcSize=6;strokeColor=#237A57;strokeWidth=1.5;dashed=1;fillColor=#F5FBF7;verticalAlign=top;align=left;spacingTop=9;spacingLeft=12;fontStyle=1;fontSize=15;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="65" y="260" width="1770" height="640" />
+        <mxCell id="7" value="VPC hotel-vpc • 10.0.0.0/16" style="rounded=1;arcSize=6;strokeColor=#237A57;strokeWidth=1.5;dashed=1;fillColor=#F5FBF7;verticalAlign=top;align=left;spacingTop=9;spacingLeft=12;fontStyle=1;fontSize=15;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="65" y="260" width="1770" height="765" />
         </mxCell>
-        <mxCell id="8" value="Internet Gateway" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#7950A3;fillColor=#F5F0FF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+        <mxCell id="8" value="Internet Gateway (hotel-igw)" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#7950A3;fillColor=#F5F0FF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="800" y="245" width="300" height="50" />
         </mxCell>
         <mxCell id="9" value="HTTP(S)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=12;fontColor=#526579;labelBackgroundColor=#FFFFFF;strokeColor=#526579;strokeWidth=1.6;endArrow=block;endFill=1;dashed=0;" edge="1" parent="1" source="5" target="8">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="10" value="Internet-facing ALB • Listener 80 / 443 khi có TLS&lt;br&gt;Path-based routing → Target Groups (IP)" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#7950A3;fillColor=#F5F0FF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="590" y="320" width="720" height="75" />
+        <mxCell id="10" value="Internet-facing ALB (hotel-alb-sg) • Listener 80 / 443&lt;br&gt;Đặt tại Public Subnets • Path-based routing → Target Groups (IP)" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#7950A3;fillColor=#F5F0FF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="550" y="315" width="800" height="75" />
         </mxCell>
         <mxCell id="11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=12;fontColor=#526579;labelBackgroundColor=#FFFFFF;strokeColor=#526579;strokeWidth=1.6;endArrow=block;endFill=1;dashed=0;" edge="1" parent="1" source="8" target="10">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="12" value="AZ A • Public Subnet 10.0.1.0/24" style="rounded=1;arcSize=6;strokeColor=#237A57;strokeWidth=1.5;dashed=1;fillColor=#EFFAF3;verticalAlign=top;align=left;spacingTop=9;spacingLeft=12;fontStyle=1;fontSize=15;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="95" y="420" width="820" height="320" />
+        <mxCell id="112" value="AZ A • Public Subnet (hotel-public-a) • 10.0.0.0/24 — ALB Node (hotel-alb-sg)" style="rounded=1;arcSize=6;strokeColor=#237A57;strokeWidth=1.5;dashed=1;fillColor=#EFFAF3;verticalAlign=middle;align=center;fontStyle=1;fontSize=14;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="95" y="410" width="820" height="62" />
         </mxCell>
-        <mxCell id="13" value="ECS Cluster hotel-cluster • Fargate Tasks" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;fontColor=#237A57;fontStyle=1;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="115" y="455" width="780" height="32" />
+        <mxCell id="120" value="AZ B • Public Subnet (hotel-public-b) • 10.0.1.0/24 — ALB Node (hotel-alb-sg)" style="rounded=1;arcSize=6;strokeColor=#237A57;strokeWidth=1.5;dashed=1;fillColor=#EFFAF3;verticalAlign=middle;align=center;fontStyle=1;fontSize=14;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="985" y="410" width="820" height="62" />
         </mxCell>
-        <mxCell id="14" value="&lt;b&gt;Next.js&lt;/b&gt;&lt;br&gt;Task :3000" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#B86B21;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="115" y="505" width="245" height="72" />
+        <mxCell id="12" value="AZ A • App Private Subnet (hotel-app-private-a) • 10.0.2.0/24" style="rounded=1;arcSize=6;strokeColor=#B86B21;strokeWidth=1.5;dashed=1;fillColor=#FFF8EF;verticalAlign=top;align=left;spacingTop=9;spacingLeft=12;fontStyle=1;fontSize=15;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="95" y="500" width="820" height="320" />
         </mxCell>
-        <mxCell id="15" value="&lt;b&gt;User&lt;/b&gt;&lt;br&gt;Task :8080" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#B86B21;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="375" y="505" width="245" height="72" />
+        <mxCell id="13" value="ECS Cluster hotel-cluster • Fargate Tasks (CreateEcsCluster=false ở Tuần 1)" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=15;fontColor=#B86B21;fontStyle=1;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="115" y="535" width="780" height="32" />
         </mxCell>
-        <mxCell id="16" value="&lt;b&gt;Room&lt;/b&gt;&lt;br&gt;Task :8081" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#B86B21;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="635" y="505" width="245" height="72" />
+        <mxCell id="14" value="&lt;b&gt;Next.js&lt;/b&gt;&lt;br&gt;Task :3000 (hotel-frontend-sg)" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#B86B21;fillColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="115" y="585" width="245" height="72" />
         </mxCell>
-        <mxCell id="17" value="&lt;b&gt;Booking&lt;/b&gt;&lt;br&gt;Task :8082" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#B86B21;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="115" y="610" width="245" height="72" />
+        <mxCell id="15" value="&lt;b&gt;User&lt;/b&gt;&lt;br&gt;Task :8081 (hotel-user-sg)" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#B86B21;fillColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="375" y="585" width="245" height="72" />
         </mxCell>
-        <mxCell id="18" value="&lt;b&gt;Notification&lt;/b&gt;&lt;br&gt;Task :8083" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#B86B21;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="375" y="610" width="245" height="72" />
+        <mxCell id="16" value="&lt;b&gt;Room&lt;/b&gt;&lt;br&gt;Task :8082 (hotel-room-sg)" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#B86B21;fillColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="635" y="585" width="245" height="72" />
         </mxCell>
-        <mxCell id="19" value="Private DB Subnet A • 10.0.11.0/24" style="rounded=1;arcSize=6;strokeColor=#2563A6;strokeWidth=1.5;dashed=1;fillColor=#EFF6FF;verticalAlign=top;align=left;spacingTop=9;spacingLeft=12;fontStyle=1;fontSize=15;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="95" y="765" width="820" height="105" />
+        <mxCell id="17" value="&lt;b&gt;Booking&lt;/b&gt;&lt;br&gt;Task :8083 (hotel-booking-sg)" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#B86B21;fillColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="115" y="690" width="245" height="72" />
         </mxCell>
-        <mxCell id="20" value="AZ B • Public Subnet 10.0.2.0/24" style="rounded=1;arcSize=6;strokeColor=#237A57;strokeWidth=1.5;dashed=1;fillColor=#EFFAF3;verticalAlign=top;align=left;spacingTop=9;spacingLeft=12;fontStyle=1;fontSize=15;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="985" y="420" width="820" height="320" />
+        <mxCell id="18" value="&lt;b&gt;Notification&lt;/b&gt;&lt;br&gt;Worker (hotel-notification-sg)" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#B86B21;fillColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="375" y="690" width="245" height="72" />
         </mxCell>
-        <mxCell id="21" value="ECS Cluster hotel-cluster • Fargate Tasks" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;fontColor=#237A57;fontStyle=1;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="1005" y="455" width="780" height="32" />
+        <mxCell id="118" value="&lt;b&gt;Gateway Endpoints&lt;/b&gt;&lt;br&gt;S3 &amp; DynamoDB (hotel-app-rt)" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#237A57;fillColor=#F3FAF6;fontSize=14;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="635" y="690" width="245" height="72" />
         </mxCell>
-        <mxCell id="22" value="&lt;b&gt;Next.js&lt;/b&gt;&lt;br&gt;Task :3000" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#B86B21;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="1005" y="505" width="245" height="72" />
+        <mxCell id="19" value="AZ A • DB Private Subnet (hotel-db-private-a) • 10.0.4.0/24" style="rounded=1;arcSize=6;strokeColor=#2563A6;strokeWidth=1.5;dashed=1;fillColor=#EFF6FF;verticalAlign=top;align=left;spacingTop=9;spacingLeft=12;fontStyle=1;fontSize=15;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="95" y="865" width="820" height="125" />
         </mxCell>
-        <mxCell id="23" value="&lt;b&gt;User&lt;/b&gt;&lt;br&gt;Task :8080" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#B86B21;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="1265" y="505" width="245" height="72" />
+        <mxCell id="20" value="AZ B • App Private Subnet (hotel-app-private-b) • 10.0.3.0/24" style="rounded=1;arcSize=6;strokeColor=#B86B21;strokeWidth=1.5;dashed=1;fillColor=#FFF8EF;verticalAlign=top;align=left;spacingTop=9;spacingLeft=12;fontStyle=1;fontSize=15;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="985" y="500" width="820" height="320" />
         </mxCell>
-        <mxCell id="24" value="&lt;b&gt;Room&lt;/b&gt;&lt;br&gt;Task :8081" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#B86B21;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="1525" y="505" width="245" height="72" />
+        <mxCell id="21" value="ECS Cluster hotel-cluster • Fargate Tasks (CreateEcsCluster=false ở Tuần 1)" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=15;fontColor=#B86B21;fontStyle=1;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1005" y="535" width="780" height="32" />
         </mxCell>
-        <mxCell id="25" value="&lt;b&gt;Booking&lt;/b&gt;&lt;br&gt;Task :8082" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#B86B21;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="1005" y="610" width="245" height="72" />
+        <mxCell id="22" value="&lt;b&gt;Next.js&lt;/b&gt;&lt;br&gt;Task :3000 (hotel-frontend-sg)" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#B86B21;fillColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1005" y="585" width="245" height="72" />
         </mxCell>
-        <mxCell id="26" value="&lt;b&gt;Notification&lt;/b&gt;&lt;br&gt;Task :8083" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#B86B21;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="1265" y="610" width="245" height="72" />
+        <mxCell id="23" value="&lt;b&gt;User&lt;/b&gt;&lt;br&gt;Task :8081 (hotel-user-sg)" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#B86B21;fillColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1265" y="585" width="245" height="72" />
         </mxCell>
-        <mxCell id="27" value="Private DB Subnet B • 10.0.12.0/24" style="rounded=1;arcSize=6;strokeColor=#2563A6;strokeWidth=1.5;dashed=1;fillColor=#EFF6FF;verticalAlign=top;align=left;spacingTop=9;spacingLeft=12;fontStyle=1;fontSize=15;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="985" y="765" width="820" height="105" />
+        <mxCell id="24" value="&lt;b&gt;Room&lt;/b&gt;&lt;br&gt;Task :8082 (hotel-room-sg)" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#B86B21;fillColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1525" y="585" width="245" height="72" />
+        </mxCell>
+        <mxCell id="25" value="&lt;b&gt;Booking&lt;/b&gt;&lt;br&gt;Task :8083 (hotel-booking-sg)" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#B86B21;fillColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1005" y="690" width="245" height="72" />
+        </mxCell>
+        <mxCell id="26" value="&lt;b&gt;Notification&lt;/b&gt;&lt;br&gt;Worker (hotel-notification-sg)" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#B86B21;fillColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1265" y="690" width="245" height="72" />
+        </mxCell>
+        <mxCell id="126" value="&lt;b&gt;Gateway Endpoints&lt;/b&gt;&lt;br&gt;S3 &amp; DynamoDB (hotel-app-rt)" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#237A57;fillColor=#F3FAF6;fontSize=14;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1525" y="690" width="245" height="72" />
+        </mxCell>
+        <mxCell id="27" value="AZ B • DB Private Subnet (hotel-db-private-b) • 10.0.5.0/24" style="rounded=1;arcSize=6;strokeColor=#2563A6;strokeWidth=1.5;dashed=1;fillColor=#EFF6FF;verticalAlign=top;align=left;spacingTop=9;spacingLeft=12;fontStyle=1;fontSize=15;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="985" y="865" width="820" height="125" />
+        </mxCell>
+        <mxCell id="113" value="" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#7950A3;labelBackgroundColor=#FFFFFF;strokeColor=#7950A3;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="810" y="390" />
+            <mxPoint as="targetPoint" x="505" y="410" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="114" value="" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#7950A3;labelBackgroundColor=#FFFFFF;strokeColor=#7950A3;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1090" y="390" />
+            <mxPoint as="targetPoint" x="1395" y="410" />
+          </mxGeometry>
         </mxCell>
         <mxCell id="28" value="Healthy targets" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#7950A3;labelBackgroundColor=#FFFFFF;strokeColor=#7950A3;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;" edge="1" parent="1">
           <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="810" y="395" />
-            <mxPoint as="targetPoint" x="505" y="420" />
+            <mxPoint as="sourcePoint" x="505" y="472" />
+            <mxPoint as="targetPoint" x="505" y="500" />
           </mxGeometry>
         </mxCell>
         <mxCell id="29" value="Healthy targets" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#7950A3;labelBackgroundColor=#FFFFFF;strokeColor=#7950A3;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;" edge="1" parent="1">
           <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="1090" y="395" />
-            <mxPoint as="targetPoint" x="1395" y="420" />
+            <mxPoint as="sourcePoint" x="1395" y="472" />
+            <mxPoint as="targetPoint" x="1395" y="500" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="30" value="RDS MySQL (Single-AZ ban đầu)&lt;br&gt;user_db • room_db • booking_db&lt;br&gt;DB subnet group trải 2 AZ" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=15;strokeColor=#2563A6;fillColor=#EFF6FF;fontSize=14;fontStyle=1;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="665" y="785" width="570" height="75" />
+        <mxCell id="30" value="RDS MySQL (hotel-db-subnet-group, hotel-rds-sg)&lt;br&gt;user_db • room_db • booking_db (triển khai W2)" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=15;strokeColor=#2563A6;fillColor=#EFF6FF;fontSize=14;fontStyle=1;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="665" y="902" width="570" height="75" />
         </mxCell>
         <mxCell id="31" value="MySQL TCP 3306" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#2563A6;labelBackgroundColor=#FFFFFF;strokeColor=#2563A6;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;" edge="1" parent="1">
           <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="505" y="740" />
-            <mxPoint as="targetPoint" x="780" y="785" />
+            <mxPoint as="sourcePoint" x="505" y="820" />
+            <mxPoint as="targetPoint" x="780" y="902" />
           </mxGeometry>
         </mxCell>
         <mxCell id="32" value="MySQL TCP 3306" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#2563A6;labelBackgroundColor=#FFFFFF;strokeColor=#2563A6;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;" edge="1" parent="1">
           <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="1395" y="740" />
-            <mxPoint as="targetPoint" x="1120" y="785" />
+            <mxPoint as="sourcePoint" x="1395" y="820" />
+            <mxPoint as="targetPoint" x="1120" y="902" />
           </mxGeometry>
         </mxCell>
         <mxCell id="33" value="DỊCH VỤ CẤP REGION / QUẢN TRỊ HẠ TẦNG" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=16;fontColor=#17365D;fontStyle=1;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="70" y="917" width="1700" height="35" />
+          <mxGeometry as="geometry" x="70" y="1045" width="1700" height="35" />
         </mxCell>
-        <mxCell id="34" value="ECR&lt;br&gt;5 repositories / images" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#B86B21;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="70" y="975" width="300" height="90" />
+        <mxCell id="34" value="ECR (5 repos: hotel-*)&lt;br&gt;Immutable + LifecyclePolicy" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#B86B21;fillColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="70" y="1100" width="300" height="90" />
         </mxCell>
-        <mxCell id="35" value="SNS&lt;br&gt;Booking + auth-mail events" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#A83E78;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="405" y="975" width="300" height="90" />
+        <mxCell id="35" value="SNS&lt;br&gt;Booking + auth-mail events (W2)" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#A83E78;fillColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="405" y="1100" width="300" height="90" />
         </mxCell>
-        <mxCell id="36" value="SQS&lt;br&gt;Notification / auth-mail + DLQ" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#A83E78;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="740" y="975" width="300" height="90" />
+        <mxCell id="36" value="SQS&lt;br&gt;Notification / auth-mail + DLQ (W2)" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#A83E78;fillColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="740" y="1100" width="300" height="90" />
         </mxCell>
-        <mxCell id="37" value="DynamoDB&lt;br&gt;4 bảng thông báo / delivery" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#2563A6;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="1075" y="975" width="300" height="90" />
+        <mxCell id="37" value="DynamoDB (qua Gateway Endpoint)&lt;br&gt;4 bảng thông báo / delivery (W2)" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#2563A6;fillColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1075" y="1100" width="300" height="90" />
         </mxCell>
-        <mxCell id="38" value="S3&lt;br&gt;Ảnh khách sạn / phòng" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#237A57;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="1410" y="975" width="300" height="90" />
+        <mxCell id="38" value="S3 (qua Gateway Endpoint)&lt;br&gt;hotel-booking-assets-*-us-east-1" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#237A57;fillColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1410" y="1100" width="300" height="90" />
         </mxCell>
-        <mxCell id="39" value="IAM LabRole&lt;br&gt;Role có sẵn" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#526579;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="70" y="1120" width="300" height="90" />
+        <mxCell id="39" value="IAM LabRole&lt;br&gt;Role có sẵn (LabRoleArn export)" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#526579;fillColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="70" y="1245" width="300" height="90" />
         </mxCell>
-        <mxCell id="40" value="CloudFormation&lt;br&gt;1 template, scale-to-zero" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#7950A3;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="405" y="1120" width="300" height="90" />
+        <mxCell id="40" value="CloudFormation&lt;br&gt;W1 Foundation → 1 template W3–4" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#7950A3;fillColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="405" y="1245" width="300" height="90" />
         </mxCell>
-        <mxCell id="41" value="CloudWatch&lt;br&gt;Logs, Metrics, Alarms" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#A83E78;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="740" y="1120" width="300" height="90" />
+        <mxCell id="41" value="CloudWatch&lt;br&gt;Logs, Metrics, Alarms (W2–3)" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#A83E78;fillColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="740" y="1245" width="300" height="90" />
         </mxCell>
-        <mxCell id="42" value="SNS Alerts&lt;br&gt;Email cảnh báo" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#A83E78;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="1075" y="1120" width="300" height="90" />
+        <mxCell id="42" value="SNS Alerts&lt;br&gt;Email cảnh báo (W3)" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#A83E78;fillColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1075" y="1245" width="300" height="90" />
         </mxCell>
-        <mxCell id="43" value="Git / Docker&lt;br&gt;Source, build và push ECR" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#526579;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="1410" y="1120" width="300" height="90" />
+        <mxCell id="43" value="Git / Docker&lt;br&gt;Source, build và push ECR" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#526579;fillColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1410" y="1245" width="300" height="90" />
         </mxCell>
         <mxCell id="44" value="Subscription" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=12;fontColor=#A83E78;labelBackgroundColor=#FFFFFF;strokeColor=#A83E78;strokeWidth=1.6;endArrow=block;endFill=1;dashed=0;" edge="1" parent="1" source="35" target="36">
           <mxGeometry as="geometry" relative="1" />
@@ -152,68 +176,68 @@
         <mxCell id="46" value="Push image" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=12;fontColor=#B86B21;labelBackgroundColor=#FFFFFF;strokeColor=#B86B21;strokeWidth=1.6;endArrow=block;endFill=1;dashed=1;exitX=1;entryX=0.5;entryY=1;" edge="1" parent="1" source="43" target="34">
           <mxGeometry as="geometry" relative="1">
             <Array as="points">
-              <mxPoint x="1730" y="1165" />
-              <mxPoint x="1730" y="1250" />
-              <mxPoint x="220" y="1250" />
+              <mxPoint x="1730" y="1290" />
+              <mxPoint x="1730" y="1375" />
+              <mxPoint x="220" y="1375" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="47" value="Pull image" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#B86B21;labelBackgroundColor=#FFFFFF;strokeColor=#B86B21;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;" edge="1" parent="1">
           <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="230" y="900" />
-            <mxPoint as="targetPoint" x="220" y="975" />
+            <mxPoint as="sourcePoint" x="230" y="1025" />
+            <mxPoint as="targetPoint" x="220" y="1100" />
           </mxGeometry>
         </mxCell>
         <mxCell id="48" value="Publish event" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#A83E78;labelBackgroundColor=#FFFFFF;strokeColor=#A83E78;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;" edge="1" parent="1">
           <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="555" y="900" />
-            <mxPoint as="targetPoint" x="555" y="975" />
+            <mxPoint as="sourcePoint" x="555" y="1025" />
+            <mxPoint as="targetPoint" x="555" y="1100" />
           </mxGeometry>
         </mxCell>
         <mxCell id="49" value="Poll SQS" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#A83E78;labelBackgroundColor=#FFFFFF;strokeColor=#A83E78;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;" edge="1" parent="1">
           <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="890" y="900" />
-            <mxPoint as="targetPoint" x="890" y="975" />
+            <mxPoint as="sourcePoint" x="890" y="1025" />
+            <mxPoint as="targetPoint" x="890" y="1100" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="50" value="AWS SDK" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#2563A6;labelBackgroundColor=#FFFFFF;strokeColor=#2563A6;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;" edge="1" parent="1">
+        <mxCell id="50" value="Gateway Endpoint" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#2563A6;labelBackgroundColor=#FFFFFF;strokeColor=#2563A6;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;" edge="1" parent="1">
           <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="1225" y="900" />
-            <mxPoint as="targetPoint" x="1225" y="975" />
+            <mxPoint as="sourcePoint" x="1225" y="1025" />
+            <mxPoint as="targetPoint" x="1225" y="1100" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="51" value="Ảnh qua SDK" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#237A57;labelBackgroundColor=#FFFFFF;strokeColor=#237A57;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;" edge="1" parent="1">
+        <mxCell id="51" value="Gateway Endpoint" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#237A57;labelBackgroundColor=#FFFFFF;strokeColor=#237A57;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;" edge="1" parent="1">
           <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="1560" y="900" />
-            <mxPoint as="targetPoint" x="1560" y="975" />
+            <mxPoint as="sourcePoint" x="1560" y="1025" />
+            <mxPoint as="targetPoint" x="1560" y="1100" />
           </mxGeometry>
-        </mxCell>
-        <mxCell id="52" value="Mỗi ECS Service chạy 2 Task trên 2 AZ khi kiểm thử; giảm DesiredCount về 0 khi không dùng. Notification Worker nhận SQS; ALB chỉ định tuyến tới API đọc nếu triển khai. LabRole cấp quyền; CloudWatch nhận log và alarm từng service. Scale-to-zero không dừng chi phí ALB/RDS." style="shape=note;size=15;fillColor=#FFF8E6;strokeColor=#C89B41;fontSize=13;align=left;verticalAlign=middle;spacing=12;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="65" y="1520" width="1770" height="85" />
-        </mxCell>
-        <mxCell id="53" value="SMTP Server (ngoài AWS)&lt;br&gt;JavaMailSender · TCP 587 TLS" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#A83E78;fillColor=#FFF1F7;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="70" y="1430" width="450" height="75" />
-        </mxCell>
-        <mxCell id="54" value="Google OIDC (ngoài AWS)&lt;br&gt;Đăng nhập Google" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#7950A3;fillColor=#F5F0FF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="1320" y="1430" width="450" height="75" />
         </mxCell>
         <mxCell id="55" value="Google callback qua ALB HTTPS. Notification Service gửi email OTP và email nghiệp vụ qua SMTP/TLS 587; lưu secret ngoài source code. Kiểm tra outbound port 587 và quyền dùng SMTP thực tế trong Learner Lab." style="shape=note;size=15;fillColor=#FFF8E6;strokeColor=#C89B41;fontSize=13;align=left;verticalAlign=middle;spacing=12;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="70" y="1295" width="1650" height="100" />
+          <mxGeometry as="geometry" x="70" y="1415" width="1650" height="95" />
+        </mxCell>
+        <mxCell id="53" value="SMTP Server (ngoài AWS)&lt;br&gt;JavaMailSender · TCP 587 TLS" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#A83E78;fillColor=#FFF1F7;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="70" y="1560" width="450" height="75" />
+        </mxCell>
+        <mxCell id="54" value="Google OIDC (ngoài AWS)&lt;br&gt;Đăng nhập Google" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#7950A3;fillColor=#F5F0FF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1320" y="1560" width="450" height="75" />
+        </mxCell>
+        <mxCell id="52" value="Tuần 1 (IaC Foundation): CreateEcsCluster=false, chưa chạy workload để tiết kiệm chi phí; 6 subnets, 5 ECR repos, S3 bucket (AES256 + BlockPublicAccess), Gateway Endpoints (S3 &amp; DynamoDB) và 7 SGs đã sẵn sàng. Tuần 2: kiểm tra phương án outbound cho ECS (Public Subnet hoặc NAT/Endpoints) và bật scale-to-zero khi không dùng." style="shape=note;size=15;fillColor=#FFF8E6;strokeColor=#C89B41;fontSize=13;align=left;verticalAlign=middle;spacing=12;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="65" y="1660" width="1770" height="90" />
         </mxCell>
         <mxCell id="58" value="SMTP TLS / 587" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=12;fontColor=#A83E78;labelBackgroundColor=#FFFFFF;strokeColor=#A83E78;strokeWidth=1.6;endArrow=block;endFill=1;dashed=1;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="26" target="53">
           <mxGeometry as="geometry" relative="1">
             <Array as="points">
-              <mxPoint x="1855" y="650" />
-              <mxPoint x="1855" y="1415" />
-              <mxPoint x="295" y="1415" />
+              <mxPoint x="1855" y="726" />
+              <mxPoint x="1855" y="1548" />
+              <mxPoint x="295" y="1548" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="59" value="Google OIDC / HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=12;fontColor=#7950A3;labelBackgroundColor=#FFFFFF;strokeColor=#7950A3;strokeWidth=1.6;endArrow=block;endFill=1;dashed=1;exitX=1;entryX=1;entryY=0.5;" edge="1" parent="1" source="23" target="54">
           <mxGeometry as="geometry" relative="1">
             <Array as="points">
-              <mxPoint x="1880" y="535" />
-              <mxPoint x="1880" y="1465" />
+              <mxPoint x="1880" y="621" />
+              <mxPoint x="1880" y="1597" />
             </Array>
           </mxGeometry>
         </mxCell>
