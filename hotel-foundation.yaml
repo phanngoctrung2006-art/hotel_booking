@@ -1,0 +1,1085 @@
+# Hotel Booking | Week 1 | AWS Academy Learner Lab
+# ECS cluster is optional, default false. No running workloads or CI/CD.
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Hotel booking Week 1 foundation v2 - optional ECS cluster and gateway
+  endpoints; no running workloads or CI/CD workflows.
+Parameters:
+  CreateGatewayEndpoints:
+    Type: String
+    Default: 'true'
+    AllowedValues:
+    - 'true'
+    - 'false'
+    Description: Keep true unless Learner Lab denies gateway endpoint creation.
+  CreateEcsCluster:
+    Type: String
+    Default: 'false'
+    AllowedValues:
+    - 'true'
+    - 'false'
+    Description: Enable after verifying ECS service-linked role in Learner Lab.
+Conditions:
+  EnableGatewayEndpoints:
+    Fn::Equals:
+    - Ref: CreateGatewayEndpoints
+    - 'true'
+  EnableEcsCluster:
+    Fn::Equals:
+    - Ref: CreateEcsCluster
+    - 'true'
+Resources:
+  Vpc:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.0.0.0/16
+      EnableDnsSupport: true
+      EnableDnsHostnames: true
+      InstanceTenancy: default
+      Tags:
+      - Key: Name
+        Value: hotel-vpc
+      - Key: Project
+        Value: HotelBooking
+      - Key: Owner
+        Value: PhanNgocTrung-24110366
+      - Key: Environment
+        Value: Dev
+      - Key: Week
+        Value: '1'
+      - Key: ManagedBy
+        Value: CloudFormation
+  Igw:
+    Type: AWS::EC2::InternetGateway
+    Properties:
+      Tags:
+      - Key: Name
+        Value: hotel-igw
+      - Key: Project
+        Value: HotelBooking
+      - Key: Owner
+        Value: PhanNgocTrung-24110366
+      - Key: Environment
+        Value: Dev
+      - Key: Week
+        Value: '1'
+      - Key: ManagedBy
+        Value: CloudFormation
+  IgwAttachment:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      VpcId:
+        Ref: Vpc
+      InternetGatewayId:
+        Ref: Igw
+  PublicRouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId:
+        Ref: Vpc
+      Tags:
+      - Key: Name
+        Value: hotel-public-rt
+      - Key: Project
+        Value: HotelBooking
+      - Key: Owner
+        Value: PhanNgocTrung-24110366
+      - Key: Environment
+        Value: Dev
+      - Key: Week
+        Value: '1'
+      - Key: ManagedBy
+        Value: CloudFormation
+  PublicSubnetA:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId:
+        Ref: Vpc
+      AvailabilityZone:
+        Fn::Select:
+        - 0
+        - Fn::GetAZs: ''
+      CidrBlock: 10.0.0.0/24
+      MapPublicIpOnLaunch: false
+      Tags:
+      - Key: Name
+        Value: hotel-public-a
+      - Key: Project
+        Value: HotelBooking
+      - Key: Owner
+        Value: PhanNgocTrung-24110366
+      - Key: Environment
+        Value: Dev
+      - Key: Week
+        Value: '1'
+      - Key: ManagedBy
+        Value: CloudFormation
+  PublicSubnetAAssociation:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId:
+        Ref: PublicSubnetA
+      RouteTableId:
+        Ref: PublicRouteTable
+  PublicSubnetB:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId:
+        Ref: Vpc
+      AvailabilityZone:
+        Fn::Select:
+        - 1
+        - Fn::GetAZs: ''
+      CidrBlock: 10.0.1.0/24
+      MapPublicIpOnLaunch: false
+      Tags:
+      - Key: Name
+        Value: hotel-public-b
+      - Key: Project
+        Value: HotelBooking
+      - Key: Owner
+        Value: PhanNgocTrung-24110366
+      - Key: Environment
+        Value: Dev
+      - Key: Week
+        Value: '1'
+      - Key: ManagedBy
+        Value: CloudFormation
+  PublicSubnetBAssociation:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId:
+        Ref: PublicSubnetB
+      RouteTableId:
+        Ref: PublicRouteTable
+  AppRouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId:
+        Ref: Vpc
+      Tags:
+      - Key: Name
+        Value: hotel-app-rt
+      - Key: Project
+        Value: HotelBooking
+      - Key: Owner
+        Value: PhanNgocTrung-24110366
+      - Key: Environment
+        Value: Dev
+      - Key: Week
+        Value: '1'
+      - Key: ManagedBy
+        Value: CloudFormation
+  AppSubnetA:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId:
+        Ref: Vpc
+      AvailabilityZone:
+        Fn::Select:
+        - 0
+        - Fn::GetAZs: ''
+      CidrBlock: 10.0.2.0/24
+      MapPublicIpOnLaunch: false
+      Tags:
+      - Key: Name
+        Value: hotel-app-private-a
+      - Key: Project
+        Value: HotelBooking
+      - Key: Owner
+        Value: PhanNgocTrung-24110366
+      - Key: Environment
+        Value: Dev
+      - Key: Week
+        Value: '1'
+      - Key: ManagedBy
+        Value: CloudFormation
+  AppSubnetAAssociation:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId:
+        Ref: AppSubnetA
+      RouteTableId:
+        Ref: AppRouteTable
+  AppSubnetB:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId:
+        Ref: Vpc
+      AvailabilityZone:
+        Fn::Select:
+        - 1
+        - Fn::GetAZs: ''
+      CidrBlock: 10.0.3.0/24
+      MapPublicIpOnLaunch: false
+      Tags:
+      - Key: Name
+        Value: hotel-app-private-b
+      - Key: Project
+        Value: HotelBooking
+      - Key: Owner
+        Value: PhanNgocTrung-24110366
+      - Key: Environment
+        Value: Dev
+      - Key: Week
+        Value: '1'
+      - Key: ManagedBy
+        Value: CloudFormation
+  AppSubnetBAssociation:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId:
+        Ref: AppSubnetB
+      RouteTableId:
+        Ref: AppRouteTable
+  DbRouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId:
+        Ref: Vpc
+      Tags:
+      - Key: Name
+        Value: hotel-db-rt
+      - Key: Project
+        Value: HotelBooking
+      - Key: Owner
+        Value: PhanNgocTrung-24110366
+      - Key: Environment
+        Value: Dev
+      - Key: Week
+        Value: '1'
+      - Key: ManagedBy
+        Value: CloudFormation
+  DbSubnetA:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId:
+        Ref: Vpc
+      AvailabilityZone:
+        Fn::Select:
+        - 0
+        - Fn::GetAZs: ''
+      CidrBlock: 10.0.4.0/24
+      MapPublicIpOnLaunch: false
+      Tags:
+      - Key: Name
+        Value: hotel-db-private-a
+      - Key: Project
+        Value: HotelBooking
+      - Key: Owner
+        Value: PhanNgocTrung-24110366
+      - Key: Environment
+        Value: Dev
+      - Key: Week
+        Value: '1'
+      - Key: ManagedBy
+        Value: CloudFormation
+  DbSubnetAAssociation:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId:
+        Ref: DbSubnetA
+      RouteTableId:
+        Ref: DbRouteTable
+  DbSubnetB:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId:
+        Ref: Vpc
+      AvailabilityZone:
+        Fn::Select:
+        - 1
+        - Fn::GetAZs: ''
+      CidrBlock: 10.0.5.0/24
+      MapPublicIpOnLaunch: false
+      Tags:
+      - Key: Name
+        Value: hotel-db-private-b
+      - Key: Project
+        Value: HotelBooking
+      - Key: Owner
+        Value: PhanNgocTrung-24110366
+      - Key: Environment
+        Value: Dev
+      - Key: Week
+        Value: '1'
+      - Key: ManagedBy
+        Value: CloudFormation
+  DbSubnetBAssociation:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId:
+        Ref: DbSubnetB
+      RouteTableId:
+        Ref: DbRouteTable
+  PublicDefaultRoute:
+    Type: AWS::EC2::Route
+    Properties:
+      RouteTableId:
+        Ref: PublicRouteTable
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId:
+        Ref: Igw
+    DependsOn: IgwAttachment
+  AlbSg:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Hotel alb security group
+      GroupName: hotel-alb-sg
+      VpcId:
+        Ref: Vpc
+      Tags:
+      - Key: Name
+        Value: hotel-alb-sg
+      - Key: Project
+        Value: HotelBooking
+      - Key: Owner
+        Value: PhanNgocTrung-24110366
+      - Key: Environment
+        Value: Dev
+      - Key: Week
+        Value: '1'
+      - Key: ManagedBy
+        Value: CloudFormation
+      SecurityGroupEgress:
+      - IpProtocol: tcp
+        FromPort: 3000
+        ToPort: 3000
+        DestinationSecurityGroupId:
+          Ref: FrontendSg
+        Description: Forward to FrontendSg
+      - IpProtocol: tcp
+        FromPort: 8081
+        ToPort: 8081
+        DestinationSecurityGroupId:
+          Ref: UserSg
+        Description: Forward to UserSg
+      - IpProtocol: tcp
+        FromPort: 8082
+        ToPort: 8082
+        DestinationSecurityGroupId:
+          Ref: RoomSg
+        Description: Forward to RoomSg
+      - IpProtocol: tcp
+        FromPort: 8083
+        ToPort: 8083
+        DestinationSecurityGroupId:
+          Ref: BookingSg
+        Description: Forward to BookingSg
+  FrontendSg:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Hotel frontend security group
+      GroupName: hotel-frontend-sg
+      VpcId:
+        Ref: Vpc
+      Tags:
+      - Key: Name
+        Value: hotel-frontend-sg
+      - Key: Project
+        Value: HotelBooking
+      - Key: Owner
+        Value: PhanNgocTrung-24110366
+      - Key: Environment
+        Value: Dev
+      - Key: Week
+        Value: '1'
+      - Key: ManagedBy
+        Value: CloudFormation
+      SecurityGroupEgress:
+      - IpProtocol: '-1'
+        CidrIp: 0.0.0.0/0
+        Description: Development outbound; network routes still apply
+  UserSg:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Hotel user security group
+      GroupName: hotel-user-sg
+      VpcId:
+        Ref: Vpc
+      Tags:
+      - Key: Name
+        Value: hotel-user-sg
+      - Key: Project
+        Value: HotelBooking
+      - Key: Owner
+        Value: PhanNgocTrung-24110366
+      - Key: Environment
+        Value: Dev
+      - Key: Week
+        Value: '1'
+      - Key: ManagedBy
+        Value: CloudFormation
+      SecurityGroupEgress:
+      - IpProtocol: '-1'
+        CidrIp: 0.0.0.0/0
+        Description: Development outbound; network routes still apply
+  RoomSg:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Hotel room security group
+      GroupName: hotel-room-sg
+      VpcId:
+        Ref: Vpc
+      Tags:
+      - Key: Name
+        Value: hotel-room-sg
+      - Key: Project
+        Value: HotelBooking
+      - Key: Owner
+        Value: PhanNgocTrung-24110366
+      - Key: Environment
+        Value: Dev
+      - Key: Week
+        Value: '1'
+      - Key: ManagedBy
+        Value: CloudFormation
+      SecurityGroupEgress:
+      - IpProtocol: '-1'
+        CidrIp: 0.0.0.0/0
+        Description: Development outbound; network routes still apply
+  BookingSg:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Hotel booking security group
+      GroupName: hotel-booking-sg
+      VpcId:
+        Ref: Vpc
+      Tags:
+      - Key: Name
+        Value: hotel-booking-sg
+      - Key: Project
+        Value: HotelBooking
+      - Key: Owner
+        Value: PhanNgocTrung-24110366
+      - Key: Environment
+        Value: Dev
+      - Key: Week
+        Value: '1'
+      - Key: ManagedBy
+        Value: CloudFormation
+      SecurityGroupEgress:
+      - IpProtocol: '-1'
+        CidrIp: 0.0.0.0/0
+        Description: Development outbound; network routes still apply
+  NotificationSg:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Hotel notification security group
+      GroupName: hotel-notification-sg
+      VpcId:
+        Ref: Vpc
+      Tags:
+      - Key: Name
+        Value: hotel-notification-sg
+      - Key: Project
+        Value: HotelBooking
+      - Key: Owner
+        Value: PhanNgocTrung-24110366
+      - Key: Environment
+        Value: Dev
+      - Key: Week
+        Value: '1'
+      - Key: ManagedBy
+        Value: CloudFormation
+      SecurityGroupEgress:
+      - IpProtocol: '-1'
+        CidrIp: 0.0.0.0/0
+        Description: Development outbound; network routes still apply
+  RdsSg:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Hotel rds security group
+      GroupName: hotel-rds-sg
+      VpcId:
+        Ref: Vpc
+      Tags:
+      - Key: Name
+        Value: hotel-rds-sg
+      - Key: Project
+        Value: HotelBooking
+      - Key: Owner
+        Value: PhanNgocTrung-24110366
+      - Key: Environment
+        Value: Dev
+      - Key: Week
+        Value: '1'
+      - Key: ManagedBy
+        Value: CloudFormation
+      SecurityGroupEgress:
+      - IpProtocol: '-1'
+        CidrIp: 127.0.0.1/32
+        Description: Placeholder to suppress default allow-all egress
+  AlbHttp:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      GroupId:
+        Ref: AlbSg
+      IpProtocol: tcp
+      FromPort: 80
+      ToPort: 80
+      CidrIp: 0.0.0.0/0
+  AlbHttps:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      GroupId:
+        Ref: AlbSg
+      IpProtocol: tcp
+      FromPort: 443
+      ToPort: 443
+      CidrIp: 0.0.0.0/0
+  FrontendFromAlb:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      GroupId:
+        Ref: FrontendSg
+      IpProtocol: tcp
+      FromPort: 3000
+      ToPort: 3000
+      SourceSecurityGroupId:
+        Ref: AlbSg
+  UserFromAlb:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      GroupId:
+        Ref: UserSg
+      IpProtocol: tcp
+      FromPort: 8081
+      ToPort: 8081
+      SourceSecurityGroupId:
+        Ref: AlbSg
+  RoomFromAlb:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      GroupId:
+        Ref: RoomSg
+      IpProtocol: tcp
+      FromPort: 8082
+      ToPort: 8082
+      SourceSecurityGroupId:
+        Ref: AlbSg
+  BookingFromAlb:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      GroupId:
+        Ref: BookingSg
+      IpProtocol: tcp
+      FromPort: 8083
+      ToPort: 8083
+      SourceSecurityGroupId:
+        Ref: AlbSg
+  RoomFromBooking:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      GroupId:
+        Ref: RoomSg
+      IpProtocol: tcp
+      FromPort: 8082
+      ToPort: 8082
+      SourceSecurityGroupId:
+        Ref: BookingSg
+  RdsFromUser:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      GroupId:
+        Ref: RdsSg
+      IpProtocol: tcp
+      FromPort: 3306
+      ToPort: 3306
+      SourceSecurityGroupId:
+        Ref: UserSg
+  RdsFromRoom:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      GroupId:
+        Ref: RdsSg
+      IpProtocol: tcp
+      FromPort: 3306
+      ToPort: 3306
+      SourceSecurityGroupId:
+        Ref: RoomSg
+  RdsFromBooking:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      GroupId:
+        Ref: RdsSg
+      IpProtocol: tcp
+      FromPort: 3306
+      ToPort: 3306
+      SourceSecurityGroupId:
+        Ref: BookingSg
+  FrontendRepository:
+    Type: AWS::ECR::Repository
+    Properties:
+      RepositoryName: hotel-frontend
+      ImageTagMutability: IMMUTABLE
+      EncryptionConfiguration:
+        EncryptionType: AES256
+      Tags:
+      - Key: Name
+        Value: hotel-frontend
+      - Key: Project
+        Value: HotelBooking
+      - Key: Owner
+        Value: PhanNgocTrung-24110366
+      - Key: Environment
+        Value: Dev
+      - Key: Week
+        Value: '1'
+      - Key: ManagedBy
+        Value: CloudFormation
+      LifecyclePolicy:
+        LifecyclePolicyText: '{"rules":[{"rulePriority":1,"description":"Expire untagged
+          images older than seven days","selection":{"tagStatus":"untagged","countType":"sinceImagePushed","countUnit":"days","countNumber":7},"action":{"type":"expire"}},{"rulePriority":2,"description":"Keep
+          up to ten recent images","selection":{"tagStatus":"any","countType":"imageCountMoreThan","countNumber":10},"action":{"type":"expire"}}]}'
+  UserRepository:
+    Type: AWS::ECR::Repository
+    Properties:
+      RepositoryName: hotel-user-service
+      ImageTagMutability: IMMUTABLE
+      EncryptionConfiguration:
+        EncryptionType: AES256
+      Tags:
+      - Key: Name
+        Value: hotel-user-service
+      - Key: Project
+        Value: HotelBooking
+      - Key: Owner
+        Value: PhanNgocTrung-24110366
+      - Key: Environment
+        Value: Dev
+      - Key: Week
+        Value: '1'
+      - Key: ManagedBy
+        Value: CloudFormation
+      LifecyclePolicy:
+        LifecyclePolicyText: '{"rules":[{"rulePriority":1,"description":"Expire untagged
+          images older than seven days","selection":{"tagStatus":"untagged","countType":"sinceImagePushed","countUnit":"days","countNumber":7},"action":{"type":"expire"}},{"rulePriority":2,"description":"Keep
+          up to ten recent images","selection":{"tagStatus":"any","countType":"imageCountMoreThan","countNumber":10},"action":{"type":"expire"}}]}'
+  RoomRepository:
+    Type: AWS::ECR::Repository
+    Properties:
+      RepositoryName: hotel-room-service
+      ImageTagMutability: IMMUTABLE
+      EncryptionConfiguration:
+        EncryptionType: AES256
+      Tags:
+      - Key: Name
+        Value: hotel-room-service
+      - Key: Project
+        Value: HotelBooking
+      - Key: Owner
+        Value: PhanNgocTrung-24110366
+      - Key: Environment
+        Value: Dev
+      - Key: Week
+        Value: '1'
+      - Key: ManagedBy
+        Value: CloudFormation
+      LifecyclePolicy:
+        LifecyclePolicyText: '{"rules":[{"rulePriority":1,"description":"Expire untagged
+          images older than seven days","selection":{"tagStatus":"untagged","countType":"sinceImagePushed","countUnit":"days","countNumber":7},"action":{"type":"expire"}},{"rulePriority":2,"description":"Keep
+          up to ten recent images","selection":{"tagStatus":"any","countType":"imageCountMoreThan","countNumber":10},"action":{"type":"expire"}}]}'
+  BookingRepository:
+    Type: AWS::ECR::Repository
+    Properties:
+      RepositoryName: hotel-booking-service
+      ImageTagMutability: IMMUTABLE
+      EncryptionConfiguration:
+        EncryptionType: AES256
+      Tags:
+      - Key: Name
+        Value: hotel-booking-service
+      - Key: Project
+        Value: HotelBooking
+      - Key: Owner
+        Value: PhanNgocTrung-24110366
+      - Key: Environment
+        Value: Dev
+      - Key: Week
+        Value: '1'
+      - Key: ManagedBy
+        Value: CloudFormation
+      LifecyclePolicy:
+        LifecyclePolicyText: '{"rules":[{"rulePriority":1,"description":"Expire untagged
+          images older than seven days","selection":{"tagStatus":"untagged","countType":"sinceImagePushed","countUnit":"days","countNumber":7},"action":{"type":"expire"}},{"rulePriority":2,"description":"Keep
+          up to ten recent images","selection":{"tagStatus":"any","countType":"imageCountMoreThan","countNumber":10},"action":{"type":"expire"}}]}'
+  NotificationRepository:
+    Type: AWS::ECR::Repository
+    Properties:
+      RepositoryName: hotel-notification-service
+      ImageTagMutability: IMMUTABLE
+      EncryptionConfiguration:
+        EncryptionType: AES256
+      Tags:
+      - Key: Name
+        Value: hotel-notification-service
+      - Key: Project
+        Value: HotelBooking
+      - Key: Owner
+        Value: PhanNgocTrung-24110366
+      - Key: Environment
+        Value: Dev
+      - Key: Week
+        Value: '1'
+      - Key: ManagedBy
+        Value: CloudFormation
+      LifecyclePolicy:
+        LifecyclePolicyText: '{"rules":[{"rulePriority":1,"description":"Expire untagged
+          images older than seven days","selection":{"tagStatus":"untagged","countType":"sinceImagePushed","countUnit":"days","countNumber":7},"action":{"type":"expire"}},{"rulePriority":2,"description":"Keep
+          up to ten recent images","selection":{"tagStatus":"any","countType":"imageCountMoreThan","countNumber":10},"action":{"type":"expire"}}]}'
+  Cluster:
+    Type: AWS::ECS::Cluster
+    Properties:
+      ClusterName: hotel-cluster
+      Tags:
+      - Key: Name
+        Value: hotel-cluster
+      - Key: Project
+        Value: HotelBooking
+      - Key: Owner
+        Value: PhanNgocTrung-24110366
+      - Key: Environment
+        Value: Dev
+      - Key: Week
+        Value: '1'
+      - Key: ManagedBy
+        Value: CloudFormation
+    Condition: EnableEcsCluster
+  AssetsBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName:
+        Fn::Sub: hotel-booking-assets-${AWS::AccountId}-${AWS::Region}
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      OwnershipControls:
+        Rules:
+        - ObjectOwnership: BucketOwnerEnforced
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+        - ServerSideEncryptionByDefault:
+            SSEAlgorithm: AES256
+      Tags:
+      - Key: Name
+        Value: hotel-assets
+      - Key: Project
+        Value: HotelBooking
+      - Key: Owner
+        Value: PhanNgocTrung-24110366
+      - Key: Environment
+        Value: Dev
+      - Key: Week
+        Value: '1'
+      - Key: ManagedBy
+        Value: CloudFormation
+  S3GatewayEndpoint:
+    Type: AWS::EC2::VPCEndpoint
+    Condition: EnableGatewayEndpoints
+    Properties:
+      VpcId:
+        Ref: Vpc
+      VpcEndpointType: Gateway
+      ServiceName:
+        Fn::Sub: com.amazonaws.${AWS::Region}.s3
+      RouteTableIds:
+      - Ref: AppRouteTable
+      Tags:
+      - Key: Name
+        Value: hotel-s3-endpoint
+      - Key: Project
+        Value: HotelBooking
+      - Key: Owner
+        Value: PhanNgocTrung-24110366
+      - Key: Environment
+        Value: Dev
+      - Key: Week
+        Value: '1'
+      - Key: ManagedBy
+        Value: CloudFormation
+  DynamoDbGatewayEndpoint:
+    Type: AWS::EC2::VPCEndpoint
+    Condition: EnableGatewayEndpoints
+    Properties:
+      VpcId:
+        Ref: Vpc
+      VpcEndpointType: Gateway
+      ServiceName:
+        Fn::Sub: com.amazonaws.${AWS::Region}.dynamodb
+      RouteTableIds:
+      - Ref: AppRouteTable
+      Tags:
+      - Key: Name
+        Value: hotel-dynamodb-endpoint
+      - Key: Project
+        Value: HotelBooking
+      - Key: Owner
+        Value: PhanNgocTrung-24110366
+      - Key: Environment
+        Value: Dev
+      - Key: Week
+        Value: '1'
+      - Key: ManagedBy
+        Value: CloudFormation
+  DbSubnetGroup:
+    Type: AWS::RDS::DBSubnetGroup
+    Properties:
+      DBSubnetGroupName: hotel-db-subnet-group
+      DBSubnetGroupDescription: Private database subnets in two availability zones
+      SubnetIds:
+      - Ref: DbSubnetA
+      - Ref: DbSubnetB
+      Tags:
+      - Key: Name
+        Value: hotel-db-subnet-group
+      - Key: Project
+        Value: HotelBooking
+      - Key: Owner
+        Value: PhanNgocTrung-24110366
+      - Key: Environment
+        Value: Dev
+      - Key: Week
+        Value: '1'
+      - Key: ManagedBy
+        Value: CloudFormation
+Outputs:
+  Vpc:
+    Value:
+      Ref: Vpc
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-Vpc
+  PublicSubnetA:
+    Value:
+      Ref: PublicSubnetA
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-PublicSubnetA
+  PublicSubnetB:
+    Value:
+      Ref: PublicSubnetB
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-PublicSubnetB
+  AppSubnetA:
+    Value:
+      Ref: AppSubnetA
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-AppSubnetA
+  AppSubnetB:
+    Value:
+      Ref: AppSubnetB
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-AppSubnetB
+  DbSubnetA:
+    Value:
+      Ref: DbSubnetA
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-DbSubnetA
+  DbSubnetB:
+    Value:
+      Ref: DbSubnetB
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-DbSubnetB
+  AlbSg:
+    Value:
+      Ref: AlbSg
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-AlbSg
+  FrontendSg:
+    Value:
+      Ref: FrontendSg
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-FrontendSg
+  UserSg:
+    Value:
+      Ref: UserSg
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-UserSg
+  RoomSg:
+    Value:
+      Ref: RoomSg
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-RoomSg
+  BookingSg:
+    Value:
+      Ref: BookingSg
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-BookingSg
+  NotificationSg:
+    Value:
+      Ref: NotificationSg
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-NotificationSg
+  RdsSg:
+    Value:
+      Ref: RdsSg
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-RdsSg
+  Cluster:
+    Value:
+      Ref: Cluster
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-Cluster
+    Condition: EnableEcsCluster
+  AssetsBucket:
+    Value:
+      Ref: AssetsBucket
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-AssetsBucket
+  LabRoleArn:
+    Value:
+      Fn::Sub: arn:${AWS::Partition}:iam::${AWS::AccountId}:role/LabRole
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-LabRoleArn
+  PublicRouteTable:
+    Value:
+      Ref: PublicRouteTable
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-PublicRouteTable
+  AppRouteTable:
+    Value:
+      Ref: AppRouteTable
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-AppRouteTable
+  DbRouteTable:
+    Value:
+      Ref: DbRouteTable
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-DbRouteTable
+  Igw:
+    Value:
+      Ref: Igw
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-Igw
+  DbSubnetGroup:
+    Value:
+      Ref: DbSubnetGroup
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-DbSubnetGroup
+  S3GatewayEndpoint:
+    Condition: EnableGatewayEndpoints
+    Value:
+      Ref: S3GatewayEndpoint
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-S3GatewayEndpoint
+  DynamoDbGatewayEndpoint:
+    Condition: EnableGatewayEndpoints
+    Value:
+      Ref: DynamoDbGatewayEndpoint
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-DynamoDbGatewayEndpoint
+  FrontendRepositoryName:
+    Value:
+      Ref: FrontendRepository
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-FrontendRepositoryName
+  FrontendRepositoryUri:
+    Value:
+      Fn::GetAtt:
+      - FrontendRepository
+      - RepositoryUri
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-FrontendRepositoryUri
+  UserRepositoryName:
+    Value:
+      Ref: UserRepository
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-UserRepositoryName
+  UserRepositoryUri:
+    Value:
+      Fn::GetAtt:
+      - UserRepository
+      - RepositoryUri
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-UserRepositoryUri
+  RoomRepositoryName:
+    Value:
+      Ref: RoomRepository
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-RoomRepositoryName
+  RoomRepositoryUri:
+    Value:
+      Fn::GetAtt:
+      - RoomRepository
+      - RepositoryUri
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-RoomRepositoryUri
+  BookingRepositoryName:
+    Value:
+      Ref: BookingRepository
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-BookingRepositoryName
+  BookingRepositoryUri:
+    Value:
+      Fn::GetAtt:
+      - BookingRepository
+      - RepositoryUri
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-BookingRepositoryUri
+  NotificationRepositoryName:
+    Value:
+      Ref: NotificationRepository
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-NotificationRepositoryName
+  NotificationRepositoryUri:
+    Value:
+      Fn::GetAtt:
+      - NotificationRepository
+      - RepositoryUri
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-NotificationRepositoryUri
+  ClusterArn:
+    Value:
+      Fn::GetAtt:
+      - Cluster
+      - Arn
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-ClusterArn
+    Condition: EnableEcsCluster
+  Region:
+    Value:
+      Ref: AWS::Region
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-Region
+  AccountId:
+    Value:
+      Ref: AWS::AccountId
+    Export:
+      Name:
+        Fn::Sub: ${AWS::StackName}-AccountId
