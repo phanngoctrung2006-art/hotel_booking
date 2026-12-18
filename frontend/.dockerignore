@@ -1,0 +1,17 @@
+# Keep Windows build output and local credentials out of the Linux build.
+.git
+**/.git
+**/.env
+**/.env.*
+**/node_modules
+**/.next
+**/out
+**/coverage
+**/*.tsbuildinfo
+next-env.d.ts
+**/*.log
+**/*.pem
+**/*.key
+**/*.p12
+**/uploads
+**/scratch
