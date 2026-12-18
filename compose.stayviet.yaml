@@ -1,0 +1,186 @@
+name: stayviet
+
+x-backend: &backend
+  init: true
+  healthcheck:
+    test: ["CMD", "bash", "-ec", 'exec 3<>/dev/tcp/127.0.0.1/$$HEALTH_PORT; printf "GET /actuator/health HTTP/1.0\r\nHost: localhost\r\n\r\n" >&3; read -r protocol status rest <&3; [[ "$$status" == 200 ]]']
+    interval: 4s
+    timeout: 8s
+    retries: 30
+    start_period: 30s
+
+x-app-env: &app-env
+  HOTEL_JWT_SECRET: ${STAYVIET_JWT_SECRET:?Set STAYVIET_JWT_SECRET for this local stack}
+  HOTEL_INTERNAL_SECRET: ${STAYVIET_INTERNAL_SECRET:?Set STAYVIET_INTERNAL_SECRET for this local stack}
+  USER_URL: http://user-service:8081
+  JAVA_TOOL_OPTIONS: -Xmx320m -XX:ActiveProcessorCount=2
+
+x-db-env: &db-env
+  MYSQL_HOST: mysql
+  MYSQL_PORT: "3306"
+  MYSQL_USER: stayviet_demo
+  MYSQL_PASSWORD: ${STAYVIET_DB_PASSWORD:?Set STAYVIET_DB_PASSWORD for this local stack}
+
+x-proxy-env: &proxy-env
+  USER_URL: http://user-service:8081
+  ROOM_URL: http://room-service:8082
+  BOOKING_URL: http://booking-service:8083
+  NOTIFICATION_URL: http://notification-service:8084
+
+services:
+  mysql:
+    image: mysql:8.0.46
+    environment:
+      MYSQL_ROOT_PASSWORD: ${STAYVIET_DB_ROOT_PASSWORD:?Set STAYVIET_DB_ROOT_PASSWORD for this local stack}
+      MYSQL_DATABASE: room_db
+      MYSQL_USER: stayviet_demo
+      MYSQL_PASSWORD: ${STAYVIET_DB_PASSWORD:?Set STAYVIET_DB_PASSWORD for this local stack}
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - type: bind
+        source: ./scripts/demo-mysql-init.sql
+        target: /docker-entrypoint-initdb.d/01-databases.sql
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql -h 127.0.0.1 -u \"$$MYSQL_USER\" -Nse 'SELECT COUNT(*) FROM information_schema.SCHEMATA WHERE SCHEMA_NAME IN (0x726f6f6d5f6462,0x757365725f6462,0x626f6f6b696e675f6462)' | grep -qx 3"]
+      interval: 4s
+      timeout: 4s
+      retries: 30
+      start_period: 20s
+
+  aws-local:
+    image: localstack/localstack:4.0.3
+    environment:
+      SERVICES: dynamodb,sns,sqs
+      SQS_ENDPOINT_STRATEGY: dynamic
+      AWS_DEFAULT_REGION: us-east-1
+    healthcheck:
+      test: ["CMD-SHELL", 'health=$$(curl -fsS --max-time 12 http://127.0.0.1:4566/_localstack/health) && for api in dynamodb sns sqs; do printf "%s" "$$health" | grep -Eq "\"$$api\":[[:space:]]*\"(available|running)\"" || exit 1; done']
+      interval: 8s
+      timeout: 15s
+      retries: 25
+      start_period: 25s
+
+  notification-service:
+    <<: *backend
+    build:
+      context: ./backend
+      dockerfile: notification-service/Dockerfile
+    depends_on:
+      aws-local:
+        condition: service_healthy
+    environment:
+      <<: *app-env
+      HEALTH_PORT: "8084"
+      AWS_ENDPOINT_URL: http://aws-local:4566
+      AWS_REGION: us-east-1
+      SMTP_HOST: ${STAYVIET_SMTP_HOST:-smtp-disabled}
+      SMTP_PORT: ${STAYVIET_SMTP_PORT:-587}
+      SMTP_AUTH: ${STAYVIET_SMTP_AUTH:-true}
+      SMTP_TLS: ${STAYVIET_SMTP_TLS:-true}
+      SMTP_USER: ${STAYVIET_SMTP_USER:-}
+      SMTP_PASSWORD: ${STAYVIET_SMTP_PASSWORD:-}
+      SMTP_FROM: ${STAYVIET_SMTP_FROM:-}
+
+  user-service:
+    <<: *backend
+    build:
+      context: ./backend
+      dockerfile: user-service/Dockerfile
+    depends_on:
+      mysql:
+        condition: service_healthy
+      notification-service:
+        condition: service_healthy
+    environment:
+      <<: [*app-env, *db-env]
+      HEALTH_PORT: "8081"
+      NOTIFICATION_URL: http://notification-service:8084
+      GOOGLE_CLIENT_ID: ${STAYVIET_GOOGLE_CLIENT_ID:-}
+      HOTEL_LOCAL_ADMIN_EMAIL: ${STAYVIET_ADMIN_EMAIL:-}
+      HOTEL_LOCAL_ADMIN_PASSWORD: ${STAYVIET_ADMIN_PASSWORD:-}
+      HOTEL_LOCAL_CUSTOMER_EMAIL: ${STAYVIET_CUSTOMER_EMAIL:-}
+      HOTEL_LOCAL_CUSTOMER_PASSWORD: ${STAYVIET_CUSTOMER_PASSWORD:-}
+
+  room-service:
+    <<: *backend
+    build:
+      context: ./backend
+      dockerfile: room-service/Dockerfile
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      <<: [*app-env, *db-env]
+      HEALTH_PORT: "8082"
+
+  booking-service:
+    <<: *backend
+    build:
+      context: ./backend
+      dockerfile: booking-service/Dockerfile
+    depends_on:
+      mysql:
+        condition: service_healthy
+      room-service:
+        condition: service_healthy
+      user-service:
+        condition: service_healthy
+      notification-service:
+        condition: service_healthy
+    environment:
+      <<: [*app-env, *db-env]
+      HEALTH_PORT: "8083"
+      ROOM_URL: http://room-service:8082
+      NOTIFICATION_URL: http://notification-service:8084
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        <<: *proxy-env
+        NEXT_PUBLIC_GOOGLE_CLIENT_ID: ${STAYVIET_GOOGLE_CLIENT_ID:-}
+    init: true
+    depends_on:
+      user-service:
+        condition: service_healthy
+      room-service:
+        condition: service_healthy
+      booking-service:
+        condition: service_healthy
+      notification-service:
+        condition: service_healthy
+    environment:
+      <<: *proxy-env
+    ports:
+      - "127.0.0.1:${STAYVIET_FRONTEND_PORT:-13000}:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 4s
+      timeout: 4s
+      retries: 20
+      start_period: 10s
+
+  seed-rooms:
+    profiles: [demo-data]
+    image: mysql:8.0.46
+    depends_on:
+      room-service:
+        condition: service_healthy
+    environment:
+      <<: *db-env
+    volumes:
+      - type: bind
+        source: ./scripts/local-room-demo.sql
+        target: /seed/rooms.sql
+        read_only: true
+        bind:
+          create_host_path: false
+    entrypoint: ["sh", "-ec"]
+    command: ['MYSQL_PWD="$$MYSQL_PASSWORD" exec mysql --default-character-set=utf8mb4 -h "$$MYSQL_HOST" -u "$$MYSQL_USER" room_db </seed/rooms.sql']
+    restart: "no"
+
+volumes:
+  mysql-data:

@@ -18,6 +18,691 @@ Parameters:
     - 'true'
     - 'false'
     Description: Enable after verifying ECS service-linked role in Learner Lab.
+  EnableWeek2:
+    Type: String
+    Default: 'false'
+    AllowedValues:
+      - 'true'
+      - 'false'
+    Description: Opt in to the additive Week 2 backend. Existing Week 1 objects are not replaced.
+  Week2ExistingClusterArn:
+    Type: String
+    Default: ''
+    Description: Existing ECS cluster in this Lab. If empty, CreateEcsCluster must already be true.
+  Week2RdsEndpoint:
+    Type: String
+    Default: ''
+    Description: Endpoint of the existing private RDS MySQL; create user_db, room_db and booking_db before
+      running tasks.
+  Week2ExecutionRoleArn:
+    Type: String
+    Default: NotConfigured
+    Description: Existing ECS execution role trusted by ecs-tasks. Needs ECR/logs and exact allowed secrets
+      reads.
+    AllowedPattern: ^(?:NotConfigured|arn:aws[a-zA-Z-]*:iam::[0-9]{12}:role/.+)$
+  Week2NotificationTaskRoleArn:
+    Type: String
+    Default: NotConfigured
+    Description: Existing notification-only task role with SNS/SQS and DynamoDB rights on the configured
+      resources.
+    AllowedPattern: ^(?:NotConfigured|arn:aws[a-zA-Z-]*:iam::[0-9]{12}:role/.+)$
+  Week2UserDbSecretArn:
+    Type: String
+    Default: ''
+    Description: Secrets Manager User DB credentials, keys username/password; not the RDS master.
+  Week2RoomDbSecretArn:
+    Type: String
+    Default: ''
+    Description: Secrets Manager Room DB credentials, keys username/password.
+  Week2BookingDbSecretArn:
+    Type: String
+    Default: ''
+    Description: Secrets Manager Booking DB credentials, keys username/password.
+  Week2SigningSecretArn:
+    Type: String
+    Default: ''
+    Description: Secrets Manager shared cloud keys jwtSecret/internalSecret. Never reuse local demo secrets.
+  Week2SmtpSecretArn:
+    Type: String
+    Default: ''
+    Description: Optional Secrets Manager JSON host/port/username/password/from. Empty keeps real SMTP off.
+  Week2GoogleClientId:
+    Type: String
+    Default: ''
+    Description: Optional existing public OAuth client ID. Configure only for the approved HTTPS origin.
+  Week2DynamoTableName:
+    Type: String
+    Default: hotel-notifications
+    Description: Existing DynamoDB table with string partition key user and string sort key event.
+  Week2ExistingTopicArn:
+    Type: String
+    Default: ''
+    Description: Optional existing SNS topic ARN; set together with Week2ExistingQueueName after checking
+      raw subscription.
+  Week2ExistingQueueName:
+    Type: String
+    Default: ''
+    Description: Optional existing standard SQS queue name paired with topic, raw delivery and DLQ.
+  Week2ImageTag:
+    Type: String
+    Default: stayviet-20261216t134055z-dd5b676b
+    Description: Existing immutable tag shared by the four application images.
+    AllowedPattern: '[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}'
+  Week2EnableMaintenance:
+    Type: String
+    Default: 'false'
+    AllowedValues:
+      - 'true'
+      - 'false'
+    Description: Enable automatic room expiry, booking recovery, retention cleanup and publishing after
+      reviewing data/runtime.
+  Week2EnableApiRoutes:
+    Type: String
+    Default: 'false'
+    AllowedValues:
+      - 'true'
+      - 'false'
+    Description: Add new ALB API route rules only after verifying unused priorities and healthy tasks. Existing
+      frontend default is untouched.
+  Week2ListenerArn:
+    Type: String
+    Default: ''
+    Description: Existing same-VPC ALB listener ARN. Required only for Week2EnableApiRoutes.
+  Week2ListenerVerifiedHttps:
+    Type: String
+    Default: 'false'
+    AllowedValues:
+      - 'true'
+      - 'false'
+    Description: Set true only after verifying the selected listener uses HTTPS. Otherwise only anonymous
+      Room GET is routed.
+  Week2ExistingFrontendUrl:
+    Type: String
+    Default: ''
+    Description: Optional existing frontend URL for reference only. This update does not manage the frontend.
+  Week2InternalDenyPriority:
+    Type: Number
+    Default: 100
+    MinValue: 1
+    MaxValue: 50000
+    Description: An unused higher-priority value than all new API rules.
+  Week2UserCount:
+    Type: Number
+    Default: 0
+    MinValue: 0
+    MaxValue: 2
+    Description: Start at zero; set 1 only after validating IAM, existing networking and that service's
+      data prerequisites.
+  Week2UserPriority:
+    Type: Number
+    Default: 101
+    MinValue: 1
+    MaxValue: 50000
+    Description: Unused ALB rule priority after the internal deny and before any frontend catch-all rule.
+  Week2RoomCount:
+    Type: Number
+    Default: 0
+    MinValue: 0
+    MaxValue: 2
+    Description: Start at zero; set 1 only after validating IAM, existing networking and that service's
+      data prerequisites.
+  Week2RoomPriority:
+    Type: Number
+    Default: 102
+    MinValue: 1
+    MaxValue: 50000
+    Description: Unused ALB rule priority after the internal deny and before any frontend catch-all rule.
+  Week2BookingCount:
+    Type: Number
+    Default: 0
+    MinValue: 0
+    MaxValue: 2
+    Description: Start at zero; set 1 only after validating IAM, existing networking and that service's
+      data prerequisites.
+  Week2BookingPriority:
+    Type: Number
+    Default: 103
+    MinValue: 1
+    MaxValue: 50000
+    Description: Unused ALB rule priority after the internal deny and before any frontend catch-all rule.
+  Week2NotificationCount:
+    Type: Number
+    Default: 0
+    MinValue: 0
+    MaxValue: 2
+    Description: Start at zero; set 1 only after validating IAM, existing networking and that service's
+      data prerequisites.
+  Week2NotificationPriority:
+    Type: Number
+    Default: 104
+    MinValue: 1
+    MaxValue: 50000
+    Description: Unused ALB rule priority after the internal deny and before any frontend catch-all rule.
+  Week2InventoryVerified:
+    Type: String
+    Default: 'false'
+    AllowedValues:
+      - 'true'
+      - 'false'
+    Description: Set true only after checking existing backends, target groups, listener rules, discovery
+      and messaging; prevent duplicate resources.
+  Week2ProvisionMessaging:
+    Type: String
+    Default: 'false'
+    AllowedValues:
+      - 'true'
+      - 'false'
+    Description: Explicitly create a new topic, raw subscription, queue and DLQ only for a managed Notification
+      backend; otherwise use verified existing resources.
+  Week2ProvisionSgRules:
+    Type: String
+    Default: 'false'
+    AllowedValues:
+      - 'true'
+      - 'false'
+    Description: Opt in only after checking the Week 2 ingress/egress rules are not already present. If
+      off, verify the necessary network paths manually.
+  Week2ExistingDlqArn:
+    Type: String
+    Default: ''
+    Description: When reusing a topic/queue, provide its verified existing DLQ ARN; no adoption, recreation
+      or policy edits.
+  Week2OwnerTag:
+    Type: String
+    Default: PhanNgocTrung-24110366
+    Description: Owner tag for Week 2. Defaults to the Week 1 value.
+  Week2UserExistingServiceArn:
+    Type: String
+    Default: ''
+    AllowedPattern: ^$|^arn:aws[a-zA-Z-]*:ecs:[a-z0-9-]+:[0-9]{12}:service/.+$
+    Description: Existing User service ARN. If set, this template does not create, change, or delete that
+      service.
+  Week2UserExistingTargetGroupArn:
+    Type: String
+    Default: ''
+    AllowedPattern: ^$|^arn:aws[a-zA-Z-]*:elasticloadbalancing:[a-z0-9-]+:[0-9]{12}:targetgroup/.+$
+    Description: Optional existing dedicated User target group, paired with its existing listener rule ARN.
+      No target group policy/adoption.
+  Week2UserExistingListenerRuleArn:
+    Type: String
+    Default: ''
+    AllowedPattern: ^$|^arn:aws[a-zA-Z-]*:elasticloadbalancing:[a-z0-9-]+:[0-9]{12}:listener-rule/app/.+$
+    Description: Existing listener rule already forwarding this service to its dedicated target group; this
+      template leaves it unchanged.
+  Week2UserExistingPrivateUrl:
+    Type: String
+    Default: ''
+    AllowedPattern: ^$|^https?://[A-Za-z0-9.-]+(:[0-9]{1,5})?$
+    Description: Verified private User service origin, without path or credentials; required if its ECS
+      service is external.
+  Week2RoomExistingServiceArn:
+    Type: String
+    Default: ''
+    AllowedPattern: ^$|^arn:aws[a-zA-Z-]*:ecs:[a-z0-9-]+:[0-9]{12}:service/.+$
+    Description: Existing Room service ARN. If set, this template does not create, change, or delete that
+      service.
+  Week2RoomExistingTargetGroupArn:
+    Type: String
+    Default: ''
+    AllowedPattern: ^$|^arn:aws[a-zA-Z-]*:elasticloadbalancing:[a-z0-9-]+:[0-9]{12}:targetgroup/.+$
+    Description: Optional existing dedicated Room target group, paired with its existing listener rule ARN.
+      No target group policy/adoption.
+  Week2RoomExistingListenerRuleArn:
+    Type: String
+    Default: ''
+    AllowedPattern: ^$|^arn:aws[a-zA-Z-]*:elasticloadbalancing:[a-z0-9-]+:[0-9]{12}:listener-rule/app/.+$
+    Description: Existing listener rule already forwarding this service to its dedicated target group; this
+      template leaves it unchanged.
+  Week2RoomExistingPrivateUrl:
+    Type: String
+    Default: ''
+    AllowedPattern: ^$|^https?://[A-Za-z0-9.-]+(:[0-9]{1,5})?$
+    Description: Verified private Room service origin, without path or credentials; required if its ECS
+      service is external.
+  Week2BookingExistingServiceArn:
+    Type: String
+    Default: ''
+    AllowedPattern: ^$|^arn:aws[a-zA-Z-]*:ecs:[a-z0-9-]+:[0-9]{12}:service/.+$
+    Description: Existing Booking service ARN. If set, this template does not create, change, or delete
+      that service.
+  Week2BookingExistingTargetGroupArn:
+    Type: String
+    Default: ''
+    AllowedPattern: ^$|^arn:aws[a-zA-Z-]*:elasticloadbalancing:[a-z0-9-]+:[0-9]{12}:targetgroup/.+$
+    Description: Optional existing dedicated Booking target group, paired with its existing listener rule
+      ARN. No target group policy/adoption.
+  Week2BookingExistingListenerRuleArn:
+    Type: String
+    Default: ''
+    AllowedPattern: ^$|^arn:aws[a-zA-Z-]*:elasticloadbalancing:[a-z0-9-]+:[0-9]{12}:listener-rule/app/.+$
+    Description: Existing listener rule already forwarding this service to its dedicated target group; this
+      template leaves it unchanged.
+  Week2NotificationExistingServiceArn:
+    Type: String
+    Default: ''
+    AllowedPattern: ^$|^arn:aws[a-zA-Z-]*:ecs:[a-z0-9-]+:[0-9]{12}:service/.+$
+    Description: Existing Notification service ARN. If set, this template does not create, change, or delete
+      that service.
+  Week2NotificationExistingTargetGroupArn:
+    Type: String
+    Default: ''
+    AllowedPattern: ^$|^arn:aws[a-zA-Z-]*:elasticloadbalancing:[a-z0-9-]+:[0-9]{12}:targetgroup/.+$
+    Description: Optional existing dedicated Notification target group, paired with its existing listener
+      rule ARN. No target group policy/adoption.
+  Week2NotificationExistingListenerRuleArn:
+    Type: String
+    Default: ''
+    AllowedPattern: ^$|^arn:aws[a-zA-Z-]*:elasticloadbalancing:[a-z0-9-]+:[0-9]{12}:listener-rule/app/.+$
+    Description: Existing listener rule already forwarding this service to its dedicated target group; this
+      template leaves it unchanged.
+  Week2NotificationExistingPrivateUrl:
+    Type: String
+    Default: ''
+    AllowedPattern: ^$|^https?://[A-Za-z0-9.-]+(:[0-9]{1,5})?$
+    Description: Verified private Notification service origin, without path or credentials; required if
+      its ECS service is external.
+Rules:
+  Week2RouteInputs:
+    RuleCondition:
+      Fn::And:
+        - Fn::Equals:
+            - Ref: EnableWeek2
+            - 'true'
+        - Fn::Equals:
+            - Ref: Week2EnableApiRoutes
+            - 'true'
+    Assertions:
+      - Assert:
+          Fn::Not:
+            - Fn::Equals:
+                - Ref: Week2ListenerArn
+                - ''
+        AssertDescription: Provide the existing ALB listener ARN. Verify free rule priorities and use HTTPS
+          for all credentialed calls.
+  Week2InventoryReview:
+    RuleCondition:
+      Fn::Equals:
+        - Ref: EnableWeek2
+        - 'true'
+    Assertions:
+      - Assert:
+          Fn::Equals:
+            - Ref: Week2InventoryVerified
+            - 'true'
+        AssertDescription: Verify existing backends, targets, queues, DLQ, ALB rules and discovery before
+          enabling Week 2.
+  Week2ManagedBackendPrerequisites:
+    RuleCondition:
+      Fn::And:
+        - Fn::Equals:
+            - Ref: EnableWeek2
+            - 'true'
+        - Fn::Or:
+            - Fn::Equals:
+                - Ref: Week2UserExistingServiceArn
+                - ''
+            - Fn::Equals:
+                - Ref: Week2RoomExistingServiceArn
+                - ''
+            - Fn::Equals:
+                - Ref: Week2BookingExistingServiceArn
+                - ''
+            - Fn::Equals:
+                - Ref: Week2NotificationExistingServiceArn
+                - ''
+    Assertions:
+      - Assert:
+          Fn::Not:
+            - Fn::Equals:
+                - Ref: Week2ExecutionRoleArn
+                - NotConfigured
+        AssertDescription: Provide exact existing Week2ExecutionRoleArn ARN, never a plaintext credential.
+      - Assert:
+          Fn::Not:
+            - Fn::Equals:
+                - Ref: Week2SigningSecretArn
+                - ''
+        AssertDescription: Provide Week2SigningSecretArn before activating this backend.
+      - Assert:
+          Fn::Or:
+            - Fn::Not:
+                - Fn::Equals:
+                    - Ref: Week2ExistingClusterArn
+                    - ''
+            - Fn::Equals:
+                - Ref: CreateEcsCluster
+                - 'true'
+        AssertDescription: Use the active existing ECS cluster without creating a duplicate.
+  Week2ManagedSqlPrerequisites:
+    RuleCondition:
+      Fn::And:
+        - Fn::Equals:
+            - Ref: EnableWeek2
+            - 'true'
+        - Fn::Or:
+            - Fn::Equals:
+                - Ref: Week2UserExistingServiceArn
+                - ''
+            - Fn::Equals:
+                - Ref: Week2RoomExistingServiceArn
+                - ''
+            - Fn::Equals:
+                - Ref: Week2BookingExistingServiceArn
+                - ''
+    Assertions:
+      - Assert:
+          Fn::Not:
+            - Fn::Equals:
+                - Ref: Week2RdsEndpoint
+                - ''
+        AssertDescription: Provide the existing private RDS host; this template never creates or initializes
+          it.
+  Week2UserDbPrerequisite:
+    RuleCondition:
+      Fn::And:
+        - Fn::Equals:
+            - Ref: EnableWeek2
+            - 'true'
+        - Fn::Equals:
+            - Ref: Week2UserExistingServiceArn
+            - ''
+    Assertions:
+      - Assert:
+          Fn::Not:
+            - Fn::Equals:
+                - Ref: Week2UserDbSecretArn
+                - ''
+        AssertDescription: Provide Week2UserDbSecretArn before activating this backend.
+  Week2RoomDbPrerequisite:
+    RuleCondition:
+      Fn::And:
+        - Fn::Equals:
+            - Ref: EnableWeek2
+            - 'true'
+        - Fn::Equals:
+            - Ref: Week2RoomExistingServiceArn
+            - ''
+    Assertions:
+      - Assert:
+          Fn::Not:
+            - Fn::Equals:
+                - Ref: Week2RoomDbSecretArn
+                - ''
+        AssertDescription: Provide Week2RoomDbSecretArn before activating this backend.
+  Week2BookingDbPrerequisite:
+    RuleCondition:
+      Fn::And:
+        - Fn::Equals:
+            - Ref: EnableWeek2
+            - 'true'
+        - Fn::Equals:
+            - Ref: Week2BookingExistingServiceArn
+            - ''
+    Assertions:
+      - Assert:
+          Fn::Not:
+            - Fn::Equals:
+                - Ref: Week2BookingDbSecretArn
+                - ''
+        AssertDescription: Provide Week2BookingDbSecretArn before activating this backend.
+  Week2ManagedNotificationPrerequisites:
+    RuleCondition:
+      Fn::And:
+        - Fn::Equals:
+            - Ref: EnableWeek2
+            - 'true'
+        - Fn::Equals:
+            - Ref: Week2NotificationExistingServiceArn
+            - ''
+    Assertions:
+      - Assert:
+          Fn::Not:
+            - Fn::Equals:
+                - Ref: Week2DynamoTableName
+                - ''
+        AssertDescription: Provide Week2DynamoTableName before activating this backend.
+      - Assert:
+          Fn::Not:
+            - Fn::Equals:
+                - Ref: Week2NotificationTaskRoleArn
+                - NotConfigured
+        AssertDescription: Provide exact existing Week2NotificationTaskRoleArn ARN, never a plaintext credential.
+      - Assert:
+          Fn::Or:
+            - Fn::And:
+                - Fn::Equals:
+                    - Ref: Week2ProvisionMessaging
+                    - 'true'
+                - Fn::And:
+                    - Fn::Equals:
+                        - Ref: Week2ExistingTopicArn
+                        - ''
+                    - Fn::Equals:
+                        - Ref: Week2ExistingQueueName
+                        - ''
+                    - Fn::Equals:
+                        - Ref: Week2ExistingDlqArn
+                        - ''
+            - Fn::And:
+                - Fn::Not:
+                    - Fn::Equals:
+                        - Ref: Week2ProvisionMessaging
+                        - 'true'
+                - Fn::And:
+                    - Fn::Not:
+                        - Fn::Equals:
+                            - Ref: Week2ExistingTopicArn
+                            - ''
+                    - Fn::Not:
+                        - Fn::Equals:
+                            - Ref: Week2ExistingQueueName
+                            - ''
+                    - Fn::Not:
+                        - Fn::Equals:
+                            - Ref: Week2ExistingDlqArn
+                            - ''
+        AssertDescription: 'Choose explicitly: create an entirely new SNS/SQS/DLQ set, or reuse all existing
+          identifiers. Do not create a duplicate.'
+  Week2ExternalNotificationMessaging:
+    RuleCondition:
+      Fn::And:
+        - Fn::Equals:
+            - Ref: EnableWeek2
+            - 'true'
+        - Fn::Not:
+            - Fn::Equals:
+                - Ref: Week2NotificationExistingServiceArn
+                - ''
+    Assertions:
+      - Assert:
+          Fn::Not:
+            - Fn::Equals:
+                - Ref: Week2ProvisionMessaging
+                - 'true'
+        AssertDescription: An externally managed Notification service must not create messaging in this
+          stack.
+      - Assert:
+          Fn::Or:
+            - Fn::And:
+                - Fn::Not:
+                    - Fn::Equals:
+                        - Ref: Week2ExistingTopicArn
+                        - ''
+                - Fn::Not:
+                    - Fn::Equals:
+                        - Ref: Week2ExistingQueueName
+                        - ''
+                - Fn::Not:
+                    - Fn::Equals:
+                        - Ref: Week2ExistingDlqArn
+                        - ''
+            - Fn::And:
+                - Fn::Equals:
+                    - Ref: Week2ExistingTopicArn
+                    - ''
+                - Fn::Equals:
+                    - Ref: Week2ExistingQueueName
+                    - ''
+                - Fn::Equals:
+                    - Ref: Week2ExistingDlqArn
+                    - ''
+        AssertDescription: When recording the external messaging set, specify all existing identifiers or
+          leave all blank.
+  Week2UserExternalTargetPair:
+    RuleCondition:
+      Fn::Equals:
+        - Ref: EnableWeek2
+        - 'true'
+    Assertions:
+      - Assert:
+          Fn::Or:
+            - Fn::And:
+                - Fn::Equals:
+                    - Ref: Week2UserExistingTargetGroupArn
+                    - ''
+                - Fn::Equals:
+                    - Ref: Week2UserExistingListenerRuleArn
+                    - ''
+            - Fn::And:
+                - Fn::Not:
+                    - Fn::Equals:
+                        - Ref: Week2UserExistingTargetGroupArn
+                        - ''
+                - Fn::Not:
+                    - Fn::Equals:
+                        - Ref: Week2UserExistingListenerRuleArn
+                        - ''
+        AssertDescription: Existing User target group and listener rule ARNs must be provided together or
+          both left blank.
+  Week2UserExternalOrigin:
+    RuleCondition:
+      Fn::And:
+        - Fn::Equals:
+            - Ref: EnableWeek2
+            - 'true'
+        - Fn::Not:
+            - Fn::Equals:
+                - Ref: Week2UserExistingServiceArn
+                - ''
+    Assertions:
+      - Assert:
+          Fn::Not:
+            - Fn::Equals:
+                - Ref: Week2UserExistingPrivateUrl
+                - ''
+        AssertDescription: Supply the verified private User service origin if it is already deployed.
+  Week2RoomExternalTargetPair:
+    RuleCondition:
+      Fn::Equals:
+        - Ref: EnableWeek2
+        - 'true'
+    Assertions:
+      - Assert:
+          Fn::Or:
+            - Fn::And:
+                - Fn::Equals:
+                    - Ref: Week2RoomExistingTargetGroupArn
+                    - ''
+                - Fn::Equals:
+                    - Ref: Week2RoomExistingListenerRuleArn
+                    - ''
+            - Fn::And:
+                - Fn::Not:
+                    - Fn::Equals:
+                        - Ref: Week2RoomExistingTargetGroupArn
+                        - ''
+                - Fn::Not:
+                    - Fn::Equals:
+                        - Ref: Week2RoomExistingListenerRuleArn
+                        - ''
+        AssertDescription: Existing Room target group and listener rule ARNs must be provided together or
+          both left blank.
+  Week2RoomExternalOrigin:
+    RuleCondition:
+      Fn::And:
+        - Fn::Equals:
+            - Ref: EnableWeek2
+            - 'true'
+        - Fn::Not:
+            - Fn::Equals:
+                - Ref: Week2RoomExistingServiceArn
+                - ''
+    Assertions:
+      - Assert:
+          Fn::Not:
+            - Fn::Equals:
+                - Ref: Week2RoomExistingPrivateUrl
+                - ''
+        AssertDescription: Supply the verified private Room service origin if it is already deployed.
+  Week2BookingExternalTargetPair:
+    RuleCondition:
+      Fn::Equals:
+        - Ref: EnableWeek2
+        - 'true'
+    Assertions:
+      - Assert:
+          Fn::Or:
+            - Fn::And:
+                - Fn::Equals:
+                    - Ref: Week2BookingExistingTargetGroupArn
+                    - ''
+                - Fn::Equals:
+                    - Ref: Week2BookingExistingListenerRuleArn
+                    - ''
+            - Fn::And:
+                - Fn::Not:
+                    - Fn::Equals:
+                        - Ref: Week2BookingExistingTargetGroupArn
+                        - ''
+                - Fn::Not:
+                    - Fn::Equals:
+                        - Ref: Week2BookingExistingListenerRuleArn
+                        - ''
+        AssertDescription: Existing Booking target group and listener rule ARNs must be provided together
+          or both left blank.
+  Week2NotificationExternalTargetPair:
+    RuleCondition:
+      Fn::Equals:
+        - Ref: EnableWeek2
+        - 'true'
+    Assertions:
+      - Assert:
+          Fn::Or:
+            - Fn::And:
+                - Fn::Equals:
+                    - Ref: Week2NotificationExistingTargetGroupArn
+                    - ''
+                - Fn::Equals:
+                    - Ref: Week2NotificationExistingListenerRuleArn
+                    - ''
+            - Fn::And:
+                - Fn::Not:
+                    - Fn::Equals:
+                        - Ref: Week2NotificationExistingTargetGroupArn
+                        - ''
+                - Fn::Not:
+                    - Fn::Equals:
+                        - Ref: Week2NotificationExistingListenerRuleArn
+                        - ''
+        AssertDescription: Existing Notification target group and listener rule ARNs must be provided together
+          or both left blank.
+  Week2NotificationExternalOrigin:
+    RuleCondition:
+      Fn::And:
+        - Fn::Equals:
+            - Ref: EnableWeek2
+            - 'true'
+        - Fn::Not:
+            - Fn::Equals:
+                - Ref: Week2NotificationExistingServiceArn
+                - ''
+    Assertions:
+      - Assert:
+          Fn::Not:
+            - Fn::Equals:
+                - Ref: Week2NotificationExistingPrivateUrl
+                - ''
+        AssertDescription: Supply the verified private Notification service origin if it is already deployed.
 Conditions:
   EnableGatewayEndpoints:
     Fn::Equals:
@@ -27,6 +712,165 @@ Conditions:
     Fn::Equals:
     - Ref: CreateEcsCluster
     - 'true'
+  Week2Enabled:
+    Fn::Equals:
+      - Ref: EnableWeek2
+      - 'true'
+  Week2UseExistingCluster:
+    Fn::Not:
+      - Fn::Equals:
+          - Ref: Week2ExistingClusterArn
+          - ''
+  Week2EnableSmtp:
+    Fn::And:
+      - Condition: Week2Enabled
+      - Fn::Not:
+          - Fn::Equals:
+              - Ref: Week2SmtpSecretArn
+              - ''
+  Week2CreateMessaging:
+    Fn::And:
+      - Condition: Week2NotificationManaged
+      - Fn::Equals:
+          - Ref: Week2ProvisionMessaging
+          - 'true'
+      - Fn::Equals:
+          - Ref: Week2ExistingTopicArn
+          - ''
+  Week2UseExistingMessaging:
+    Fn::Not:
+      - Fn::Equals:
+          - Ref: Week2ExistingTopicArn
+          - ''
+  Week2PublicRoutes:
+    Fn::And:
+      - Condition: Week2Enabled
+      - Fn::Equals:
+          - Ref: Week2EnableApiRoutes
+          - 'true'
+  Week2SecureRoutes:
+    Fn::And:
+      - Condition: Week2PublicRoutes
+      - Fn::Equals:
+          - Ref: Week2ListenerVerifiedHttps
+          - 'true'
+  Week2FrontendOutput:
+    Fn::And:
+      - Condition: Week2Enabled
+      - Fn::Not:
+          - Fn::Equals:
+              - Ref: Week2ExistingFrontendUrl
+              - ''
+  Week2UserManaged:
+    Fn::And:
+      - Condition: Week2Enabled
+      - Fn::Equals:
+          - Ref: Week2UserExistingServiceArn
+          - ''
+  Week2UserRoutes:
+    Fn::And:
+      - Condition: Week2UserManaged
+      - Condition: Week2SecureRoutes
+  Week2UserUsesExternalTargets:
+    Fn::And:
+      - Condition: Week2Enabled
+      - Fn::Not:
+          - Fn::Equals:
+              - Ref: Week2UserExistingTargetGroupArn
+              - ''
+  Week2UserCreatesRoutes:
+    Fn::And:
+      - Condition: Week2UserRoutes
+      - Fn::Not:
+          - Condition: Week2UserUsesExternalTargets
+  Week2RoomManaged:
+    Fn::And:
+      - Condition: Week2Enabled
+      - Fn::Equals:
+          - Ref: Week2RoomExistingServiceArn
+          - ''
+  Week2RoomRoutes:
+    Fn::And:
+      - Condition: Week2RoomManaged
+      - Condition: Week2PublicRoutes
+  Week2RoomUsesExternalTargets:
+    Fn::And:
+      - Condition: Week2Enabled
+      - Fn::Not:
+          - Fn::Equals:
+              - Ref: Week2RoomExistingTargetGroupArn
+              - ''
+  Week2RoomCreatesRoutes:
+    Fn::And:
+      - Condition: Week2RoomRoutes
+      - Fn::Not:
+          - Condition: Week2RoomUsesExternalTargets
+  Week2BookingManaged:
+    Fn::And:
+      - Condition: Week2Enabled
+      - Fn::Equals:
+          - Ref: Week2BookingExistingServiceArn
+          - ''
+  Week2BookingRoutes:
+    Fn::And:
+      - Condition: Week2BookingManaged
+      - Condition: Week2SecureRoutes
+  Week2BookingUsesExternalTargets:
+    Fn::And:
+      - Condition: Week2Enabled
+      - Fn::Not:
+          - Fn::Equals:
+              - Ref: Week2BookingExistingTargetGroupArn
+              - ''
+  Week2BookingCreatesRoutes:
+    Fn::And:
+      - Condition: Week2BookingRoutes
+      - Fn::Not:
+          - Condition: Week2BookingUsesExternalTargets
+  Week2NotificationManaged:
+    Fn::And:
+      - Condition: Week2Enabled
+      - Fn::Equals:
+          - Ref: Week2NotificationExistingServiceArn
+          - ''
+  Week2NotificationRoutes:
+    Fn::And:
+      - Condition: Week2NotificationManaged
+      - Condition: Week2SecureRoutes
+  Week2NotificationUsesExternalTargets:
+    Fn::And:
+      - Condition: Week2Enabled
+      - Fn::Not:
+          - Fn::Equals:
+              - Ref: Week2NotificationExistingTargetGroupArn
+              - ''
+  Week2NotificationCreatesRoutes:
+    Fn::And:
+      - Condition: Week2NotificationRoutes
+      - Fn::Not:
+          - Condition: Week2NotificationUsesExternalTargets
+  Week2AnyManaged:
+    Fn::Or:
+      - Condition: Week2UserManaged
+      - Condition: Week2RoomManaged
+      - Condition: Week2BookingManaged
+      - Condition: Week2NotificationManaged
+  Week2MessagingOutput:
+    Fn::And:
+      - Condition: Week2Enabled
+      - Fn::Or:
+          - Condition: Week2CreateMessaging
+          - Condition: Week2UseExistingMessaging
+  Week2ManagedNetworkRules:
+    Fn::And:
+      - Condition: Week2AnyManaged
+      - Fn::Equals:
+          - Ref: Week2ProvisionSgRules
+          - 'true'
+  Week2ManagedNotificationAlbRules:
+    Fn::And:
+      - Condition: Week2ManagedNetworkRules
+      - Condition: Week2NotificationRoutes
 Resources:
   Vpc:
     Type: AWS::EC2::VPC
@@ -844,6 +1688,1741 @@ Resources:
         Value: '1'
       - Key: ManagedBy
         Value: CloudFormation
+  # Week 2 is additive. Verify existing resources first and supply actual ARNs.
+  # App tasks need a private RDS endpoint with the three schemas, scoped users,
+  # PassRole, ECR/Logs/Secrets access and creation of an internal ALB.
+  # Use external identifiers for manual backends, target/rule pairs, messaging
+  # and namespace. External services and rules are never taken over by this stack.
+  # Public-subnet task IPs provide egress, not public application ingress.
+  # Verify SG links and unused ALB priorities. Only anonymous Room GET is
+  # exposed in HTTP demo mode; credentialed APIs need a verified HTTPS listener.
+  # Use existing secret references and precise notification role policies.
+  # SMTP and automatic Booking/Room maintenance/outbox stay off by default.
+  Week2InternalAlbSg:
+    Type: AWS::EC2::SecurityGroup
+    Condition: Week2AnyManaged
+    Properties:
+      GroupDescription: Private StayViet backend ALB
+      VpcId:
+        Ref: Vpc
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 8081
+          ToPort: 8084
+          SourceSecurityGroupId:
+            Ref: UserSg
+        - IpProtocol: tcp
+          FromPort: 8081
+          ToPort: 8084
+          SourceSecurityGroupId:
+            Ref: RoomSg
+        - IpProtocol: tcp
+          FromPort: 8081
+          ToPort: 8084
+          SourceSecurityGroupId:
+            Ref: BookingSg
+        - IpProtocol: tcp
+          FromPort: 8081
+          ToPort: 8084
+          SourceSecurityGroupId:
+            Ref: NotificationSg
+      SecurityGroupEgress:
+        - IpProtocol: tcp
+          FromPort: 8081
+          ToPort: 8081
+          DestinationSecurityGroupId:
+            Ref: UserSg
+        - IpProtocol: tcp
+          FromPort: 8082
+          ToPort: 8082
+          DestinationSecurityGroupId:
+            Ref: RoomSg
+        - IpProtocol: tcp
+          FromPort: 8083
+          ToPort: 8083
+          DestinationSecurityGroupId:
+            Ref: BookingSg
+        - IpProtocol: tcp
+          FromPort: 8084
+          ToPort: 8084
+          DestinationSecurityGroupId:
+            Ref: NotificationSg
+      Tags:
+        - Key: Name
+          Value: stayviet-backend-alb-sg
+        - Key: Project
+          Value: HotelBooking
+        - Key: Component
+          Value: Application
+        - Key: ManagedBy
+          Value: CloudFormation
+        - Key: Owner
+          Value:
+            Ref: Week2OwnerTag
+        - Key: Environment
+          Value: Dev
+        - Key: Week
+          Value: '2'
+  Week2InternalAlb:
+    Type: AWS::ElasticLoadBalancingV2::LoadBalancer
+    Condition: Week2AnyManaged
+    Properties:
+      Type: application
+      Scheme: internal
+      SecurityGroups:
+        - Ref: Week2InternalAlbSg
+      Subnets:
+        - Ref: AppSubnetA
+        - Ref: AppSubnetB
+      Tags:
+        - Key: Name
+          Value: stayviet-backend-alb
+        - Key: Project
+          Value: HotelBooking
+        - Key: Component
+          Value: Application
+        - Key: ManagedBy
+          Value: CloudFormation
+        - Key: Owner
+          Value:
+            Ref: Week2OwnerTag
+        - Key: Environment
+          Value: Dev
+        - Key: Week
+          Value: '2'
+  Week2UserFromInternalAlb:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: Week2UserManaged
+    Properties:
+      GroupId:
+        Ref: UserSg
+      SourceSecurityGroupId:
+        Ref: Week2InternalAlbSg
+      IpProtocol: tcp
+      FromPort: 8081
+      ToPort: 8081
+  Week2UserInternalTargets:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Condition: Week2UserManaged
+    Properties:
+      VpcId:
+        Ref: Vpc
+      TargetType: ip
+      Port: 8081
+      Protocol: HTTP
+      HealthCheckPath: /actuator/health
+      Matcher:
+        HttpCode: '200'
+      Tags:
+        - Key: Name
+          Value: stayviet-internal-user
+        - Key: Project
+          Value: HotelBooking
+        - Key: Component
+          Value: Application
+        - Key: ManagedBy
+          Value: CloudFormation
+        - Key: Owner
+          Value:
+            Ref: Week2OwnerTag
+        - Key: Environment
+          Value: Dev
+        - Key: Week
+          Value: '2'
+  Week2UserInternalListener:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Condition: Week2UserManaged
+    Properties:
+      LoadBalancerArn:
+        Ref: Week2InternalAlb
+      Port: 8081
+      Protocol: HTTP
+      DefaultActions:
+        - Type: forward
+          TargetGroupArn:
+            Ref: Week2UserInternalTargets
+  Week2RoomFromInternalAlb:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: Week2RoomManaged
+    Properties:
+      GroupId:
+        Ref: RoomSg
+      SourceSecurityGroupId:
+        Ref: Week2InternalAlbSg
+      IpProtocol: tcp
+      FromPort: 8082
+      ToPort: 8082
+  Week2RoomInternalTargets:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Condition: Week2RoomManaged
+    Properties:
+      VpcId:
+        Ref: Vpc
+      TargetType: ip
+      Port: 8082
+      Protocol: HTTP
+      HealthCheckPath: /actuator/health
+      HealthCheckIntervalSeconds: 20
+      HealthCheckTimeoutSeconds: 5
+      HealthyThresholdCount: 2
+      UnhealthyThresholdCount: 3
+      Matcher:
+        HttpCode: '200'
+      Tags:
+        - Key: Name
+          Value: stayviet-internal-room
+        - Key: Project
+          Value: HotelBooking
+        - Key: Component
+          Value: Application
+        - Key: ManagedBy
+          Value: CloudFormation
+        - Key: Owner
+          Value:
+            Ref: Week2OwnerTag
+        - Key: Environment
+          Value: Dev
+        - Key: Week
+          Value: '2'
+  Week2RoomInternalListener:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Condition: Week2RoomManaged
+    Properties:
+      LoadBalancerArn:
+        Ref: Week2InternalAlb
+      Port: 8082
+      Protocol: HTTP
+      DefaultActions:
+        - Type: forward
+          TargetGroupArn:
+            Ref: Week2RoomInternalTargets
+  Week2BookingFromInternalAlb:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: Week2BookingManaged
+    Properties:
+      GroupId:
+        Ref: BookingSg
+      SourceSecurityGroupId:
+        Ref: Week2InternalAlbSg
+      IpProtocol: tcp
+      FromPort: 8083
+      ToPort: 8083
+  Week2BookingInternalTargets:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Condition: Week2BookingManaged
+    Properties:
+      VpcId:
+        Ref: Vpc
+      TargetType: ip
+      Port: 8083
+      Protocol: HTTP
+      HealthCheckPath: /actuator/health
+      Matcher:
+        HttpCode: '200'
+      Tags:
+        - Key: Name
+          Value: stayviet-internal-booking
+        - Key: Project
+          Value: HotelBooking
+        - Key: Component
+          Value: Application
+        - Key: ManagedBy
+          Value: CloudFormation
+        - Key: Owner
+          Value:
+            Ref: Week2OwnerTag
+        - Key: Environment
+          Value: Dev
+        - Key: Week
+          Value: '2'
+  Week2BookingInternalListener:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Condition: Week2BookingManaged
+    Properties:
+      LoadBalancerArn:
+        Ref: Week2InternalAlb
+      Port: 8083
+      Protocol: HTTP
+      DefaultActions:
+        - Type: forward
+          TargetGroupArn:
+            Ref: Week2BookingInternalTargets
+  Week2NotificationFromInternalAlb:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: Week2NotificationManaged
+    Properties:
+      GroupId:
+        Ref: NotificationSg
+      SourceSecurityGroupId:
+        Ref: Week2InternalAlbSg
+      IpProtocol: tcp
+      FromPort: 8084
+      ToPort: 8084
+  Week2NotificationInternalTargets:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Condition: Week2NotificationManaged
+    Properties:
+      VpcId:
+        Ref: Vpc
+      TargetType: ip
+      Port: 8084
+      Protocol: HTTP
+      HealthCheckPath: /actuator/health
+      Matcher:
+        HttpCode: '200'
+      Tags:
+        - Key: Name
+          Value: stayviet-internal-notification
+        - Key: Project
+          Value: HotelBooking
+        - Key: Component
+          Value: Application
+        - Key: ManagedBy
+          Value: CloudFormation
+        - Key: Owner
+          Value:
+            Ref: Week2OwnerTag
+        - Key: Environment
+          Value: Dev
+        - Key: Week
+          Value: '2'
+  Week2NotificationInternalListener:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Condition: Week2NotificationManaged
+    Properties:
+      LoadBalancerArn:
+        Ref: Week2InternalAlb
+      Port: 8084
+      Protocol: HTTP
+      DefaultActions:
+        - Type: forward
+          TargetGroupArn:
+            Ref: Week2NotificationInternalTargets
+  Week2EventsTopic:
+    Type: AWS::SNS::Topic
+    Condition: Week2CreateMessaging
+    Properties:
+      Tags:
+        - Key: Project
+          Value: HotelBooking
+        - Key: Component
+          Value: Application
+        - Key: ManagedBy
+          Value: CloudFormation
+        - Key: Owner
+          Value:
+            Ref: Week2OwnerTag
+        - Key: Environment
+          Value: Dev
+        - Key: Week
+          Value: '2'
+      KmsMasterKeyId: alias/aws/sns
+      TopicName:
+        Fn::Sub:
+          - stayviet-events-${Id}
+          - Id:
+              Fn::Select:
+                - 2
+                - Fn::Split:
+                    - /
+                    - Ref: AWS::StackId
+  Week2DeadLetterQueue:
+    Type: AWS::SQS::Queue
+    Condition: Week2CreateMessaging
+    Properties:
+      SqsManagedSseEnabled: true
+      MessageRetentionPeriod: 604800
+      Tags:
+        - Key: Project
+          Value: HotelBooking
+        - Key: Component
+          Value: Application
+        - Key: ManagedBy
+          Value: CloudFormation
+        - Key: Owner
+          Value:
+            Ref: Week2OwnerTag
+        - Key: Environment
+          Value: Dev
+        - Key: Week
+          Value: '2'
+      QueueName:
+        Fn::Sub:
+          - stayviet-events-dlq-${Id}
+          - Id:
+              Fn::Select:
+                - 2
+                - Fn::Split:
+                    - /
+                    - Ref: AWS::StackId
+  Week2EventsQueue:
+    Type: AWS::SQS::Queue
+    Condition: Week2CreateMessaging
+    Properties:
+      QueueName:
+        Fn::Sub:
+          - stayviet-events-${Id}
+          - Id:
+              Fn::Select:
+                - 2
+                - Fn::Split:
+                    - /
+                    - Ref: AWS::StackId
+      SqsManagedSseEnabled: true
+      VisibilityTimeout: 150
+      MessageRetentionPeriod: 86400
+      RedrivePolicy:
+        deadLetterTargetArn:
+          Fn::GetAtt:
+            - Week2DeadLetterQueue
+            - Arn
+        maxReceiveCount: 5
+      Tags:
+        - Key: Project
+          Value: HotelBooking
+        - Key: Component
+          Value: Application
+        - Key: ManagedBy
+          Value: CloudFormation
+        - Key: Owner
+          Value:
+            Ref: Week2OwnerTag
+        - Key: Environment
+          Value: Dev
+        - Key: Week
+          Value: '2'
+  Week2QueuePolicy:
+    Type: AWS::SQS::QueuePolicy
+    Condition: Week2CreateMessaging
+    Properties:
+      Queues:
+        - Ref: Week2EventsQueue
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: OnlyWeek2Topic
+            Effect: Allow
+            Principal:
+              Service: sns.amazonaws.com
+            Action: sqs:SendMessage
+            Resource:
+              Fn::GetAtt:
+                - Week2EventsQueue
+                - Arn
+            Condition:
+              ArnEquals:
+                aws:SourceArn:
+                  Ref: Week2EventsTopic
+              StringEquals:
+                aws:SourceAccount:
+                  Ref: AWS::AccountId
+  Week2RawSubscription:
+    Type: AWS::SNS::Subscription
+    Condition: Week2CreateMessaging
+    Properties:
+      Protocol: sqs
+      TopicArn:
+        Ref: Week2EventsTopic
+      Endpoint:
+        Fn::GetAtt:
+          - Week2EventsQueue
+          - Arn
+      RawMessageDelivery: true
+    DependsOn: Week2QueuePolicy
+  Week2UserFromRoom:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: Week2ManagedNetworkRules
+    Properties:
+      GroupId:
+        Ref: UserSg
+      IpProtocol: tcp
+      FromPort: 8081
+      ToPort: 8081
+      SourceSecurityGroupId:
+        Ref: RoomSg
+  Week2UserFromBooking:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: Week2ManagedNetworkRules
+    Properties:
+      GroupId:
+        Ref: UserSg
+      IpProtocol: tcp
+      FromPort: 8081
+      ToPort: 8081
+      SourceSecurityGroupId:
+        Ref: BookingSg
+  Week2UserFromNotification:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: Week2ManagedNetworkRules
+    Properties:
+      GroupId:
+        Ref: UserSg
+      IpProtocol: tcp
+      FromPort: 8081
+      ToPort: 8081
+      SourceSecurityGroupId:
+        Ref: NotificationSg
+  Week2NotificationFromUser:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: Week2ManagedNetworkRules
+    Properties:
+      GroupId:
+        Ref: NotificationSg
+      IpProtocol: tcp
+      FromPort: 8084
+      ToPort: 8084
+      SourceSecurityGroupId:
+        Ref: UserSg
+  Week2NotificationFromBooking:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: Week2ManagedNetworkRules
+    Properties:
+      GroupId:
+        Ref: NotificationSg
+      IpProtocol: tcp
+      FromPort: 8084
+      ToPort: 8084
+      SourceSecurityGroupId:
+        Ref: BookingSg
+  Week2NotificationFromAlb:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: Week2ManagedNotificationAlbRules
+    Properties:
+      GroupId:
+        Ref: NotificationSg
+      IpProtocol: tcp
+      FromPort: 8084
+      ToPort: 8084
+      SourceSecurityGroupId:
+        Ref: AlbSg
+  Week2AlbToNotification:
+    Type: AWS::EC2::SecurityGroupEgress
+    Condition: Week2ManagedNotificationAlbRules
+    Properties:
+      GroupId:
+        Ref: AlbSg
+      IpProtocol: tcp
+      FromPort: 8084
+      ToPort: 8084
+      DestinationSecurityGroupId:
+        Ref: NotificationSg
+  Week2DenyInternalApi:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Condition: Week2PublicRoutes
+    Properties:
+      ListenerArn:
+        Ref: Week2ListenerArn
+      Priority:
+        Ref: Week2InternalDenyPriority
+      Conditions:
+        - Field: path-pattern
+          PathPatternConfig:
+            RegexValues:
+              - ^/(internal|api/[^/]+/internal)(/.*)?$
+      Actions:
+        - Type: fixed-response
+          FixedResponseConfig:
+            StatusCode: '404'
+            ContentType: text/plain
+            MessageBody: Not found
+  Week2UserLogs:
+    Type: AWS::Logs::LogGroup
+    Condition: Week2UserManaged
+    Properties:
+      RetentionInDays: 7
+      Tags:
+        - Key: Project
+          Value: HotelBooking
+        - Key: Component
+          Value: Application
+        - Key: ManagedBy
+          Value: CloudFormation
+        - Key: Owner
+          Value:
+            Ref: Week2OwnerTag
+        - Key: Environment
+          Value: Dev
+        - Key: Week
+          Value: '2'
+      LogGroupName:
+        Fn::Sub:
+          - /ecs/stayviet-user-${Id}
+          - Id:
+              Fn::Select:
+                - 2
+                - Fn::Split:
+                    - /
+                    - Ref: AWS::StackId
+  Week2UserTask:
+    Type: AWS::ECS::TaskDefinition
+    Condition: Week2UserManaged
+    Properties:
+      Family:
+        Fn::Sub:
+          - stayviet-user-${Id}
+          - Id:
+              Fn::Select:
+                - 0
+                - Fn::Split:
+                    - '-'
+                    - Fn::Select:
+                        - 2
+                        - Fn::Split:
+                            - /
+                            - Ref: AWS::StackId
+      Cpu: '512'
+      Memory: '1024'
+      NetworkMode: awsvpc
+      RequiresCompatibilities:
+        - FARGATE
+      RuntimePlatform:
+        CpuArchitecture: X86_64
+        OperatingSystemFamily: LINUX
+      ExecutionRoleArn:
+        Ref: Week2ExecutionRoleArn
+      ContainerDefinitions:
+        - Name: user-service
+          Image:
+            Fn::Sub: ${UserRepository.RepositoryUri}:${Week2ImageTag}
+          Essential: true
+          PortMappings:
+            - Name: http
+              ContainerPort: 8081
+              Protocol: tcp
+              AppProtocol: http
+          Environment:
+            - Name: USER_SERVICE_PORT
+              Value: '8081'
+            - Name: USER_URL
+              Value:
+                Fn::Sub: http://${Week2InternalAlb.DNSName}:8081
+            - Name: JAVA_TOOL_OPTIONS
+              Value: -Xmx320m -XX:ActiveProcessorCount=2
+            - Name: SPRING_DATASOURCE_URL
+              Value:
+                Fn::Sub: jdbc:mysql://${Week2RdsEndpoint}:3306/user_db?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&sslMode=REQUIRED
+            - Name: SPRING_FLYWAY_ENABLED
+              Value: 'true'
+            - Name: SPRING_JPA_HIBERNATE_DDL_AUTO
+              Value: none
+            - Name: SPRING_SQL_INIT_MODE
+              Value: never
+            - Name: NOTIFICATION_URL
+              Value:
+                Fn::If:
+                  - Week2NotificationManaged
+                  -
+                    Fn::Sub: http://${Week2InternalAlb.DNSName}:8084
+                  - Ref: Week2NotificationExistingPrivateUrl
+            - Name: GOOGLE_CLIENT_ID
+              Value:
+                Ref: Week2GoogleClientId
+            - Name: HOTEL_LOCAL_ADMIN_EMAIL
+              Value: ''
+            - Name: HOTEL_LOCAL_ADMIN_PASSWORD
+              Value: ''
+            - Name: HOTEL_LOCAL_CUSTOMER_EMAIL
+              Value: ''
+            - Name: HOTEL_LOCAL_CUSTOMER_PASSWORD
+              Value: ''
+          Secrets:
+            - Name: HOTEL_JWT_SECRET
+              ValueFrom:
+                Fn::Sub: '${Week2SigningSecretArn}:jwtSecret::'
+            - Name: HOTEL_INTERNAL_SECRET
+              ValueFrom:
+                Fn::Sub: '${Week2SigningSecretArn}:internalSecret::'
+            - Name: MYSQL_USER
+              ValueFrom:
+                Fn::Sub: '${Week2UserDbSecretArn}:username::'
+            - Name: MYSQL_PASSWORD
+              ValueFrom:
+                Fn::Sub: '${Week2UserDbSecretArn}:password::'
+          HealthCheck:
+            Command:
+              - CMD-SHELL
+              - 'bash -ec ''exec 3<>/dev/tcp/127.0.0.1/8081; printf "GET /actuator/health HTTP/1.0\r\nHost:
+                localhost\r\n\r\n" >&3; read -r protocol status rest <&3; test "$status" = 200'''
+            Interval: 15
+            Timeout: 5
+            Retries: 5
+            StartPeriod: 65
+          LogConfiguration:
+            LogDriver: awslogs
+            Options:
+              awslogs-group:
+                Ref: Week2UserLogs
+              awslogs-region:
+                Ref: AWS::Region
+              awslogs-stream-prefix: ecs
+      Tags:
+        - Key: Project
+          Value: HotelBooking
+        - Key: Component
+          Value: Application
+        - Key: ManagedBy
+          Value: CloudFormation
+        - Key: Owner
+          Value:
+            Ref: Week2OwnerTag
+        - Key: Environment
+          Value: Dev
+        - Key: Week
+          Value: '2'
+  Week2UserTargets:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Condition: Week2UserCreatesRoutes
+    Properties:
+      Name:
+        Fn::Sub:
+          - stayviet-user-${Id}
+          - Id:
+              Fn::Select:
+                - 0
+                - Fn::Split:
+                    - '-'
+                    - Fn::Select:
+                        - 2
+                        - Fn::Split:
+                            - /
+                            - Ref: AWS::StackId
+      VpcId:
+        Ref: Vpc
+      TargetType: ip
+      Protocol: HTTP
+      Port: 8081
+      HealthCheckPath: /actuator/health
+      HealthCheckPort: traffic-port
+      HealthCheckProtocol: HTTP
+      HealthCheckIntervalSeconds: 20
+      HealthCheckTimeoutSeconds: 5
+      HealthyThresholdCount: 2
+      UnhealthyThresholdCount: 3
+      Matcher:
+        HttpCode: '200'
+      Tags:
+        - Key: Project
+          Value: HotelBooking
+        - Key: Component
+          Value: Application
+        - Key: ManagedBy
+          Value: CloudFormation
+        - Key: Owner
+          Value:
+            Ref: Week2OwnerTag
+        - Key: Environment
+          Value: Dev
+        - Key: Week
+          Value: '2'
+  Week2UserRoute:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Condition: Week2UserCreatesRoutes
+    Properties:
+      ListenerArn:
+        Ref: Week2ListenerArn
+      Priority:
+        Ref: Week2UserPriority
+      Conditions:
+        - Field: path-pattern
+          PathPatternConfig:
+            Values:
+              - /api/auth
+              - /api/auth/*
+      Actions:
+        - Type: forward
+          TargetGroupArn:
+            Ref: Week2UserTargets
+    DependsOn: Week2DenyInternalApi
+  Week2UserService:
+    DependsOn:
+      - Week2UserInternalListener
+      - Week2UserFromInternalAlb
+    Type: AWS::ECS::Service
+    Condition: Week2UserManaged
+    Properties:
+      ServiceName:
+        Fn::Sub:
+          - stayviet-user-${Id}
+          - Id:
+              Fn::Select:
+                - 0
+                - Fn::Split:
+                    - '-'
+                    - Fn::Select:
+                        - 2
+                        - Fn::Split:
+                            - /
+                            - Ref: AWS::StackId
+      Cluster:
+        Fn::If:
+          - Week2UseExistingCluster
+          - Ref: Week2ExistingClusterArn
+          - Fn::If:
+              - EnableEcsCluster
+              - Ref: Cluster
+              - Ref: AWS::NoValue
+      TaskDefinition:
+        Ref: Week2UserTask
+      DesiredCount:
+        Ref: Week2UserCount
+      LaunchType: FARGATE
+      PlatformVersion: 1.4.0
+      DeploymentConfiguration:
+        DeploymentCircuitBreaker:
+          Enable: true
+          Rollback: true
+        MaximumPercent: 200
+        MinimumHealthyPercent: 100
+      EnableExecuteCommand: false
+      NetworkConfiguration:
+        AwsvpcConfiguration:
+          AssignPublicIp: ENABLED
+          SecurityGroups:
+            - Ref: UserSg
+          Subnets:
+            - Ref: PublicSubnetA
+            - Ref: PublicSubnetB
+      LoadBalancers:
+        - ContainerName: user-service
+          ContainerPort: 8081
+          TargetGroupArn:
+            Ref: Week2UserInternalTargets
+        - Fn::If:
+            - Week2UserRoutes
+            - ContainerName: user-service
+              ContainerPort: 8081
+              TargetGroupArn:
+                Fn::If:
+                  - Week2UserUsesExternalTargets
+                  - Ref: Week2UserExistingTargetGroupArn
+                  - Fn::Select:
+                      - 0
+                      - - Ref: Week2UserTargets
+                        - Ref: Week2UserRoute
+            - Ref: AWS::NoValue
+      HealthCheckGracePeriodSeconds: 120
+      Tags:
+        - Key: Project
+          Value: HotelBooking
+        - Key: Component
+          Value: Application
+        - Key: ManagedBy
+          Value: CloudFormation
+        - Key: Owner
+          Value:
+            Ref: Week2OwnerTag
+        - Key: Environment
+          Value: Dev
+        - Key: Week
+          Value: '2'
+  Week2RoomLogs:
+    Type: AWS::Logs::LogGroup
+    Condition: Week2RoomManaged
+    Properties:
+      RetentionInDays: 7
+      Tags:
+        - Key: Project
+          Value: HotelBooking
+        - Key: Component
+          Value: Application
+        - Key: ManagedBy
+          Value: CloudFormation
+        - Key: Owner
+          Value:
+            Ref: Week2OwnerTag
+        - Key: Environment
+          Value: Dev
+        - Key: Week
+          Value: '2'
+      LogGroupName:
+        Fn::Sub:
+          - /ecs/stayviet-room-${Id}
+          - Id:
+              Fn::Select:
+                - 2
+                - Fn::Split:
+                    - /
+                    - Ref: AWS::StackId
+  Week2RoomTask:
+    Type: AWS::ECS::TaskDefinition
+    Condition: Week2RoomManaged
+    Properties:
+      Family:
+        Fn::Sub:
+          - stayviet-room-${Id}
+          - Id:
+              Fn::Select:
+                - 0
+                - Fn::Split:
+                    - '-'
+                    - Fn::Select:
+                        - 2
+                        - Fn::Split:
+                            - /
+                            - Ref: AWS::StackId
+      Cpu: '512'
+      Memory: '1024'
+      NetworkMode: awsvpc
+      RequiresCompatibilities:
+        - FARGATE
+      RuntimePlatform:
+        CpuArchitecture: X86_64
+        OperatingSystemFamily: LINUX
+      ExecutionRoleArn:
+        Ref: Week2ExecutionRoleArn
+      ContainerDefinitions:
+        - Name: room-service
+          Image:
+            Fn::Sub: ${RoomRepository.RepositoryUri}:${Week2ImageTag}
+          Essential: true
+          PortMappings:
+            - Name: http
+              ContainerPort: 8082
+              Protocol: tcp
+              AppProtocol: http
+          Environment:
+            - Name: ROOM_SERVICE_PORT
+              Value: '8082'
+            - Name: USER_URL
+              Value:
+                Fn::If:
+                  - Week2UserManaged
+                  -
+                    Fn::Sub: http://${Week2InternalAlb.DNSName}:8081
+                  - Ref: Week2UserExistingPrivateUrl
+            - Name: JAVA_TOOL_OPTIONS
+              Value: -Xmx320m -XX:ActiveProcessorCount=2
+            - Name: SPRING_DATASOURCE_URL
+              Value:
+                Fn::Sub: jdbc:mysql://${Week2RdsEndpoint}:3306/room_db?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&sslMode=REQUIRED
+            - Name: SPRING_FLYWAY_ENABLED
+              Value: 'true'
+            - Name: SPRING_JPA_HIBERNATE_DDL_AUTO
+              Value: none
+            - Name: SPRING_SQL_INIT_MODE
+              Value: never
+            - Name: STAYVIET_MAINTENANCE_ENABLED
+              Value:
+                Ref: Week2EnableMaintenance
+          Secrets:
+            - Name: HOTEL_JWT_SECRET
+              ValueFrom:
+                Fn::Sub: '${Week2SigningSecretArn}:jwtSecret::'
+            - Name: HOTEL_INTERNAL_SECRET
+              ValueFrom:
+                Fn::Sub: '${Week2SigningSecretArn}:internalSecret::'
+            - Name: MYSQL_USER
+              ValueFrom:
+                Fn::Sub: '${Week2RoomDbSecretArn}:username::'
+            - Name: MYSQL_PASSWORD
+              ValueFrom:
+                Fn::Sub: '${Week2RoomDbSecretArn}:password::'
+          HealthCheck:
+            Command:
+              - CMD-SHELL
+              - 'bash -ec ''exec 3<>/dev/tcp/127.0.0.1/8082; printf "GET /actuator/health HTTP/1.0\r\nHost:
+                localhost\r\n\r\n" >&3; read -r protocol status rest <&3; test "$status" = 200'''
+            Interval: 15
+            Timeout: 5
+            Retries: 5
+            StartPeriod: 65
+          LogConfiguration:
+            LogDriver: awslogs
+            Options:
+              awslogs-group:
+                Ref: Week2RoomLogs
+              awslogs-region:
+                Ref: AWS::Region
+              awslogs-stream-prefix: ecs
+      Tags:
+        - Key: Project
+          Value: HotelBooking
+        - Key: Component
+          Value: Application
+        - Key: ManagedBy
+          Value: CloudFormation
+        - Key: Owner
+          Value:
+            Ref: Week2OwnerTag
+        - Key: Environment
+          Value: Dev
+        - Key: Week
+          Value: '2'
+  Week2RoomTargets:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Condition: Week2RoomCreatesRoutes
+    Properties:
+      Name:
+        Fn::Sub:
+          - stayviet-room-${Id}
+          - Id:
+              Fn::Select:
+                - 0
+                - Fn::Split:
+                    - '-'
+                    - Fn::Select:
+                        - 2
+                        - Fn::Split:
+                            - /
+                            - Ref: AWS::StackId
+      VpcId:
+        Ref: Vpc
+      TargetType: ip
+      Protocol: HTTP
+      Port: 8082
+      HealthCheckPath: /actuator/health
+      HealthCheckPort: traffic-port
+      HealthCheckProtocol: HTTP
+      HealthCheckIntervalSeconds: 20
+      HealthCheckTimeoutSeconds: 5
+      HealthyThresholdCount: 2
+      UnhealthyThresholdCount: 3
+      Matcher:
+        HttpCode: '200'
+      Tags:
+        - Key: Project
+          Value: HotelBooking
+        - Key: Component
+          Value: Application
+        - Key: ManagedBy
+          Value: CloudFormation
+        - Key: Owner
+          Value:
+            Ref: Week2OwnerTag
+        - Key: Environment
+          Value: Dev
+        - Key: Week
+          Value: '2'
+  Week2RoomRoute:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Condition: Week2RoomCreatesRoutes
+    Properties:
+      ListenerArn:
+        Ref: Week2ListenerArn
+      Priority:
+        Ref: Week2RoomPriority
+      Conditions:
+        - Field: path-pattern
+          PathPatternConfig:
+            Fn::If:
+              - Week2SecureRoutes
+              - Values:
+                  - /api/rooms
+                  - /api/rooms/*
+              - RegexValues:
+                  - ^/api/rooms(/(destinations|amenities|photos/[0-9]+))?$
+        - Fn::If:
+            - Week2SecureRoutes
+            - Ref: AWS::NoValue
+            - Field: http-request-method
+              HttpRequestMethodConfig:
+                Values:
+                  - GET
+      Actions:
+        - Type: forward
+          TargetGroupArn:
+            Ref: Week2RoomTargets
+    DependsOn: Week2DenyInternalApi
+  Week2RoomService:
+    DependsOn:
+      - Week2RoomInternalListener
+      - Week2RoomFromInternalAlb
+    Type: AWS::ECS::Service
+    Condition: Week2RoomManaged
+    Properties:
+      ServiceName:
+        Fn::Sub:
+          - stayviet-room-${Id}
+          - Id:
+              Fn::Select:
+                - 0
+                - Fn::Split:
+                    - '-'
+                    - Fn::Select:
+                        - 2
+                        - Fn::Split:
+                            - /
+                            - Ref: AWS::StackId
+      Cluster:
+        Fn::If:
+          - Week2UseExistingCluster
+          - Ref: Week2ExistingClusterArn
+          - Fn::If:
+              - EnableEcsCluster
+              - Ref: Cluster
+              - Ref: AWS::NoValue
+      TaskDefinition:
+        Ref: Week2RoomTask
+      DesiredCount:
+        Ref: Week2RoomCount
+      LaunchType: FARGATE
+      PlatformVersion: 1.4.0
+      DeploymentConfiguration:
+        DeploymentCircuitBreaker:
+          Enable: true
+          Rollback: true
+        MaximumPercent: 200
+        MinimumHealthyPercent: 100
+      EnableExecuteCommand: false
+      NetworkConfiguration:
+        AwsvpcConfiguration:
+          AssignPublicIp: ENABLED
+          SecurityGroups:
+            - Ref: RoomSg
+          Subnets:
+            - Ref: PublicSubnetA
+            - Ref: PublicSubnetB
+      LoadBalancers:
+        - ContainerName: room-service
+          ContainerPort: 8082
+          TargetGroupArn:
+            Ref: Week2RoomInternalTargets
+        - Fn::If:
+            - Week2RoomRoutes
+            - ContainerName: room-service
+              ContainerPort: 8082
+              TargetGroupArn:
+                Fn::If:
+                  - Week2RoomUsesExternalTargets
+                  - Ref: Week2RoomExistingTargetGroupArn
+                  - Fn::Select:
+                      - 0
+                      - - Ref: Week2RoomTargets
+                        - Ref: Week2RoomRoute
+            - Ref: AWS::NoValue
+      HealthCheckGracePeriodSeconds: 120
+      Tags:
+        - Key: Project
+          Value: HotelBooking
+        - Key: Component
+          Value: Application
+        - Key: ManagedBy
+          Value: CloudFormation
+        - Key: Owner
+          Value:
+            Ref: Week2OwnerTag
+        - Key: Environment
+          Value: Dev
+        - Key: Week
+          Value: '2'
+  Week2BookingLogs:
+    Type: AWS::Logs::LogGroup
+    Condition: Week2BookingManaged
+    Properties:
+      RetentionInDays: 7
+      Tags:
+        - Key: Project
+          Value: HotelBooking
+        - Key: Component
+          Value: Application
+        - Key: ManagedBy
+          Value: CloudFormation
+        - Key: Owner
+          Value:
+            Ref: Week2OwnerTag
+        - Key: Environment
+          Value: Dev
+        - Key: Week
+          Value: '2'
+      LogGroupName:
+        Fn::Sub:
+          - /ecs/stayviet-booking-${Id}
+          - Id:
+              Fn::Select:
+                - 2
+                - Fn::Split:
+                    - /
+                    - Ref: AWS::StackId
+  Week2BookingTask:
+    Type: AWS::ECS::TaskDefinition
+    Condition: Week2BookingManaged
+    Properties:
+      Family:
+        Fn::Sub:
+          - stayviet-booking-${Id}
+          - Id:
+              Fn::Select:
+                - 0
+                - Fn::Split:
+                    - '-'
+                    - Fn::Select:
+                        - 2
+                        - Fn::Split:
+                            - /
+                            - Ref: AWS::StackId
+      Cpu: '512'
+      Memory: '1024'
+      NetworkMode: awsvpc
+      RequiresCompatibilities:
+        - FARGATE
+      RuntimePlatform:
+        CpuArchitecture: X86_64
+        OperatingSystemFamily: LINUX
+      ExecutionRoleArn:
+        Ref: Week2ExecutionRoleArn
+      ContainerDefinitions:
+        - Name: booking-service
+          Image:
+            Fn::Sub: ${BookingRepository.RepositoryUri}:${Week2ImageTag}
+          Essential: true
+          PortMappings:
+            - Name: http
+              ContainerPort: 8083
+              Protocol: tcp
+              AppProtocol: http
+          Environment:
+            - Name: BOOKING_SERVICE_PORT
+              Value: '8083'
+            - Name: USER_URL
+              Value:
+                Fn::If:
+                  - Week2UserManaged
+                  -
+                    Fn::Sub: http://${Week2InternalAlb.DNSName}:8081
+                  - Ref: Week2UserExistingPrivateUrl
+            - Name: JAVA_TOOL_OPTIONS
+              Value: -Xmx320m -XX:ActiveProcessorCount=2
+            - Name: SPRING_DATASOURCE_URL
+              Value:
+                Fn::Sub: jdbc:mysql://${Week2RdsEndpoint}:3306/booking_db?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&sslMode=REQUIRED
+            - Name: SPRING_FLYWAY_ENABLED
+              Value: 'true'
+            - Name: SPRING_JPA_HIBERNATE_DDL_AUTO
+              Value: none
+            - Name: SPRING_SQL_INIT_MODE
+              Value: never
+            - Name: STAYVIET_MAINTENANCE_ENABLED
+              Value:
+                Ref: Week2EnableMaintenance
+            - Name: ROOM_URL
+              Value:
+                Fn::If:
+                  - Week2RoomManaged
+                  -
+                    Fn::Sub: http://${Week2InternalAlb.DNSName}:8082
+                  - Ref: Week2RoomExistingPrivateUrl
+            - Name: NOTIFICATION_URL
+              Value:
+                Fn::If:
+                  - Week2NotificationManaged
+                  -
+                    Fn::Sub: http://${Week2InternalAlb.DNSName}:8084
+                  - Ref: Week2NotificationExistingPrivateUrl
+          Secrets:
+            - Name: HOTEL_JWT_SECRET
+              ValueFrom:
+                Fn::Sub: '${Week2SigningSecretArn}:jwtSecret::'
+            - Name: HOTEL_INTERNAL_SECRET
+              ValueFrom:
+                Fn::Sub: '${Week2SigningSecretArn}:internalSecret::'
+            - Name: MYSQL_USER
+              ValueFrom:
+                Fn::Sub: '${Week2BookingDbSecretArn}:username::'
+            - Name: MYSQL_PASSWORD
+              ValueFrom:
+                Fn::Sub: '${Week2BookingDbSecretArn}:password::'
+          HealthCheck:
+            Command:
+              - CMD-SHELL
+              - 'bash -ec ''exec 3<>/dev/tcp/127.0.0.1/8083; printf "GET /actuator/health HTTP/1.0\r\nHost:
+                localhost\r\n\r\n" >&3; read -r protocol status rest <&3; test "$status" = 200'''
+            Interval: 15
+            Timeout: 5
+            Retries: 5
+            StartPeriod: 65
+          LogConfiguration:
+            LogDriver: awslogs
+            Options:
+              awslogs-group:
+                Ref: Week2BookingLogs
+              awslogs-region:
+                Ref: AWS::Region
+              awslogs-stream-prefix: ecs
+      Tags:
+        - Key: Project
+          Value: HotelBooking
+        - Key: Component
+          Value: Application
+        - Key: ManagedBy
+          Value: CloudFormation
+        - Key: Owner
+          Value:
+            Ref: Week2OwnerTag
+        - Key: Environment
+          Value: Dev
+        - Key: Week
+          Value: '2'
+  Week2BookingTargets:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Condition: Week2BookingCreatesRoutes
+    Properties:
+      Name:
+        Fn::Sub:
+          - stayviet-booking-${Id}
+          - Id:
+              Fn::Select:
+                - 0
+                - Fn::Split:
+                    - '-'
+                    - Fn::Select:
+                        - 2
+                        - Fn::Split:
+                            - /
+                            - Ref: AWS::StackId
+      VpcId:
+        Ref: Vpc
+      TargetType: ip
+      Protocol: HTTP
+      Port: 8083
+      HealthCheckPath: /actuator/health
+      HealthCheckPort: traffic-port
+      HealthCheckProtocol: HTTP
+      HealthCheckIntervalSeconds: 20
+      HealthCheckTimeoutSeconds: 5
+      HealthyThresholdCount: 2
+      UnhealthyThresholdCount: 3
+      Matcher:
+        HttpCode: '200'
+      Tags:
+        - Key: Project
+          Value: HotelBooking
+        - Key: Component
+          Value: Application
+        - Key: ManagedBy
+          Value: CloudFormation
+        - Key: Owner
+          Value:
+            Ref: Week2OwnerTag
+        - Key: Environment
+          Value: Dev
+        - Key: Week
+          Value: '2'
+  Week2BookingRoute:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Condition: Week2BookingCreatesRoutes
+    Properties:
+      ListenerArn:
+        Ref: Week2ListenerArn
+      Priority:
+        Ref: Week2BookingPriority
+      Conditions:
+        - Field: path-pattern
+          PathPatternConfig:
+            Values:
+              - /api/bookings
+              - /api/bookings/*
+      Actions:
+        - Type: forward
+          TargetGroupArn:
+            Ref: Week2BookingTargets
+    DependsOn: Week2DenyInternalApi
+  Week2BookingService:
+    DependsOn:
+      - Week2BookingInternalListener
+      - Week2BookingFromInternalAlb
+    Type: AWS::ECS::Service
+    Condition: Week2BookingManaged
+    Properties:
+      ServiceName:
+        Fn::Sub:
+          - stayviet-booking-${Id}
+          - Id:
+              Fn::Select:
+                - 0
+                - Fn::Split:
+                    - '-'
+                    - Fn::Select:
+                        - 2
+                        - Fn::Split:
+                            - /
+                            - Ref: AWS::StackId
+      Cluster:
+        Fn::If:
+          - Week2UseExistingCluster
+          - Ref: Week2ExistingClusterArn
+          - Fn::If:
+              - EnableEcsCluster
+              - Ref: Cluster
+              - Ref: AWS::NoValue
+      TaskDefinition:
+        Ref: Week2BookingTask
+      DesiredCount:
+        Ref: Week2BookingCount
+      LaunchType: FARGATE
+      PlatformVersion: 1.4.0
+      DeploymentConfiguration:
+        DeploymentCircuitBreaker:
+          Enable: true
+          Rollback: true
+        MaximumPercent: 200
+        MinimumHealthyPercent: 100
+      EnableExecuteCommand: false
+      NetworkConfiguration:
+        AwsvpcConfiguration:
+          AssignPublicIp: ENABLED
+          SecurityGroups:
+            - Ref: BookingSg
+          Subnets:
+            - Ref: PublicSubnetA
+            - Ref: PublicSubnetB
+      LoadBalancers:
+        - ContainerName: booking-service
+          ContainerPort: 8083
+          TargetGroupArn:
+            Ref: Week2BookingInternalTargets
+        - Fn::If:
+            - Week2BookingRoutes
+            - ContainerName: booking-service
+              ContainerPort: 8083
+              TargetGroupArn:
+                Fn::If:
+                  - Week2BookingUsesExternalTargets
+                  - Ref: Week2BookingExistingTargetGroupArn
+                  - Fn::Select:
+                      - 0
+                      - - Ref: Week2BookingTargets
+                        - Ref: Week2BookingRoute
+            - Ref: AWS::NoValue
+      HealthCheckGracePeriodSeconds: 120
+      Tags:
+        - Key: Project
+          Value: HotelBooking
+        - Key: Component
+          Value: Application
+        - Key: ManagedBy
+          Value: CloudFormation
+        - Key: Owner
+          Value:
+            Ref: Week2OwnerTag
+        - Key: Environment
+          Value: Dev
+        - Key: Week
+          Value: '2'
+  Week2NotificationLogs:
+    Type: AWS::Logs::LogGroup
+    Condition: Week2NotificationManaged
+    Properties:
+      RetentionInDays: 7
+      Tags:
+        - Key: Project
+          Value: HotelBooking
+        - Key: Component
+          Value: Application
+        - Key: ManagedBy
+          Value: CloudFormation
+        - Key: Owner
+          Value:
+            Ref: Week2OwnerTag
+        - Key: Environment
+          Value: Dev
+        - Key: Week
+          Value: '2'
+      LogGroupName:
+        Fn::Sub:
+          - /ecs/stayviet-notification-${Id}
+          - Id:
+              Fn::Select:
+                - 2
+                - Fn::Split:
+                    - /
+                    - Ref: AWS::StackId
+  Week2NotificationTask:
+    Type: AWS::ECS::TaskDefinition
+    Condition: Week2NotificationManaged
+    Properties:
+      Family:
+        Fn::Sub:
+          - stayviet-notification-${Id}
+          - Id:
+              Fn::Select:
+                - 0
+                - Fn::Split:
+                    - '-'
+                    - Fn::Select:
+                        - 2
+                        - Fn::Split:
+                            - /
+                            - Ref: AWS::StackId
+      Cpu: '512'
+      Memory: '1024'
+      NetworkMode: awsvpc
+      RequiresCompatibilities:
+        - FARGATE
+      RuntimePlatform:
+        CpuArchitecture: X86_64
+        OperatingSystemFamily: LINUX
+      ExecutionRoleArn:
+        Ref: Week2ExecutionRoleArn
+      TaskRoleArn:
+        Ref: Week2NotificationTaskRoleArn
+      ContainerDefinitions:
+        - Name: notification-service
+          Image:
+            Fn::Sub: ${NotificationRepository.RepositoryUri}:${Week2ImageTag}
+          Essential: true
+          PortMappings:
+            - Name: http
+              ContainerPort: 8084
+              Protocol: tcp
+              AppProtocol: http
+          Environment:
+            - Name: NOTIFICATION_SERVICE_PORT
+              Value: '8084'
+            - Name: USER_URL
+              Value:
+                Fn::If:
+                  - Week2UserManaged
+                  -
+                    Fn::Sub: http://${Week2InternalAlb.DNSName}:8081
+                  - Ref: Week2UserExistingPrivateUrl
+            - Name: JAVA_TOOL_OPTIONS
+              Value: -Xmx320m -XX:ActiveProcessorCount=2
+            - Name: AWS_REGION
+              Value:
+                Ref: AWS::Region
+            - Name: AWS_ENDPOINT_URL_SQS
+              Value:
+                Fn::Sub: https://sqs.${AWS::Region}.${AWS::URLSuffix}
+            - Name: HOTEL_TOPIC_ARN
+              Value:
+                Fn::If:
+                  - Week2CreateMessaging
+                  - Ref: Week2EventsTopic
+                  - Ref: Week2ExistingTopicArn
+            - Name: HOTEL_QUEUE_NAME
+              Value:
+                Fn::If:
+                  - Week2CreateMessaging
+                  - Fn::GetAtt:
+                      - Week2EventsQueue
+                      - QueueName
+                  - Ref: Week2ExistingQueueName
+            - Name: HOTEL_NOTIFICATION_TABLE
+              Value:
+                Ref: Week2DynamoTableName
+            - Name: SMTP_AUTH
+              Value: 'true'
+            - Name: SMTP_TLS
+              Value: 'true'
+            - Fn::If:
+                - Week2EnableSmtp
+                - Ref: AWS::NoValue
+                - Name: SMTP_HOST
+                  Value: smtp-disabled
+          Secrets:
+            - Name: HOTEL_JWT_SECRET
+              ValueFrom:
+                Fn::Sub: '${Week2SigningSecretArn}:jwtSecret::'
+            - Name: HOTEL_INTERNAL_SECRET
+              ValueFrom:
+                Fn::Sub: '${Week2SigningSecretArn}:internalSecret::'
+            - Fn::If:
+                - Week2EnableSmtp
+                - Name: SMTP_HOST
+                  ValueFrom:
+                    Fn::Sub: '${Week2SmtpSecretArn}:host::'
+                - Ref: AWS::NoValue
+            - Fn::If:
+                - Week2EnableSmtp
+                - Name: SMTP_PORT
+                  ValueFrom:
+                    Fn::Sub: '${Week2SmtpSecretArn}:port::'
+                - Ref: AWS::NoValue
+            - Fn::If:
+                - Week2EnableSmtp
+                - Name: SMTP_USER
+                  ValueFrom:
+                    Fn::Sub: '${Week2SmtpSecretArn}:username::'
+                - Ref: AWS::NoValue
+            - Fn::If:
+                - Week2EnableSmtp
+                - Name: SMTP_PASSWORD
+                  ValueFrom:
+                    Fn::Sub: '${Week2SmtpSecretArn}:password::'
+                - Ref: AWS::NoValue
+            - Fn::If:
+                - Week2EnableSmtp
+                - Name: SMTP_FROM
+                  ValueFrom:
+                    Fn::Sub: '${Week2SmtpSecretArn}:from::'
+                - Ref: AWS::NoValue
+          HealthCheck:
+            Command:
+              - CMD-SHELL
+              - 'bash -ec ''exec 3<>/dev/tcp/127.0.0.1/8084; printf "GET /actuator/health HTTP/1.0\r\nHost:
+                localhost\r\n\r\n" >&3; read -r protocol status rest <&3; test "$status" = 200'''
+            Interval: 15
+            Timeout: 5
+            Retries: 5
+            StartPeriod: 65
+          LogConfiguration:
+            LogDriver: awslogs
+            Options:
+              awslogs-group:
+                Ref: Week2NotificationLogs
+              awslogs-region:
+                Ref: AWS::Region
+              awslogs-stream-prefix: ecs
+      Tags:
+        - Key: Project
+          Value: HotelBooking
+        - Key: Component
+          Value: Application
+        - Key: ManagedBy
+          Value: CloudFormation
+        - Key: Owner
+          Value:
+            Ref: Week2OwnerTag
+        - Key: Environment
+          Value: Dev
+        - Key: Week
+          Value: '2'
+  Week2NotificationTargets:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Condition: Week2NotificationCreatesRoutes
+    Properties:
+      Name:
+        Fn::Sub:
+          - stayviet-notification-${Id}
+          - Id:
+              Fn::Select:
+                - 0
+                - Fn::Split:
+                    - '-'
+                    - Fn::Select:
+                        - 2
+                        - Fn::Split:
+                            - /
+                            - Ref: AWS::StackId
+      VpcId:
+        Ref: Vpc
+      TargetType: ip
+      Protocol: HTTP
+      Port: 8084
+      HealthCheckPath: /actuator/health
+      HealthCheckPort: traffic-port
+      HealthCheckProtocol: HTTP
+      HealthCheckIntervalSeconds: 20
+      HealthCheckTimeoutSeconds: 5
+      HealthyThresholdCount: 2
+      UnhealthyThresholdCount: 3
+      Matcher:
+        HttpCode: '200'
+      Tags:
+        - Key: Project
+          Value: HotelBooking
+        - Key: Component
+          Value: Application
+        - Key: ManagedBy
+          Value: CloudFormation
+        - Key: Owner
+          Value:
+            Ref: Week2OwnerTag
+        - Key: Environment
+          Value: Dev
+        - Key: Week
+          Value: '2'
+  Week2NotificationRoute:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Condition: Week2NotificationCreatesRoutes
+    Properties:
+      ListenerArn:
+        Ref: Week2ListenerArn
+      Priority:
+        Ref: Week2NotificationPriority
+      Conditions:
+        - Field: path-pattern
+          PathPatternConfig:
+            Values:
+              - /api/notifications
+              - /api/notifications/*
+      Actions:
+        - Type: forward
+          TargetGroupArn:
+            Ref: Week2NotificationTargets
+    DependsOn: Week2DenyInternalApi
+  Week2NotificationService:
+    DependsOn:
+      - Week2NotificationInternalListener
+      - Week2NotificationFromInternalAlb
+    Type: AWS::ECS::Service
+    Condition: Week2NotificationManaged
+    Properties:
+      ServiceName:
+        Fn::Sub:
+          - stayviet-notification-${Id}
+          - Id:
+              Fn::Select:
+                - 0
+                - Fn::Split:
+                    - '-'
+                    - Fn::Select:
+                        - 2
+                        - Fn::Split:
+                            - /
+                            - Ref: AWS::StackId
+      Cluster:
+        Fn::If:
+          - Week2UseExistingCluster
+          - Ref: Week2ExistingClusterArn
+          - Fn::If:
+              - EnableEcsCluster
+              - Ref: Cluster
+              - Ref: AWS::NoValue
+      TaskDefinition:
+        Ref: Week2NotificationTask
+      DesiredCount:
+        Ref: Week2NotificationCount
+      LaunchType: FARGATE
+      PlatformVersion: 1.4.0
+      DeploymentConfiguration:
+        DeploymentCircuitBreaker:
+          Enable: true
+          Rollback: true
+        MaximumPercent: 200
+        MinimumHealthyPercent: 100
+      EnableExecuteCommand: false
+      NetworkConfiguration:
+        AwsvpcConfiguration:
+          AssignPublicIp: ENABLED
+          SecurityGroups:
+            - Ref: NotificationSg
+          Subnets:
+            - Ref: PublicSubnetA
+            - Ref: PublicSubnetB
+      LoadBalancers:
+        - ContainerName: notification-service
+          ContainerPort: 8084
+          TargetGroupArn:
+            Ref: Week2NotificationInternalTargets
+        - Fn::If:
+            - Week2NotificationRoutes
+            - ContainerName: notification-service
+              ContainerPort: 8084
+              TargetGroupArn:
+                Fn::If:
+                  - Week2NotificationUsesExternalTargets
+                  - Ref: Week2NotificationExistingTargetGroupArn
+                  - Fn::Select:
+                      - 0
+                      - - Ref: Week2NotificationTargets
+                        - Ref: Week2NotificationRoute
+            - Ref: AWS::NoValue
+      HealthCheckGracePeriodSeconds: 120
+      Tags:
+        - Key: Project
+          Value: HotelBooking
+        - Key: Component
+          Value: Application
+        - Key: ManagedBy
+          Value: CloudFormation
+        - Key: Owner
+          Value:
+            Ref: Week2OwnerTag
+        - Key: Environment
+          Value: Dev
+        - Key: Week
+          Value: '2'
 Outputs:
   Vpc:
     Value:
@@ -1083,3 +3662,75 @@ Outputs:
     Export:
       Name:
         Fn::Sub: ${AWS::StackName}-AccountId
+  Week2UserServiceArn:
+    Description: Managed User ECS service ARN, or the unchanged external service ARN.
+    Condition: Week2Enabled
+    Value:
+      Fn::If:
+        - Week2UserManaged
+        - Ref: Week2UserService
+        - Ref: Week2UserExistingServiceArn
+  Week2RoomServiceArn:
+    Description: Managed Room ECS service ARN, or the unchanged external service ARN.
+    Condition: Week2Enabled
+    Value:
+      Fn::If:
+        - Week2RoomManaged
+        - Ref: Week2RoomService
+        - Ref: Week2RoomExistingServiceArn
+  Week2BookingServiceArn:
+    Description: Managed Booking ECS service ARN, or the unchanged external service ARN.
+    Condition: Week2Enabled
+    Value:
+      Fn::If:
+        - Week2BookingManaged
+        - Ref: Week2BookingService
+        - Ref: Week2BookingExistingServiceArn
+  Week2NotificationServiceArn:
+    Description: Managed Notification ECS service ARN, or the unchanged external service ARN.
+    Condition: Week2Enabled
+    Value:
+      Fn::If:
+        - Week2NotificationManaged
+        - Ref: Week2NotificationService
+        - Ref: Week2NotificationExistingServiceArn
+  Week2NotificationTopicArn:
+    Description: Topic used by Notification; read-only when reused
+    Condition: Week2MessagingOutput
+    Value:
+      Fn::If:
+        - Week2CreateMessaging
+        - Ref: Week2EventsTopic
+        - Ref: Week2ExistingTopicArn
+  Week2NotificationQueueName:
+    Description: Raw SNS event queue; read-only when reused
+    Condition: Week2MessagingOutput
+    Value:
+      Fn::If:
+        - Week2CreateMessaging
+        - Fn::GetAtt:
+            - Week2EventsQueue
+            - QueueName
+        - Ref: Week2ExistingQueueName
+  Week2ExistingFrontend:
+    Description: Manually maintained frontend URL; untouched by this template.
+    Condition: Week2FrontendOutput
+    Value:
+      Ref: Week2ExistingFrontendUrl
+  Week2NotificationDlqArn:
+    Description: Notification dead-letter queue ARN; never modify an external DLQ
+    Condition: Week2MessagingOutput
+    Value:
+      Fn::If:
+        - Week2CreateMessaging
+        - Fn::GetAtt:
+            - Week2DeadLetterQueue
+            - Arn
+        - Ref: Week2ExistingDlqArn
+  Week2InternalAlbDns:
+    Description: Private ALB DNS name for the managed Week 2 backends.
+    Condition: Week2AnyManaged
+    Value:
+      Fn::GetAtt:
+        - Week2InternalAlb
+        - DNSName

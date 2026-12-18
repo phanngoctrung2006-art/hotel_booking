@@ -1,0 +1,47 @@
+# Optional local-only connection to the existing demo MySQL. Do not use for AWS.
+x-legacy-identity: &legacy-identity
+  HOTEL_JWT_SECRET: ${STAYVIET_LEGACY_JWT_SECRET:?Set the legacy profile JWT secret}
+  HOTEL_INTERNAL_SECRET: ${STAYVIET_LEGACY_INTERNAL_SECRET:?Set the legacy profile internal secret}
+
+x-legacy-db: &legacy-db
+  MYSQL_HOST: legacy-demo-mysql
+  MYSQL_PORT: "3306"
+  MYSQL_USER: ${STAYVIET_LEGACY_MYSQL_USER:?Set the existing demo MySQL user}
+  MYSQL_PASSWORD: ${STAYVIET_LEGACY_MYSQL_PASSWORD:?Set the existing demo MySQL password}
+  SPRING_FLYWAY_ENABLED: "false"
+  SPRING_JPA_HIBERNATE_DDL_AUTO: none
+  SPRING_SQL_INIT_MODE: never
+
+services:
+  user-service:
+    environment:
+      <<: [*legacy-identity, *legacy-db]
+      HOTEL_LOCAL_ADMIN_EMAIL: ""
+      HOTEL_LOCAL_ADMIN_PASSWORD: ""
+      HOTEL_LOCAL_CUSTOMER_EMAIL: ""
+      HOTEL_LOCAL_CUSTOMER_PASSWORD: ""
+
+  room-service:
+    image: stayviet-legacy-room-service:local
+    environment:
+      <<: [*legacy-identity, *legacy-db]
+      STAYVIET_MAINTENANCE_ENABLED: "false"
+
+  booking-service:
+    image: stayviet-legacy-booking-service:local
+    environment:
+      <<: [*legacy-identity, *legacy-db]
+      STAYVIET_MAINTENANCE_ENABLED: "false"
+
+  notification-service:
+    environment:
+      <<: *legacy-identity
+      HOTEL_QUEUE_NAME: ${STAYVIET_LEGACY_QUEUE_NAME:?Set a separate local notification queue namespace}
+      HOTEL_NOTIFICATION_TABLE: ${STAYVIET_LEGACY_NOTIFICATION_TABLE:?Set a separate local notification table name}
+      SMTP_HOST: smtp-disabled
+      SMTP_PORT: "587"
+      SMTP_AUTH: "true"
+      SMTP_TLS: "true"
+      SMTP_USER: ""
+      SMTP_PASSWORD: ""
+      SMTP_FROM: ""

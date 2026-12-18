@@ -1,0 +1,326 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  Opt-in StayViet HTTPS edge on the AWS-managed HTTP API hostname.
+  Reuses the private ALB and four backend target groups. No public ALB changes
+  and no ECS service is created or adopted by this template.
+
+Parameters:
+  EnableEdge:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['false', 'true']
+    Description: Enable only after explicit approval of AWS resources and account/VPC preflight.
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+  VpcLinkSubnetIds:
+    Type: List<AWS::EC2::Subnet::Id>
+    Description: Existing app/private subnets in at least two enabled Availability Zones of the same VPC.
+  InternalAlbArn:
+    Type: String
+    AllowedPattern: '^arn:aws[a-z-]*:elasticloadbalancing:[a-z0-9-]+:[0-9]{12}:loadbalancer/app/[A-Za-z0-9-]+/[0-9a-f]+$'
+    Description: Existing internal StayViet ALB. TCP 8080 must be unused.
+  InternalAlbSecurityGroupId:
+    Type: AWS::EC2::SecurityGroup::Id
+    Description: Existing internal ALB SG that already reaches all four backend targets.
+  FrontendTaskSecurityGroupId:
+    Type: AWS::EC2::SecurityGroup::Id
+    Description: Existing ECS frontend task SG. No public ingress is added.
+  FrontendPort:
+    Type: Number
+    Default: 3000
+    MinValue: 1
+    MaxValue: 65535
+    Description: Container port of the existing frontend task.
+  UserTargetGroupArn:
+    Type: String
+    AllowedPattern: '^arn:aws[a-z-]*:elasticloadbalancing:[a-z0-9-]+:[0-9]{12}:targetgroup/[A-Za-z0-9-]+/[0-9a-f]+$'
+  RoomTargetGroupArn:
+    Type: String
+    AllowedPattern: '^arn:aws[a-z-]*:elasticloadbalancing:[a-z0-9-]+:[0-9]{12}:targetgroup/[A-Za-z0-9-]+/[0-9a-f]+$'
+  BookingTargetGroupArn:
+    Type: String
+    AllowedPattern: '^arn:aws[a-z-]*:elasticloadbalancing:[a-z0-9-]+:[0-9]{12}:targetgroup/[A-Za-z0-9-]+/[0-9a-f]+$'
+  NotificationTargetGroupArn:
+    Type: String
+    AllowedPattern: '^arn:aws[a-z-]*:elasticloadbalancing:[a-z0-9-]+:[0-9]{12}:targetgroup/[A-Za-z0-9-]+/[0-9a-f]+$'
+  OwnerTag:
+    Type: String
+    Default: PhanNgocTrung-24110366
+
+Rules:
+  DistinctSecurityGroups:
+    Assertions:
+      - Assert: !Not [!Equals [!Ref InternalAlbSecurityGroupId, !Ref FrontendTaskSecurityGroupId]]
+        AssertDescription: Internal ALB and frontend tasks must use distinct security groups.
+  DistinctBackendTargetGroups:
+    Assertions:
+      - Assert: !And
+          - !Not [!Equals [!Ref UserTargetGroupArn, !Ref RoomTargetGroupArn]]
+          - !Not [!Equals [!Ref UserTargetGroupArn, !Ref BookingTargetGroupArn]]
+          - !Not [!Equals [!Ref UserTargetGroupArn, !Ref NotificationTargetGroupArn]]
+          - !Not [!Equals [!Ref RoomTargetGroupArn, !Ref BookingTargetGroupArn]]
+          - !Not [!Equals [!Ref RoomTargetGroupArn, !Ref NotificationTargetGroupArn]]
+          - !Not [!Equals [!Ref BookingTargetGroupArn, !Ref NotificationTargetGroupArn]]
+        AssertDescription: Supply four distinct existing internal target groups from the same ALB.
+
+Conditions:
+  ProvisionEdge: !Equals [!Ref EnableEdge, 'true']
+
+Resources:
+  VpcLinkSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Condition: ProvisionEdge
+    Properties:
+      GroupDescription: StayViet HTTPS API Gateway VPC Link to edge listener only
+      VpcId: !Ref VpcId
+      SecurityGroupEgress:
+        - IpProtocol: tcp
+          FromPort: 8080
+          ToPort: 8080
+          DestinationSecurityGroupId: !Ref InternalAlbSecurityGroupId
+          Description: Private public-API edge ingress only
+      Tags:
+        - {Key: Project, Value: HotelBooking}
+        - {Key: Owner, Value: !Ref OwnerTag}
+        - {Key: Environment, Value: Dev}
+        - {Key: ManagedBy, Value: CloudFormation}
+
+  InternalAlbFromVpcLink:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: ProvisionEdge
+    Properties:
+      GroupId: !Ref InternalAlbSecurityGroupId
+      SourceSecurityGroupId: !Ref VpcLinkSecurityGroup
+      Description: HTTPS API Gateway VPC Link to private edge listener
+      IpProtocol: tcp
+      FromPort: 8080
+      ToPort: 8080
+
+  InternalAlbToFrontend:
+    Type: AWS::EC2::SecurityGroupEgress
+    Condition: ProvisionEdge
+    Properties:
+      GroupId: !Ref InternalAlbSecurityGroupId
+      DestinationSecurityGroupId: !Ref FrontendTaskSecurityGroupId
+      Description: Existing private ALB to private frontend target group
+      IpProtocol: tcp
+      FromPort: !Ref FrontendPort
+      ToPort: !Ref FrontendPort
+
+  FrontendFromInternalAlb:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: ProvisionEdge
+    Properties:
+      GroupId: !Ref FrontendTaskSecurityGroupId
+      SourceSecurityGroupId: !Ref InternalAlbSecurityGroupId
+      Description: Private ALB frontend connection only
+      IpProtocol: tcp
+      FromPort: !Ref FrontendPort
+      ToPort: !Ref FrontendPort
+
+  PrivateFrontendTargets:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Condition: ProvisionEdge
+    Properties:
+      VpcId: !Ref VpcId
+      TargetType: ip
+      Protocol: HTTP
+      Port: !Ref FrontendPort
+      HealthCheckPath: /
+      HealthCheckIntervalSeconds: 20
+      HealthCheckTimeoutSeconds: 5
+      HealthyThresholdCount: 2
+      UnhealthyThresholdCount: 3
+      Matcher:
+        HttpCode: '200'
+      Tags:
+        - {Key: Project, Value: HotelBooking}
+        - {Key: Owner, Value: !Ref OwnerTag}
+        - {Key: Environment, Value: Dev}
+        - {Key: ManagedBy, Value: CloudFormation}
+
+  PrivateEdgeListener:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Condition: ProvisionEdge
+    DependsOn: [InternalAlbFromVpcLink, InternalAlbToFrontend, FrontendFromInternalAlb]
+    Properties:
+      LoadBalancerArn: !Ref InternalAlbArn
+      Port: 8080
+      Protocol: HTTP
+      DefaultActions:
+        - Type: forward
+          TargetGroupArn: !Ref PrivateFrontendTargets
+
+  DenyInternalRoutes:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Condition: ProvisionEdge
+    Properties:
+      ListenerArn: !Ref PrivateEdgeListener
+      Priority: 10
+      Conditions:
+        - Field: path-pattern
+          PathPatternConfig:
+            RegexValues: ['^/(internal|actuator|api/[^/]+/internal)(/.*)?$']
+      Actions:
+        - Type: fixed-response
+          FixedResponseConfig:
+            ContentType: text/plain
+            MessageBody: Not found
+            StatusCode: '404'
+
+  RouteUser:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Condition: ProvisionEdge
+    Properties:
+      ListenerArn: !Ref PrivateEdgeListener
+      Priority: 20
+      Conditions:
+        - Field: path-pattern
+          PathPatternConfig:
+            Values: ['/api/auth', '/api/auth/*']
+      Actions:
+        - Type: forward
+          TargetGroupArn: !Ref UserTargetGroupArn
+
+  RouteRoom:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Condition: ProvisionEdge
+    Properties:
+      ListenerArn: !Ref PrivateEdgeListener
+      Priority: 21
+      Conditions:
+        - Field: path-pattern
+          PathPatternConfig:
+            Values: ['/api/rooms', '/api/rooms/*']
+      Actions:
+        - Type: forward
+          TargetGroupArn: !Ref RoomTargetGroupArn
+
+  RouteBooking:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Condition: ProvisionEdge
+    Properties:
+      ListenerArn: !Ref PrivateEdgeListener
+      Priority: 22
+      Conditions:
+        - Field: path-pattern
+          PathPatternConfig:
+            Values: ['/api/bookings', '/api/bookings/*']
+      Actions:
+        - Type: forward
+          TargetGroupArn: !Ref BookingTargetGroupArn
+
+  RouteNotification:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Condition: ProvisionEdge
+    Properties:
+      ListenerArn: !Ref PrivateEdgeListener
+      Priority: 23
+      Conditions:
+        - Field: path-pattern
+          PathPatternConfig:
+            Values: ['/api/notifications', '/api/notifications/*']
+      Actions:
+        - Type: forward
+          TargetGroupArn: !Ref NotificationTargetGroupArn
+
+  DenyUnknownApi:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Condition: ProvisionEdge
+    Properties:
+      ListenerArn: !Ref PrivateEdgeListener
+      Priority: 29
+      Conditions:
+        - Field: path-pattern
+          PathPatternConfig:
+            Values: ['/api', '/api/*']
+      Actions:
+        - Type: fixed-response
+          FixedResponseConfig:
+            ContentType: text/plain
+            MessageBody: Not found
+            StatusCode: '404'
+
+  EdgeVpcLink:
+    Type: AWS::ApiGatewayV2::VpcLink
+    Condition: ProvisionEdge
+    DependsOn: InternalAlbFromVpcLink
+    Properties:
+      Name: !Sub '${AWS::StackName}-edge-link'
+      SecurityGroupIds: [!Ref VpcLinkSecurityGroup]
+      SubnetIds: !Ref VpcLinkSubnetIds
+      Tags:
+        Project: HotelBooking
+        Owner: !Ref OwnerTag
+        Environment: Dev
+        ManagedBy: CloudFormation
+
+  HttpEdgeApi:
+    Type: AWS::ApiGatewayV2::Api
+    Condition: ProvisionEdge
+    Properties:
+      Name: !Sub '${AWS::StackName}-https'
+      ProtocolType: HTTP
+      DisableExecuteApiEndpoint: false
+      Tags:
+        Project: HotelBooking
+        Owner: !Ref OwnerTag
+        Environment: Dev
+        ManagedBy: CloudFormation
+
+  PrivateProxyIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Condition: ProvisionEdge
+    Properties:
+      ApiId: !Ref HttpEdgeApi
+      ConnectionType: VPC_LINK
+      ConnectionId: !Ref EdgeVpcLink
+      IntegrationType: HTTP_PROXY
+      IntegrationMethod: ANY
+      IntegrationUri: !Ref PrivateEdgeListener
+      PayloadFormatVersion: '1.0'
+      TimeoutInMillis: 29000
+      RequestParameters:
+        overwrite:path: '$request.path'
+
+  DefaultProxyRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Condition: ProvisionEdge
+    Properties:
+      ApiId: !Ref HttpEdgeApi
+      RouteKey: '$default'
+      AuthorizationType: NONE
+      Target: !Sub 'integrations/${PrivateProxyIntegration}'
+
+  EdgeStage:
+    Type: AWS::ApiGatewayV2::Stage
+    Condition: ProvisionEdge
+    DependsOn: [DefaultProxyRoute, DenyInternalRoutes, RouteUser, RouteRoom, RouteBooking, RouteNotification, DenyUnknownApi]
+    Properties:
+      ApiId: !Ref HttpEdgeApi
+      StageName: '$default'
+      AutoDeploy: true
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 50
+        ThrottlingRateLimit: 25
+      Tags:
+        Project: HotelBooking
+        Owner: !Ref OwnerTag
+        Environment: Dev
+        ManagedBy: CloudFormation
+
+Outputs:
+  HttpsUrl:
+    Condition: ProvisionEdge
+    Description: Same-origin browser URL; do not use the public HTTP ALB for account flows.
+    Value: !GetAtt HttpEdgeApi.ApiEndpoint
+  PrivateFrontendTargetGroupArn:
+    Condition: ProvisionEdge
+    Description: Attach as a second frontend target group in the frontend owner's stack after approval.
+    Value: !Ref PrivateFrontendTargets
+  PrivateEdgeListenerArn:
+    Condition: ProvisionEdge
+    Value: !Ref PrivateEdgeListener
+  VpcLinkId:
+    Condition: ProvisionEdge
+    Value: !Ref EdgeVpcLink

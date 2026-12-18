@@ -1,0 +1,29 @@
+services:
+  aws-local:
+    image: localstack/localstack:4.0.3
+    environment:
+      SERVICES: dynamodb,sns,sqs
+      SQS_ENDPOINT_STRATEGY: dynamic
+    ports:
+      - "127.0.0.1:4566:4566"
+  demo-mysql:
+    profiles: ["demo"]
+    image: mysql:8.0.46
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      MYSQL_DATABASE: room_db
+      MYSQL_USER: stayviet_demo
+      MYSQL_PASSWORD: ${HOTEL_DEMO_DB_PASSWORD:-}
+    ports:
+      - "127.0.0.1:${HOTEL_DEMO_MYSQL_PORT:-33306}:3306"
+    volumes:
+      - demo-mysql-data:/var/lib/mysql
+      - ./scripts/demo-mysql-init.sql:/docker-entrypoint-initdb.d/01-databases.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql -h 127.0.0.1 -u stayviet_demo -Nse 'SELECT 1 FROM information_schema.SCHEMATA WHERE SCHEMA_NAME=0x626f6f6b696e675f6462' | grep -qx 1"]
+      interval: 3s
+      timeout: 4s
+      retries: 40
+      start_period: 20s
+volumes:
+  demo-mysql-data:

@@ -1,0 +1,191 @@
+name: stayviet
+
+x-backend: &backend
+  init: true
+  healthcheck:
+    test: ["CMD", "bash", "-ec", 'exec 3<>/dev/tcp/127.0.0.1/$$HEALTH_PORT; printf "GET /actuator/health HTTP/1.0\r\nHost: localhost\r\n\r\n" >&3; read -r protocol status rest <&3; [[ "$$status" == 200 ]]']
+    interval: 4s
+    timeout: 8s
+    retries: 30
+    start_period: 30s
+
+x-app-env: &app-env
+  HOTEL_JWT_SECRET: ${STAYVIET_LEGACY_JWT_SECRET:?Set the existing legacy profile signing secret}
+  HOTEL_INTERNAL_SECRET: ${STAYVIET_LEGACY_INTERNAL_SECRET:?Set the existing legacy profile internal secret}
+  USER_URL: http://user-service:8081
+  JAVA_TOOL_OPTIONS: -Xmx320m -XX:ActiveProcessorCount=2
+
+x-db-env: &db-env
+  MYSQL_HOST: mysql
+  MYSQL_PORT: "3306"
+  MYSQL_USER: ${STAYVIET_LEGACY_MYSQL_USER:?Set the existing demo MySQL user}
+  MYSQL_PASSWORD: ${STAYVIET_LEGACY_MYSQL_PASSWORD:?Set the existing demo MySQL password}
+  SPRING_FLYWAY_ENABLED: "false"
+  SPRING_JPA_HIBERNATE_DDL_AUTO: none
+  SPRING_SQL_INIT_MODE: never
+
+x-proxy-env: &proxy-env
+  USER_URL: http://user-service:8081
+  ROOM_URL: http://room-service:8082
+  BOOKING_URL: http://booking-service:8083
+  NOTIFICATION_URL: http://notification-service:8084
+
+services:
+  mysql:
+    image: mysql:8.0.46
+    labels:
+      io.stayviet.database: original-demo
+    restart: "no"
+    # Never initialize a blank volume or upgrade the existing datadir.
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        if ! test -d /var/lib/mysql/mysql \
+          || ! test -s /var/lib/mysql/ibdata1 \
+          || ! test -s /var/lib/mysql/mysql.ibd \
+          || ! test -d /var/lib/mysql/booking_db \
+          || ! test -d /var/lib/mysql/room_db \
+          || ! test -d /var/lib/mysql/user_db; then
+          echo 'StayViet: existing MySQL data is missing; refusing to initialize or start.' >&2
+          exit 78
+        fi
+        exec /usr/local/bin/docker-entrypoint.sh mysqld --datadir=/var/lib/mysql --upgrade=NONE
+    command: []
+    environment:
+      MYSQL_USER: ${STAYVIET_LEGACY_MYSQL_USER:?Set the existing demo MySQL user}
+      MYSQL_PASSWORD: ${STAYVIET_LEGACY_MYSQL_PASSWORD:?Set the existing demo MySQL password}
+    ports:
+      - "127.0.0.1:33306:3306"
+    volumes:
+      - original-demo-mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql -h 127.0.0.1 -u \"$$MYSQL_USER\" -Nse 'SELECT COUNT(*) FROM information_schema.SCHEMATA WHERE SCHEMA_NAME IN (0x726f6f6d5f6462,0x757365725f6462,0x626f6f6b696e675f6462)' | grep -qx 3"]
+      interval: 4s
+      timeout: 8s
+      retries: 30
+      start_period: 20s
+
+  aws-local:
+    image: localstack/localstack:4.0.3
+    environment:
+      SERVICES: dynamodb,sns,sqs
+      SQS_ENDPOINT_STRATEGY: dynamic
+      AWS_DEFAULT_REGION: us-east-1
+    healthcheck:
+      test: ["CMD-SHELL", 'health=$$(curl -fsS --max-time 12 http://127.0.0.1:4566/_localstack/health) && for api in dynamodb sns sqs; do printf "%s" "$$health" | grep -Eq "\"$$api\":[[:space:]]*\"(available|running)\"" || exit 1; done']
+      interval: 8s
+      timeout: 15s
+      retries: 25
+      start_period: 25s
+
+  notification-service:
+    <<: *backend
+    build:
+      context: ./backend
+      dockerfile: notification-service/Dockerfile
+    depends_on:
+      aws-local:
+        condition: service_healthy
+    environment:
+      <<: *app-env
+      HEALTH_PORT: "8084"
+      AWS_ENDPOINT_URL: http://aws-local:4566
+      AWS_REGION: us-east-1
+      HOTEL_QUEUE_NAME: ${STAYVIET_LEGACY_QUEUE_NAME:?Set a separate local notification queue namespace}
+      HOTEL_NOTIFICATION_TABLE: ${STAYVIET_LEGACY_NOTIFICATION_TABLE:?Set a separate local notification table name}
+      SMTP_HOST: smtp-disabled
+      SMTP_PORT: "587"
+      SMTP_AUTH: "true"
+      SMTP_TLS: "true"
+      SMTP_USER: ""
+      SMTP_PASSWORD: ""
+      SMTP_FROM: ""
+
+  user-service:
+    <<: *backend
+    build:
+      context: ./backend
+      dockerfile: user-service/Dockerfile
+    depends_on:
+      mysql:
+        condition: service_healthy
+      notification-service:
+        condition: service_healthy
+    environment:
+      <<: [*app-env, *db-env]
+      HEALTH_PORT: "8081"
+      NOTIFICATION_URL: http://notification-service:8084
+      GOOGLE_CLIENT_ID: ${STAYVIET_GOOGLE_CLIENT_ID:-}
+      HOTEL_LOCAL_ADMIN_EMAIL: ""
+      HOTEL_LOCAL_ADMIN_PASSWORD: ""
+      HOTEL_LOCAL_CUSTOMER_EMAIL: ""
+      HOTEL_LOCAL_CUSTOMER_PASSWORD: ""
+
+  room-service:
+    <<: *backend
+    image: stayviet-legacy-room-service:local
+    build:
+      context: ./backend
+      dockerfile: room-service/Dockerfile
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      <<: [*app-env, *db-env]
+      HEALTH_PORT: "8082"
+      STAYVIET_MAINTENANCE_ENABLED: "false"
+
+  booking-service:
+    <<: *backend
+    image: stayviet-legacy-booking-service:local
+    build:
+      context: ./backend
+      dockerfile: booking-service/Dockerfile
+    depends_on:
+      mysql:
+        condition: service_healthy
+      room-service:
+        condition: service_healthy
+      user-service:
+        condition: service_healthy
+      notification-service:
+        condition: service_healthy
+    environment:
+      <<: [*app-env, *db-env]
+      HEALTH_PORT: "8083"
+      STAYVIET_MAINTENANCE_ENABLED: "false"
+      ROOM_URL: http://room-service:8082
+      NOTIFICATION_URL: http://notification-service:8084
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        <<: *proxy-env
+        NEXT_PUBLIC_GOOGLE_CLIENT_ID: ${STAYVIET_GOOGLE_CLIENT_ID:-}
+    init: true
+    depends_on:
+      user-service:
+        condition: service_healthy
+      room-service:
+        condition: service_healthy
+      booking-service:
+        condition: service_healthy
+      notification-service:
+        condition: service_healthy
+    environment:
+      <<: *proxy-env
+    ports:
+      - "127.0.0.1:13000:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 4s
+      timeout: 4s
+      retries: 20
+      start_period: 10s
+
+volumes:
+  original-demo-mysql:
+    external: true
+    name: project_cuoiki_demo-mysql-data

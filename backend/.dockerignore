@@ -1,0 +1,17 @@
+# Keep local credentials, build output and IDE state out of the context.
+.git
+**/.git
+**/.env
+**/.env.*
+**/target
+**/.idea
+**/.vscode
+**/*.log
+**/*.pem
+**/*.key
+**/*.p12
+**/*.jks
+**/*.keystore
+**/uploads
+**/scratch
+**/node_modules

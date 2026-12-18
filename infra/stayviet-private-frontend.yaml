@@ -1,0 +1,300 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  Opt-in, VPC-only StayViet frontend and API routing on the existing internal ALB.
+  No API Gateway, VPC Link, public ALB, DNS, TLS certificate, or ECS service is created.
+  Use only from a dedicated trusted client security group over an authorized private path.
+  Never route accounts, credentials, or private API traffic through a public HTTP listener.
+
+Parameters:
+  EnablePrivateFrontend:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['false', 'true']
+    Description: Enable only after explicit approval of AWS resources and account/VPC preflight.
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+  CreateDedicatedProbeSecurityGroup:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['false', 'true']
+    Description: >
+      With EnablePrivateFrontend=true and an empty TrustedClientSecurityGroupId, create an isolated
+      no-ingress probe SG whose only explicit egress is to the internal ALB on TCP 8090.
+  TrustedClientSecurityGroupId:
+    Type: String
+    Default: ''
+    AllowedPattern: '^$|^sg-([0-9a-f]{8}|[0-9a-f]{17})$'
+    Description: >
+      Dedicated existing SG of the authorized in-VPC probe or tunnel endpoint. Leave empty only when
+      creating a dedicated SG. Never use a public ingress, frontend, backend task, or default SG.
+  InternalAlbArn:
+    Type: String
+    AllowedPattern: '^arn:aws[a-z-]*:elasticloadbalancing:[a-z0-9-]+:[0-9]{12}:loadbalancer/app/[A-Za-z0-9-]+/[0-9a-f]+$'
+    Description: Existing internal StayViet ALB. TCP 8090 must be unused.
+  InternalAlbSecurityGroupId:
+    Type: AWS::EC2::SecurityGroup::Id
+    Description: Existing internal ALB SG that already reaches all four backend targets.
+  FrontendTaskSecurityGroupId:
+    Type: AWS::EC2::SecurityGroup::Id
+    Description: Existing ECS frontend task SG. No public ingress is added.
+  ReuseExistingFrontendSgRules:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['false', 'true']
+    Description: >
+      True only after verifying that both exact internal ALB-to-frontend rules already exist
+      and their owner will keep them for the lifetime of this fallback stack.
+  FrontendPort:
+    Type: Number
+    Default: 3000
+    MinValue: 1
+    MaxValue: 65535
+    Description: Container port of the existing frontend task.
+  UserTargetGroupArn:
+    Type: String
+    AllowedPattern: '^arn:aws[a-z-]*:elasticloadbalancing:[a-z0-9-]+:[0-9]{12}:targetgroup/[A-Za-z0-9-]+/[0-9a-f]+$'
+  RoomTargetGroupArn:
+    Type: String
+    AllowedPattern: '^arn:aws[a-z-]*:elasticloadbalancing:[a-z0-9-]+:[0-9]{12}:targetgroup/[A-Za-z0-9-]+/[0-9a-f]+$'
+  BookingTargetGroupArn:
+    Type: String
+    AllowedPattern: '^arn:aws[a-z-]*:elasticloadbalancing:[a-z0-9-]+:[0-9]{12}:targetgroup/[A-Za-z0-9-]+/[0-9a-f]+$'
+  NotificationTargetGroupArn:
+    Type: String
+    AllowedPattern: '^arn:aws[a-z-]*:elasticloadbalancing:[a-z0-9-]+:[0-9]{12}:targetgroup/[A-Za-z0-9-]+/[0-9a-f]+$'
+  OwnerTag:
+    Type: String
+    Default: PhanNgocTrung-24110366
+
+Rules:
+  ExactlyOneProbeSecurityGroup:
+    RuleCondition: !Equals [!Ref EnablePrivateFrontend, 'true']
+    Assertions:
+      - Assert: !Or
+          - !And
+            - !Equals [!Ref CreateDedicatedProbeSecurityGroup, 'true']
+            - !Equals [!Ref TrustedClientSecurityGroupId, '']
+          - !And
+            - !Equals [!Ref CreateDedicatedProbeSecurityGroup, 'false']
+            - !Not [!Equals [!Ref TrustedClientSecurityGroupId, '']]
+        AssertDescription: Choose exactly one dedicated probe SG, either created here or existing.
+  DistinctSecurityGroups:
+    Assertions:
+      - Assert: !Not [!Equals [!Ref InternalAlbSecurityGroupId, !Ref FrontendTaskSecurityGroupId]]
+        AssertDescription: Internal ALB and frontend tasks must use distinct security groups.
+      - Assert: !Not [!Equals [!Ref TrustedClientSecurityGroupId, !Ref InternalAlbSecurityGroupId]]
+        AssertDescription: The trusted client must not use the internal ALB security group.
+      - Assert: !Not [!Equals [!Ref TrustedClientSecurityGroupId, !Ref FrontendTaskSecurityGroupId]]
+        AssertDescription: The trusted client must not use the public-facing frontend task security group.
+  DistinctBackendTargetGroups:
+    Assertions:
+      - Assert: !And
+          - !Not [!Equals [!Ref UserTargetGroupArn, !Ref RoomTargetGroupArn]]
+          - !Not [!Equals [!Ref UserTargetGroupArn, !Ref BookingTargetGroupArn]]
+          - !Not [!Equals [!Ref UserTargetGroupArn, !Ref NotificationTargetGroupArn]]
+          - !Not [!Equals [!Ref RoomTargetGroupArn, !Ref BookingTargetGroupArn]]
+          - !Not [!Equals [!Ref RoomTargetGroupArn, !Ref NotificationTargetGroupArn]]
+          - !Not [!Equals [!Ref BookingTargetGroupArn, !Ref NotificationTargetGroupArn]]
+        AssertDescription: Supply four distinct existing internal target groups from the same ALB.
+
+Conditions:
+  ProvisionPrivateFrontend: !Equals [!Ref EnablePrivateFrontend, 'true']
+  ProvisionDedicatedProbeSg: !And
+    - !Condition ProvisionPrivateFrontend
+    - !Equals [!Ref CreateDedicatedProbeSecurityGroup, 'true']
+  ProvisionFrontendSgRules: !And
+    - !Condition ProvisionPrivateFrontend
+    - !Equals [!Ref ReuseExistingFrontendSgRules, 'false']
+
+Resources:
+  DedicatedProbeSg:
+    Type: AWS::EC2::SecurityGroup
+    Condition: ProvisionDedicatedProbeSg
+    Properties:
+      GroupDescription: Dedicated StayViet VPC-only smoke client with no ingress
+      VpcId: !Ref VpcId
+      SecurityGroupEgress:
+        - IpProtocol: tcp
+          FromPort: 8090
+          ToPort: 8090
+          DestinationSecurityGroupId: !Ref InternalAlbSecurityGroupId
+          Description: Reach only the internal frontend listener
+      Tags:
+        - {Key: Project, Value: HotelBooking}
+        - {Key: Owner, Value: !Ref OwnerTag}
+        - {Key: Environment, Value: Dev}
+        - {Key: ManagedBy, Value: CloudFormation}
+
+  InternalAlbFromTrustedClient:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: ProvisionPrivateFrontend
+    Properties:
+      GroupId: !Ref InternalAlbSecurityGroupId
+      SourceSecurityGroupId: !If [ProvisionDedicatedProbeSg, !Ref DedicatedProbeSg, !Ref TrustedClientSecurityGroupId]
+      Description: Dedicated authorized in-VPC probe or tunnel to the private frontend listener
+      IpProtocol: tcp
+      FromPort: 8090
+      ToPort: 8090
+
+  InternalAlbToFrontend:
+    Type: AWS::EC2::SecurityGroupEgress
+    Condition: ProvisionFrontendSgRules
+    Properties:
+      GroupId: !Ref InternalAlbSecurityGroupId
+      DestinationSecurityGroupId: !Ref FrontendTaskSecurityGroupId
+      Description: Existing private ALB to private frontend target group
+      IpProtocol: tcp
+      FromPort: !Ref FrontendPort
+      ToPort: !Ref FrontendPort
+
+  FrontendFromInternalAlb:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: ProvisionFrontendSgRules
+    Properties:
+      GroupId: !Ref FrontendTaskSecurityGroupId
+      SourceSecurityGroupId: !Ref InternalAlbSecurityGroupId
+      Description: Private ALB frontend connection only
+      IpProtocol: tcp
+      FromPort: !Ref FrontendPort
+      ToPort: !Ref FrontendPort
+
+  PrivateFrontendTargets:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Condition: ProvisionPrivateFrontend
+    Properties:
+      VpcId: !Ref VpcId
+      TargetType: ip
+      Protocol: HTTP
+      Port: !Ref FrontendPort
+      HealthCheckPath: /
+      HealthCheckIntervalSeconds: 20
+      HealthCheckTimeoutSeconds: 5
+      HealthyThresholdCount: 2
+      UnhealthyThresholdCount: 3
+      Matcher:
+        HttpCode: '200'
+      Tags:
+        - {Key: Project, Value: HotelBooking}
+        - {Key: Owner, Value: !Ref OwnerTag}
+        - {Key: Environment, Value: Dev}
+        - {Key: ManagedBy, Value: CloudFormation}
+
+  PrivateFrontendListener:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Condition: ProvisionPrivateFrontend
+    # Do not depend on the optional pair: it may already be owned by the HTTPS edge stack.
+    DependsOn: InternalAlbFromTrustedClient
+    Properties:
+      LoadBalancerArn: !Ref InternalAlbArn
+      Port: 8090
+      Protocol: HTTP
+      DefaultActions:
+        - Type: forward
+          TargetGroupArn: !Ref PrivateFrontendTargets
+
+  DenyInternalRoutes:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Condition: ProvisionPrivateFrontend
+    Properties:
+      ListenerArn: !Ref PrivateFrontendListener
+      Priority: 10
+      Conditions:
+        - Field: path-pattern
+          PathPatternConfig:
+            RegexValues: ['^/(internal|actuator|api/[^/]+/internal)(/.*)?$']
+      Actions:
+        - Type: fixed-response
+          FixedResponseConfig:
+            ContentType: text/plain
+            MessageBody: Not found
+            StatusCode: '404'
+
+  RouteUser:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Condition: ProvisionPrivateFrontend
+    Properties:
+      ListenerArn: !Ref PrivateFrontendListener
+      Priority: 20
+      Conditions:
+        - Field: path-pattern
+          PathPatternConfig:
+            Values: ['/api/auth', '/api/auth/*']
+      Actions:
+        - Type: forward
+          TargetGroupArn: !Ref UserTargetGroupArn
+
+  RouteRoom:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Condition: ProvisionPrivateFrontend
+    Properties:
+      ListenerArn: !Ref PrivateFrontendListener
+      Priority: 21
+      Conditions:
+        - Field: path-pattern
+          PathPatternConfig:
+            Values: ['/api/rooms', '/api/rooms/*']
+      Actions:
+        - Type: forward
+          TargetGroupArn: !Ref RoomTargetGroupArn
+
+  RouteBooking:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Condition: ProvisionPrivateFrontend
+    Properties:
+      ListenerArn: !Ref PrivateFrontendListener
+      Priority: 22
+      Conditions:
+        - Field: path-pattern
+          PathPatternConfig:
+            Values: ['/api/bookings', '/api/bookings/*']
+      Actions:
+        - Type: forward
+          TargetGroupArn: !Ref BookingTargetGroupArn
+
+  RouteNotification:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Condition: ProvisionPrivateFrontend
+    Properties:
+      ListenerArn: !Ref PrivateFrontendListener
+      Priority: 23
+      Conditions:
+        - Field: path-pattern
+          PathPatternConfig:
+            Values: ['/api/notifications', '/api/notifications/*']
+      Actions:
+        - Type: forward
+          TargetGroupArn: !Ref NotificationTargetGroupArn
+
+  DenyUnknownApi:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Condition: ProvisionPrivateFrontend
+    Properties:
+      ListenerArn: !Ref PrivateFrontendListener
+      Priority: 29
+      Conditions:
+        - Field: path-pattern
+          PathPatternConfig:
+            Values: ['/api', '/api/*']
+      Actions:
+        - Type: fixed-response
+          FixedResponseConfig:
+            ContentType: text/plain
+            MessageBody: Not found
+            StatusCode: '404'
+
+Outputs:
+  PrivateFrontendProbeSecurityGroupId:
+    Condition: ProvisionPrivateFrontend
+    Description: Attach only to the authorized private smoke runner or tunnel endpoint, not to the frontend or any public listener.
+    Value: !If [ProvisionDedicatedProbeSg, !Ref DedicatedProbeSg, !Ref TrustedClientSecurityGroupId]
+  PrivateFrontendTargetGroupArn:
+    Condition: ProvisionPrivateFrontend
+    Description: Add as the second target group in the existing frontend service owner's stack, retaining the public TG.
+    Value: !Ref PrivateFrontendTargets
+  PrivateFrontendListenerArn:
+    Condition: ProvisionPrivateFrontend
+    Value: !Ref PrivateFrontendListener
+  PrivateFrontendPort:
+    Condition: ProvisionPrivateFrontend
+    Description: Combine with the verified existing internal ALB DNS name for an authorized in-VPC client only.
+    Value: '8090'
