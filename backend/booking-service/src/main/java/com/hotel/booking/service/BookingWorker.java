@@ -1,9 +1,11 @@
 package com.hotel.booking.service;
 
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 @Component
+@ConditionalOnProperty(name = "stayviet.maintenance.enabled", havingValue = "true", matchIfMissing = true)
 public class BookingWorker {
     private final BookingRecoveryService bookingRecoveryService;
     private final GuestDocumentService guestDocumentService;
