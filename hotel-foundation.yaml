@@ -1,5 +1,7 @@
 # Hotel Booking | Week 1 | AWS Academy Learner Lab
 # ECS cluster is optional, default false. No running workloads or CI/CD.
+# Week 3: existing resources must be imported or moved before activating their import groups.
+# Standard updates preserve all existing stack ownership; no new Week 3 resources are enabled by default.
 AWSTemplateFormatVersion: '2010-09-09'
 Description: Hotel booking Week 1 foundation v2 - optional ECS cluster and gateway
   endpoints; no running workloads or CI/CD workflows.
@@ -129,10 +131,8 @@ Parameters:
   Week2UserCount:
     Type: Number
     Default: 0
-    MinValue: 0
-    MaxValue: 2
-    Description: Start at zero; set 1 only after validating IAM, existing networking and that service's
-      data prerequisites.
+    AllowedValues: [0]
+    Description: Foundation deployments scale ECS to zero. Scale up from ECS only during testing.
   Week2UserPriority:
     Type: Number
     Default: 101
@@ -142,10 +142,8 @@ Parameters:
   Week2RoomCount:
     Type: Number
     Default: 0
-    MinValue: 0
-    MaxValue: 2
-    Description: Start at zero; set 1 only after validating IAM, existing networking and that service's
-      data prerequisites.
+    AllowedValues: [0]
+    Description: Foundation deployments scale ECS to zero. Scale up from ECS only during testing.
   Week2RoomPriority:
     Type: Number
     Default: 102
@@ -155,10 +153,8 @@ Parameters:
   Week2BookingCount:
     Type: Number
     Default: 0
-    MinValue: 0
-    MaxValue: 2
-    Description: Start at zero; set 1 only after validating IAM, existing networking and that service's
-      data prerequisites.
+    AllowedValues: [0]
+    Description: Foundation deployments scale ECS to zero. Scale up from ECS only during testing.
   Week2BookingPriority:
     Type: Number
     Default: 103
@@ -168,10 +164,8 @@ Parameters:
   Week2NotificationCount:
     Type: Number
     Default: 0
-    MinValue: 0
-    MaxValue: 2
-    Description: Start at zero; set 1 only after validating IAM, existing networking and that service's
-      data prerequisites.
+    AllowedValues: [0]
+    Description: Foundation deployments scale ECS to zero. Scale up from ECS only during testing.
   Week2NotificationPriority:
     Type: Number
     Default: 104
@@ -301,7 +295,96 @@ Parameters:
     AllowedPattern: ^$|^https?://[A-Za-z0-9.-]+(:[0-9]{1,5})?$
     Description: Verified private Notification service origin, without path or credentials; required if
       its ECS service is external.
+
+  # Week 3: existing Lab resources; activate import groups only via resource import or ownership transfer.
+  Week3ImportData:
+    Type: String
+    Default: 'false'
+    AllowedValues:
+    - 'false'
+    - 'true'
+    Description: 'IMPORT ONLY: Existing RDS, DynamoDB and application secrets. Leave false for an ordinary update until
+      ownership is transferred.'
+  Week3ImportMonitoring:
+    Type: String
+    Default: 'false'
+    AllowedValues:
+    - 'false'
+    - 'true'
+    Description: 'IMPORT ONLY: Existing SNS topic, confirmed subscription and ten alarms. Leave false for an ordinary update
+      until ownership is transferred.'
+  Week3ImportEdge:
+    Type: String
+    Default: 'false'
+    AllowedValues:
+    - 'false'
+    - 'true'
+    Description: 'IMPORT ONLY: 17 resources from stayviet-https-edge stack. Leave false for an ordinary update until ownership
+      is transferred.'
+  Week3ImportFrontendTask:
+    Type: String
+    Default: 'false'
+    AllowedValues:
+    - 'false'
+    - 'true'
+    Description: 'IMPORT ONLY: Existing frontend task definition and log group. Leave false for an ordinary update until
+      ownership is transferred.'
+  Week3ImportFrontendService:
+    Type: String
+    Default: 'false'
+    AllowedValues:
+    - 'false'
+    - 'true'
+    Description: 'IMPORT ONLY: Existing ECS frontend service from its Console-created stack. Leave false for an ordinary
+      update until ownership is transferred.'
+  Week3RoomCurrentTaskDefinitionArn:
+    Type: String
+    Default: arn:aws:ecs:us-east-1:109149227903:task-definition/stayviet-room-869d47c0:3
+    Description: Existing verified task definition revision; update explicitly after registering a new revision.
+    AllowedPattern: ^$|^arn:aws:ecs:[a-z0-9-]+:[0-9]{12}:task-definition/[A-Za-z0-9_-]+:[0-9]+$
+  Week3NotificationCurrentTaskDefinitionArn:
+    Type: String
+    Default: arn:aws:ecs:us-east-1:109149227903:task-definition/stayviet-notification-869d47c0:5
+    Description: Existing verified task definition revision; update explicitly after registering a new revision.
+    AllowedPattern: ^$|^arn:aws:ecs:[a-z0-9-]+:[0-9]{12}:task-definition/[A-Za-z0-9_-]+:[0-9]+$
+  Week3BookingCurrentTaskDefinitionArn:
+    Type: String
+    Default: arn:aws:ecs:us-east-1:109149227903:task-definition/stayviet-booking-869d47c0:3
+    Description: Existing verified task definition revision; update explicitly after registering a new revision.
+    AllowedPattern: ^$|^arn:aws:ecs:[a-z0-9-]+:[0-9]{12}:task-definition/[A-Za-z0-9_-]+:[0-9]+$
+  Week3UserCurrentTaskDefinitionArn:
+    Type: String
+    Default: arn:aws:ecs:us-east-1:109149227903:task-definition/stayviet-user-869d47c0:3
+    Description: Existing verified task definition revision; update explicitly after registering a new revision.
+    AllowedPattern: ^$|^arn:aws:ecs:[a-z0-9-]+:[0-9]{12}:task-definition/[A-Za-z0-9_-]+:[0-9]+$
+  Week3FrontendCurrentTaskDefinitionArn:
+    Type: String
+    Default: arn:aws:ecs:us-east-1:109149227903:task-definition/hotel-frontend:1
+    Description: Existing verified task definition revision; update explicitly after registering a new revision.
+    AllowedPattern: ^$|^arn:aws:ecs:[a-z0-9-]+:[0-9]{12}:task-definition/[A-Za-z0-9_-]+:[0-9]+$
+  Week3ExistingFrontendTargetGroupArn:
+    Type: String
+    Default: arn:aws:elasticloadbalancing:us-east-1:109149227903:targetgroup/stayvi-Priva-GKGMGBQIO6UB/86f8cf75dff221fc
+    Description: Existing frontend target group while the edge is managed by its current stack.
+  Week3MonitoringEmail:
+    Type: String
+    Default: ''
+    NoEcho: true
+    Description: Confirmed existing email endpoint, enter privately during monitoring import.
+  Week3ExistingRdsAvailabilityZone:
+    Type: AWS::EC2::AvailabilityZone::Name
+    Default: us-east-1a
+    Description: Availability Zone of the existing hotel-mysql DB instance.
+
 Rules:
+  Week3MonitoringRequiresExistingEmail:
+    RuleCondition:
+      Fn::Equals: [{Ref: Week3ImportMonitoring}, 'true']
+    Assertions:
+      - Assert:
+          Fn::Not:
+            - Fn::Equals: [{Ref: Week3MonitoringEmail}, '']
+        AssertDescription: Enter the confirmed email address of the existing subscription.
   Week2RouteInputs:
     RuleCondition:
       Fn::And:
@@ -871,6 +954,53 @@ Conditions:
     Fn::And:
       - Condition: Week2ManagedNetworkRules
       - Condition: Week2NotificationRoutes
+
+  # Week 3: existing Lab resources; activate import groups only via resource import or ownership transfer.
+  Week3ManageData:
+    Fn::Equals:
+    - Ref: Week3ImportData
+    - 'true'
+  Week3ManageMonitoring:
+    Fn::Equals:
+    - Ref: Week3ImportMonitoring
+    - 'true'
+  Week3ManageEdge:
+    Fn::And:
+      - Fn::Equals: [{Ref: Week3ImportEdge}, 'true']
+      - Condition: Week2AnyManaged
+      - Condition: Week2UserManaged
+      - Condition: Week2RoomManaged
+      - Condition: Week2BookingManaged
+      - Condition: Week2NotificationManaged
+  Week3ManageFrontendTask:
+    Fn::Equals:
+    - Ref: Week3ImportFrontendTask
+    - 'true'
+  Week3ManageFrontendService:
+    Fn::Equals:
+    - Ref: Week3ImportFrontendService
+    - 'true'
+  Week3UseRoomCurrentTask:
+    Fn::Not:
+    - Fn::Equals:
+      - Ref: Week3RoomCurrentTaskDefinitionArn
+      - ''
+  Week3UseNotificationCurrentTask:
+    Fn::Not:
+    - Fn::Equals:
+      - Ref: Week3NotificationCurrentTaskDefinitionArn
+      - ''
+  Week3UseBookingCurrentTask:
+    Fn::Not:
+    - Fn::Equals:
+      - Ref: Week3BookingCurrentTaskDefinitionArn
+      - ''
+  Week3UseUserCurrentTask:
+    Fn::Not:
+    - Fn::Equals:
+      - Ref: Week3UserCurrentTaskDefinitionArn
+      - ''
+
 Resources:
   Vpc:
     Type: AWS::EC2::VPC
@@ -1862,28 +1992,24 @@ Resources:
       Port: 8082
       Protocol: HTTP
       HealthCheckPath: /actuator/health
-      HealthCheckIntervalSeconds: 20
-      HealthCheckTimeoutSeconds: 5
-      HealthyThresholdCount: 2
-      UnhealthyThresholdCount: 3
       Matcher:
         HttpCode: '200'
       Tags:
-        - Key: Name
-          Value: stayviet-internal-room
-        - Key: Project
-          Value: HotelBooking
-        - Key: Component
-          Value: Application
-        - Key: ManagedBy
-          Value: CloudFormation
-        - Key: Owner
-          Value:
-            Ref: Week2OwnerTag
-        - Key: Environment
-          Value: Dev
-        - Key: Week
-          Value: '2'
+      - Key: Name
+        Value: stayviet-internal-room
+      - Key: Project
+        Value: HotelBooking
+      - Key: Component
+        Value: Application
+      - Key: ManagedBy
+        Value: CloudFormation
+      - Key: Owner
+        Value:
+          Ref: Week2OwnerTag
+      - Key: Environment
+        Value: Dev
+      - Key: Week
+        Value: '2'
   Week2RoomInternalListener:
     Type: AWS::ElasticLoadBalancingV2::Listener
     Condition: Week2RoomManaged
@@ -2435,34 +2561,37 @@ Resources:
     DependsOn: Week2DenyInternalApi
   Week2UserService:
     DependsOn:
-      - Week2UserInternalListener
-      - Week2UserFromInternalAlb
+    - Week2UserInternalListener
+    - Week2UserFromInternalAlb
     Type: AWS::ECS::Service
     Condition: Week2UserManaged
     Properties:
       ServiceName:
         Fn::Sub:
-          - stayviet-user-${Id}
-          - Id:
-              Fn::Select:
-                - 0
+        - stayviet-user-${Id}
+        - Id:
+            Fn::Select:
+            - 0
+            - Fn::Split:
+              - '-'
+              - Fn::Select:
+                - 2
                 - Fn::Split:
-                    - '-'
-                    - Fn::Select:
-                        - 2
-                        - Fn::Split:
-                            - /
-                            - Ref: AWS::StackId
+                  - /
+                  - Ref: AWS::StackId
       Cluster:
         Fn::If:
-          - Week2UseExistingCluster
-          - Ref: Week2ExistingClusterArn
-          - Fn::If:
-              - EnableEcsCluster
-              - Ref: Cluster
-              - Ref: AWS::NoValue
+        - Week2UseExistingCluster
+        - Ref: Week2ExistingClusterArn
+        - Fn::If:
+          - EnableEcsCluster
+          - Ref: Cluster
+          - Ref: AWS::NoValue
       TaskDefinition:
-        Ref: Week2UserTask
+        Fn::If:
+        - Week3UseUserCurrentTask
+        - Ref: Week3UserCurrentTaskDefinitionArn
+        - Ref: Week2UserTask
       DesiredCount:
         Ref: Week2UserCount
       LaunchType: FARGATE
@@ -2478,43 +2607,44 @@ Resources:
         AwsvpcConfiguration:
           AssignPublicIp: ENABLED
           SecurityGroups:
-            - Ref: UserSg
+          - Ref: UserSg
           Subnets:
-            - Ref: PublicSubnetA
-            - Ref: PublicSubnetB
+          - Ref: PublicSubnetA
+          - Ref: PublicSubnetB
       LoadBalancers:
+      - ContainerName: user-service
+        ContainerPort: 8081
+        TargetGroupArn:
+          Ref: Week2UserInternalTargets
+      - Fn::If:
+        - Week2UserRoutes
         - ContainerName: user-service
           ContainerPort: 8081
           TargetGroupArn:
-            Ref: Week2UserInternalTargets
-        - Fn::If:
-            - Week2UserRoutes
-            - ContainerName: user-service
-              ContainerPort: 8081
-              TargetGroupArn:
-                Fn::If:
-                  - Week2UserUsesExternalTargets
-                  - Ref: Week2UserExistingTargetGroupArn
-                  - Fn::Select:
-                      - 0
-                      - - Ref: Week2UserTargets
-                        - Ref: Week2UserRoute
-            - Ref: AWS::NoValue
+            Fn::If:
+            - Week2UserUsesExternalTargets
+            - Ref: Week2UserExistingTargetGroupArn
+            - Fn::Select:
+              - 0
+              - - Ref: Week2UserTargets
+                - Ref: Week2UserRoute
+        - Ref: AWS::NoValue
       HealthCheckGracePeriodSeconds: 120
       Tags:
-        - Key: Project
-          Value: HotelBooking
-        - Key: Component
-          Value: Application
-        - Key: ManagedBy
-          Value: CloudFormation
-        - Key: Owner
-          Value:
-            Ref: Week2OwnerTag
-        - Key: Environment
-          Value: Dev
-        - Key: Week
-          Value: '2'
+      - Key: Project
+        Value: HotelBooking
+      - Key: Component
+        Value: Application
+      - Key: ManagedBy
+        Value: CloudFormation
+      - Key: Owner
+        Value:
+          Ref: Week2OwnerTag
+      - Key: Environment
+        Value: Dev
+      - Key: Week
+        Value: '2'
+      AvailabilityZoneRebalancing: ENABLED
   Week2RoomLogs:
     Type: AWS::Logs::LogGroup
     Condition: Week2RoomManaged
@@ -2725,34 +2855,37 @@ Resources:
     DependsOn: Week2DenyInternalApi
   Week2RoomService:
     DependsOn:
-      - Week2RoomInternalListener
-      - Week2RoomFromInternalAlb
+    - Week2RoomInternalListener
+    - Week2RoomFromInternalAlb
     Type: AWS::ECS::Service
     Condition: Week2RoomManaged
     Properties:
       ServiceName:
         Fn::Sub:
-          - stayviet-room-${Id}
-          - Id:
-              Fn::Select:
-                - 0
+        - stayviet-room-${Id}
+        - Id:
+            Fn::Select:
+            - 0
+            - Fn::Split:
+              - '-'
+              - Fn::Select:
+                - 2
                 - Fn::Split:
-                    - '-'
-                    - Fn::Select:
-                        - 2
-                        - Fn::Split:
-                            - /
-                            - Ref: AWS::StackId
+                  - /
+                  - Ref: AWS::StackId
       Cluster:
         Fn::If:
-          - Week2UseExistingCluster
-          - Ref: Week2ExistingClusterArn
-          - Fn::If:
-              - EnableEcsCluster
-              - Ref: Cluster
-              - Ref: AWS::NoValue
+        - Week2UseExistingCluster
+        - Ref: Week2ExistingClusterArn
+        - Fn::If:
+          - EnableEcsCluster
+          - Ref: Cluster
+          - Ref: AWS::NoValue
       TaskDefinition:
-        Ref: Week2RoomTask
+        Fn::If:
+        - Week3UseRoomCurrentTask
+        - Ref: Week3RoomCurrentTaskDefinitionArn
+        - Ref: Week2RoomTask
       DesiredCount:
         Ref: Week2RoomCount
       LaunchType: FARGATE
@@ -2768,43 +2901,44 @@ Resources:
         AwsvpcConfiguration:
           AssignPublicIp: ENABLED
           SecurityGroups:
-            - Ref: RoomSg
+          - Ref: RoomSg
           Subnets:
-            - Ref: PublicSubnetA
-            - Ref: PublicSubnetB
+          - Ref: PublicSubnetA
+          - Ref: PublicSubnetB
       LoadBalancers:
+      - ContainerName: room-service
+        ContainerPort: 8082
+        TargetGroupArn:
+          Ref: Week2RoomInternalTargets
+      - Fn::If:
+        - Week2RoomRoutes
         - ContainerName: room-service
           ContainerPort: 8082
           TargetGroupArn:
-            Ref: Week2RoomInternalTargets
-        - Fn::If:
-            - Week2RoomRoutes
-            - ContainerName: room-service
-              ContainerPort: 8082
-              TargetGroupArn:
-                Fn::If:
-                  - Week2RoomUsesExternalTargets
-                  - Ref: Week2RoomExistingTargetGroupArn
-                  - Fn::Select:
-                      - 0
-                      - - Ref: Week2RoomTargets
-                        - Ref: Week2RoomRoute
-            - Ref: AWS::NoValue
+            Fn::If:
+            - Week2RoomUsesExternalTargets
+            - Ref: Week2RoomExistingTargetGroupArn
+            - Fn::Select:
+              - 0
+              - - Ref: Week2RoomTargets
+                - Ref: Week2RoomRoute
+        - Ref: AWS::NoValue
       HealthCheckGracePeriodSeconds: 120
       Tags:
-        - Key: Project
-          Value: HotelBooking
-        - Key: Component
-          Value: Application
-        - Key: ManagedBy
-          Value: CloudFormation
-        - Key: Owner
-          Value:
-            Ref: Week2OwnerTag
-        - Key: Environment
-          Value: Dev
-        - Key: Week
-          Value: '2'
+      - Key: Project
+        Value: HotelBooking
+      - Key: Component
+        Value: Application
+      - Key: ManagedBy
+        Value: CloudFormation
+      - Key: Owner
+        Value:
+          Ref: Week2OwnerTag
+      - Key: Environment
+        Value: Dev
+      - Key: Week
+        Value: '2'
+      AvailabilityZoneRebalancing: ENABLED
   Week2BookingLogs:
     Type: AWS::Logs::LogGroup
     Condition: Week2BookingManaged
@@ -3018,34 +3152,37 @@ Resources:
     DependsOn: Week2DenyInternalApi
   Week2BookingService:
     DependsOn:
-      - Week2BookingInternalListener
-      - Week2BookingFromInternalAlb
+    - Week2BookingInternalListener
+    - Week2BookingFromInternalAlb
     Type: AWS::ECS::Service
     Condition: Week2BookingManaged
     Properties:
       ServiceName:
         Fn::Sub:
-          - stayviet-booking-${Id}
-          - Id:
-              Fn::Select:
-                - 0
+        - stayviet-booking-${Id}
+        - Id:
+            Fn::Select:
+            - 0
+            - Fn::Split:
+              - '-'
+              - Fn::Select:
+                - 2
                 - Fn::Split:
-                    - '-'
-                    - Fn::Select:
-                        - 2
-                        - Fn::Split:
-                            - /
-                            - Ref: AWS::StackId
+                  - /
+                  - Ref: AWS::StackId
       Cluster:
         Fn::If:
-          - Week2UseExistingCluster
-          - Ref: Week2ExistingClusterArn
-          - Fn::If:
-              - EnableEcsCluster
-              - Ref: Cluster
-              - Ref: AWS::NoValue
+        - Week2UseExistingCluster
+        - Ref: Week2ExistingClusterArn
+        - Fn::If:
+          - EnableEcsCluster
+          - Ref: Cluster
+          - Ref: AWS::NoValue
       TaskDefinition:
-        Ref: Week2BookingTask
+        Fn::If:
+        - Week3UseBookingCurrentTask
+        - Ref: Week3BookingCurrentTaskDefinitionArn
+        - Ref: Week2BookingTask
       DesiredCount:
         Ref: Week2BookingCount
       LaunchType: FARGATE
@@ -3061,43 +3198,44 @@ Resources:
         AwsvpcConfiguration:
           AssignPublicIp: ENABLED
           SecurityGroups:
-            - Ref: BookingSg
+          - Ref: BookingSg
           Subnets:
-            - Ref: PublicSubnetA
-            - Ref: PublicSubnetB
+          - Ref: PublicSubnetA
+          - Ref: PublicSubnetB
       LoadBalancers:
+      - ContainerName: booking-service
+        ContainerPort: 8083
+        TargetGroupArn:
+          Ref: Week2BookingInternalTargets
+      - Fn::If:
+        - Week2BookingRoutes
         - ContainerName: booking-service
           ContainerPort: 8083
           TargetGroupArn:
-            Ref: Week2BookingInternalTargets
-        - Fn::If:
-            - Week2BookingRoutes
-            - ContainerName: booking-service
-              ContainerPort: 8083
-              TargetGroupArn:
-                Fn::If:
-                  - Week2BookingUsesExternalTargets
-                  - Ref: Week2BookingExistingTargetGroupArn
-                  - Fn::Select:
-                      - 0
-                      - - Ref: Week2BookingTargets
-                        - Ref: Week2BookingRoute
-            - Ref: AWS::NoValue
+            Fn::If:
+            - Week2BookingUsesExternalTargets
+            - Ref: Week2BookingExistingTargetGroupArn
+            - Fn::Select:
+              - 0
+              - - Ref: Week2BookingTargets
+                - Ref: Week2BookingRoute
+        - Ref: AWS::NoValue
       HealthCheckGracePeriodSeconds: 120
       Tags:
-        - Key: Project
-          Value: HotelBooking
-        - Key: Component
-          Value: Application
-        - Key: ManagedBy
-          Value: CloudFormation
-        - Key: Owner
-          Value:
-            Ref: Week2OwnerTag
-        - Key: Environment
-          Value: Dev
-        - Key: Week
-          Value: '2'
+      - Key: Project
+        Value: HotelBooking
+      - Key: Component
+        Value: Application
+      - Key: ManagedBy
+        Value: CloudFormation
+      - Key: Owner
+        Value:
+          Ref: Week2OwnerTag
+      - Key: Environment
+        Value: Dev
+      - Key: Week
+        Value: '2'
+      AvailabilityZoneRebalancing: ENABLED
   Week2NotificationLogs:
     Type: AWS::Logs::LogGroup
     Condition: Week2NotificationManaged
@@ -3343,34 +3481,37 @@ Resources:
     DependsOn: Week2DenyInternalApi
   Week2NotificationService:
     DependsOn:
-      - Week2NotificationInternalListener
-      - Week2NotificationFromInternalAlb
+    - Week2NotificationInternalListener
+    - Week2NotificationFromInternalAlb
     Type: AWS::ECS::Service
     Condition: Week2NotificationManaged
     Properties:
       ServiceName:
         Fn::Sub:
-          - stayviet-notification-${Id}
-          - Id:
-              Fn::Select:
-                - 0
+        - stayviet-notification-${Id}
+        - Id:
+            Fn::Select:
+            - 0
+            - Fn::Split:
+              - '-'
+              - Fn::Select:
+                - 2
                 - Fn::Split:
-                    - '-'
-                    - Fn::Select:
-                        - 2
-                        - Fn::Split:
-                            - /
-                            - Ref: AWS::StackId
+                  - /
+                  - Ref: AWS::StackId
       Cluster:
         Fn::If:
-          - Week2UseExistingCluster
-          - Ref: Week2ExistingClusterArn
-          - Fn::If:
-              - EnableEcsCluster
-              - Ref: Cluster
-              - Ref: AWS::NoValue
+        - Week2UseExistingCluster
+        - Ref: Week2ExistingClusterArn
+        - Fn::If:
+          - EnableEcsCluster
+          - Ref: Cluster
+          - Ref: AWS::NoValue
       TaskDefinition:
-        Ref: Week2NotificationTask
+        Fn::If:
+        - Week3UseNotificationCurrentTask
+        - Ref: Week3NotificationCurrentTaskDefinitionArn
+        - Ref: Week2NotificationTask
       DesiredCount:
         Ref: Week2NotificationCount
       LaunchType: FARGATE
@@ -3386,43 +3527,927 @@ Resources:
         AwsvpcConfiguration:
           AssignPublicIp: ENABLED
           SecurityGroups:
-            - Ref: NotificationSg
+          - Ref: NotificationSg
           Subnets:
-            - Ref: PublicSubnetA
-            - Ref: PublicSubnetB
+          - Ref: PublicSubnetA
+          - Ref: PublicSubnetB
       LoadBalancers:
+      - ContainerName: notification-service
+        ContainerPort: 8084
+        TargetGroupArn:
+          Ref: Week2NotificationInternalTargets
+      - Fn::If:
+        - Week2NotificationRoutes
         - ContainerName: notification-service
           ContainerPort: 8084
           TargetGroupArn:
-            Ref: Week2NotificationInternalTargets
-        - Fn::If:
-            - Week2NotificationRoutes
-            - ContainerName: notification-service
-              ContainerPort: 8084
-              TargetGroupArn:
-                Fn::If:
-                  - Week2NotificationUsesExternalTargets
-                  - Ref: Week2NotificationExistingTargetGroupArn
-                  - Fn::Select:
-                      - 0
-                      - - Ref: Week2NotificationTargets
-                        - Ref: Week2NotificationRoute
-            - Ref: AWS::NoValue
+            Fn::If:
+            - Week2NotificationUsesExternalTargets
+            - Ref: Week2NotificationExistingTargetGroupArn
+            - Fn::Select:
+              - 0
+              - - Ref: Week2NotificationTargets
+                - Ref: Week2NotificationRoute
+        - Ref: AWS::NoValue
       HealthCheckGracePeriodSeconds: 120
       Tags:
-        - Key: Project
-          Value: HotelBooking
-        - Key: Component
-          Value: Application
-        - Key: ManagedBy
-          Value: CloudFormation
-        - Key: Owner
-          Value:
-            Ref: Week2OwnerTag
-        - Key: Environment
-          Value: Dev
-        - Key: Week
-          Value: '2'
+      - Key: Project
+        Value: HotelBooking
+      - Key: Component
+        Value: Application
+      - Key: ManagedBy
+        Value: CloudFormation
+      - Key: Owner
+        Value:
+          Ref: Week2OwnerTag
+      - Key: Environment
+        Value: Dev
+      - Key: Week
+        Value: '2'
+      AvailabilityZoneRebalancing: ENABLED
+
+  # Week 3: existing Lab resources; activate import groups only via resource import or ownership transfer.
+  Week3EdgeVpcLinkSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Condition: Week3ManageEdge
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      GroupDescription: StayViet HTTPS API Gateway VPC Link to edge listener only
+      VpcId:
+        Ref: Vpc
+      SecurityGroupEgress:
+      - IpProtocol: tcp
+        FromPort: 8080
+        ToPort: 8080
+        DestinationSecurityGroupId:
+          Ref: Week2InternalAlbSg
+        Description: Private public-API edge ingress only
+      Tags:
+      - Key: Project
+        Value: HotelBooking
+      - Key: Owner
+        Value:
+          Ref: Week2OwnerTag
+      - Key: Environment
+        Value: Dev
+      - Key: ManagedBy
+        Value: CloudFormation
+  Week3EdgeInternalAlbFromVpcLink:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: Week3ManageEdge
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      GroupId:
+        Ref: Week2InternalAlbSg
+      SourceSecurityGroupId:
+        Ref: Week3EdgeVpcLinkSecurityGroup
+      Description: HTTPS API Gateway VPC Link to private edge listener
+      IpProtocol: tcp
+      FromPort: 8080
+      ToPort: 8080
+  Week3EdgeInternalAlbToFrontend:
+    Type: AWS::EC2::SecurityGroupEgress
+    Condition: Week3ManageEdge
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      GroupId:
+        Ref: Week2InternalAlbSg
+      DestinationSecurityGroupId:
+        Ref: FrontendSg
+      Description: Existing private ALB to private frontend target group
+      IpProtocol: tcp
+      FromPort: 3000
+      ToPort: 3000
+  Week3EdgeFrontendFromInternalAlb:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: Week3ManageEdge
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      GroupId:
+        Ref: FrontendSg
+      SourceSecurityGroupId:
+        Ref: Week2InternalAlbSg
+      Description: Private ALB frontend connection only
+      IpProtocol: tcp
+      FromPort: 3000
+      ToPort: 3000
+  Week3EdgePrivateFrontendTargets:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Condition: Week3ManageEdge
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      VpcId:
+        Ref: Vpc
+      TargetType: ip
+      Protocol: HTTP
+      Port: 3000
+      HealthCheckPath: /
+      HealthCheckIntervalSeconds: 20
+      HealthCheckTimeoutSeconds: 5
+      HealthyThresholdCount: 2
+      UnhealthyThresholdCount: 3
+      Matcher:
+        HttpCode: '200'
+      Tags:
+      - Key: Project
+        Value: HotelBooking
+      - Key: Owner
+        Value:
+          Ref: Week2OwnerTag
+      - Key: Environment
+        Value: Dev
+      - Key: ManagedBy
+        Value: CloudFormation
+  Week3EdgePrivateEdgeListener:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Condition: Week3ManageEdge
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    DependsOn:
+    - Week3EdgeInternalAlbFromVpcLink
+    - Week3EdgeInternalAlbToFrontend
+    - Week3EdgeFrontendFromInternalAlb
+    Properties:
+      LoadBalancerArn:
+        Ref: Week2InternalAlb
+      Port: 8080
+      Protocol: HTTP
+      DefaultActions:
+      - Type: forward
+        TargetGroupArn:
+          Ref: Week3EdgePrivateFrontendTargets
+  Week3EdgeDenyInternalRoutes:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Condition: Week3ManageEdge
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      ListenerArn:
+        Ref: Week3EdgePrivateEdgeListener
+      Priority: 10
+      Conditions:
+      - Field: path-pattern
+        PathPatternConfig:
+          RegexValues:
+          - ^/(internal|actuator|api/[^/]+/internal)(/.*)?$
+      Actions:
+      - Type: fixed-response
+        FixedResponseConfig:
+          ContentType: text/plain
+          MessageBody: Not found
+          StatusCode: '404'
+  Week3EdgeRouteUser:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Condition: Week3ManageEdge
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      ListenerArn:
+        Ref: Week3EdgePrivateEdgeListener
+      Priority: 20
+      Conditions:
+      - Field: path-pattern
+        PathPatternConfig:
+          Values:
+          - /api/auth
+          - /api/auth/*
+      Actions:
+      - Type: forward
+        TargetGroupArn:
+          Ref: Week2UserInternalTargets
+  Week3EdgeRouteRoom:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Condition: Week3ManageEdge
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      ListenerArn:
+        Ref: Week3EdgePrivateEdgeListener
+      Priority: 21
+      Conditions:
+      - Field: path-pattern
+        PathPatternConfig:
+          Values:
+          - /api/rooms
+          - /api/rooms/*
+      Actions:
+      - Type: forward
+        TargetGroupArn:
+          Ref: Week2RoomInternalTargets
+  Week3EdgeRouteBooking:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Condition: Week3ManageEdge
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      ListenerArn:
+        Ref: Week3EdgePrivateEdgeListener
+      Priority: 22
+      Conditions:
+      - Field: path-pattern
+        PathPatternConfig:
+          Values:
+          - /api/bookings
+          - /api/bookings/*
+      Actions:
+      - Type: forward
+        TargetGroupArn:
+          Ref: Week2BookingInternalTargets
+  Week3EdgeRouteNotification:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Condition: Week3ManageEdge
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      ListenerArn:
+        Ref: Week3EdgePrivateEdgeListener
+      Priority: 23
+      Conditions:
+      - Field: path-pattern
+        PathPatternConfig:
+          Values:
+          - /api/notifications
+          - /api/notifications/*
+      Actions:
+      - Type: forward
+        TargetGroupArn:
+          Ref: Week2NotificationInternalTargets
+  Week3EdgeDenyUnknownApi:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Condition: Week3ManageEdge
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      ListenerArn:
+        Ref: Week3EdgePrivateEdgeListener
+      Priority: 29
+      Conditions:
+      - Field: path-pattern
+        PathPatternConfig:
+          Values:
+          - /api
+          - /api/*
+      Actions:
+      - Type: fixed-response
+        FixedResponseConfig:
+          ContentType: text/plain
+          MessageBody: Not found
+          StatusCode: '404'
+  Week3EdgeEdgeVpcLink:
+    Type: AWS::ApiGatewayV2::VpcLink
+    Condition: Week3ManageEdge
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    DependsOn: Week3EdgeInternalAlbFromVpcLink
+    Properties:
+      Name: stayviet-https-edge-edge-link
+      SecurityGroupIds:
+      - Ref: Week3EdgeVpcLinkSecurityGroup
+      SubnetIds:
+      - Ref: AppSubnetB
+      - Ref: AppSubnetA
+      Tags:
+        Project: HotelBooking
+        Owner:
+          Ref: Week2OwnerTag
+        Environment: Dev
+        ManagedBy: CloudFormation
+  Week3EdgeHttpEdgeApi:
+    Type: AWS::ApiGatewayV2::Api
+    Condition: Week3ManageEdge
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      Name: stayviet-https-edge-https
+      ProtocolType: HTTP
+      DisableExecuteApiEndpoint: false
+      Tags:
+        Project: HotelBooking
+        Owner:
+          Ref: Week2OwnerTag
+        Environment: Dev
+        ManagedBy: CloudFormation
+  Week3EdgePrivateProxyIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Condition: Week3ManageEdge
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      ApiId:
+        Ref: Week3EdgeHttpEdgeApi
+      ConnectionType: VPC_LINK
+      ConnectionId:
+        Ref: Week3EdgeEdgeVpcLink
+      IntegrationType: HTTP_PROXY
+      IntegrationMethod: ANY
+      IntegrationUri:
+        Ref: Week3EdgePrivateEdgeListener
+      PayloadFormatVersion: '1.0'
+      TimeoutInMillis: 29000
+      RequestParameters:
+        overwrite:path: $request.path
+  Week3EdgeDefaultProxyRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Condition: Week3ManageEdge
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      ApiId:
+        Ref: Week3EdgeHttpEdgeApi
+      RouteKey: $default
+      AuthorizationType: NONE
+      Target:
+        Fn::Sub: integrations/${Week3EdgePrivateProxyIntegration}
+  Week3EdgeEdgeStage:
+    Type: AWS::ApiGatewayV2::Stage
+    Condition: Week3ManageEdge
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    DependsOn:
+    - Week3EdgeDefaultProxyRoute
+    - Week3EdgeDenyInternalRoutes
+    - Week3EdgeRouteUser
+    - Week3EdgeRouteRoom
+    - Week3EdgeRouteBooking
+    - Week3EdgeRouteNotification
+    - Week3EdgeDenyUnknownApi
+    Properties:
+      ApiId:
+        Ref: Week3EdgeHttpEdgeApi
+      StageName: $default
+      AutoDeploy: true
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 50
+        ThrottlingRateLimit: 25
+      Tags:
+        Project: HotelBooking
+        Owner:
+          Ref: Week2OwnerTag
+        Environment: Dev
+        ManagedBy: CloudFormation
+  Week3FrontendLogGroup:
+    Type: AWS::Logs::LogGroup
+    Condition: Week3ManageFrontendTask
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      LogGroupName: /ecs/hotel-frontend
+      LogGroupClass: STANDARD
+  Week3FrontendTask:
+    Type: AWS::ECS::TaskDefinition
+    Condition: Week3ManageFrontendTask
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      Family: hotel-frontend
+      ExecutionRoleArn: arn:aws:iam::109149227903:role/LabRole
+      NetworkMode: awsvpc
+      RequiresCompatibilities:
+      - FARGATE
+      Cpu: '512'
+      Memory: '1024'
+      ContainerDefinitions:
+      - Name: frontend
+        Image: 109149227903.dkr.ecr.us-east-1.amazonaws.com/hotel-frontend:stayviet-20261216t134055z-dd5b676b
+        Cpu: 0
+        Essential: true
+        PortMappings:
+        - ContainerPort: 3000
+          HostPort: 3000
+          Protocol: tcp
+          Name: frontend-3000-tcp
+          AppProtocol: http
+        LogConfiguration:
+          LogDriver: awslogs
+          Options:
+            awslogs-group: /ecs/hotel-frontend
+            awslogs-create-group: 'true'
+            awslogs-region: us-east-1
+            awslogs-stream-prefix: ecs
+      RuntimePlatform:
+        CpuArchitecture: X86_64
+        OperatingSystemFamily: LINUX
+  Week3FrontendService:
+    Type: AWS::ECS::Service
+    Condition: Week3ManageFrontendService
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      Cluster: hotel-cluster
+      TaskDefinition:
+        Fn::If:
+        - Week3ManageFrontendTask
+        - Ref: Week3FrontendTask
+        - Ref: Week3FrontendCurrentTaskDefinitionArn
+      LaunchType: FARGATE
+      ServiceName: hotel-frontend
+      SchedulingStrategy: REPLICA
+      DesiredCount: 0
+      AvailabilityZoneRebalancing: ENABLED
+      LoadBalancers:
+      - ContainerName: frontend
+        ContainerPort: 3000
+        TargetGroupArn:
+          Fn::If:
+          - Week3ManageEdge
+          - Ref: Week3EdgePrivateFrontendTargets
+          - Ref: Week3ExistingFrontendTargetGroupArn
+      NetworkConfiguration:
+        AwsvpcConfiguration:
+          AssignPublicIp: ENABLED
+          SecurityGroups:
+          - Ref: FrontendSg
+          Subnets:
+          - Ref: PublicSubnetB
+          - Ref: PublicSubnetA
+      PlatformVersion: LATEST
+      DeploymentConfiguration:
+        DeploymentCircuitBreaker:
+          Enable: true
+          Rollback: true
+          ResetOnHealthyTask: false
+          ThresholdConfiguration:
+            Type: BOUNDED_PERCENT
+            Value: 50
+        Strategy: ROLLING
+        MaximumPercent: 200
+        MinimumHealthyPercent: 100
+      DeploymentController:
+        Type: ECS
+      ServiceConnectConfiguration:
+        Enabled: false
+      Tags: []
+      EnableECSManagedTags: true
+      EnableExecuteCommand: false
+  Week3ExistingRds:
+    Type: AWS::RDS::DBInstance
+    Condition: Week3ManageData
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      DBInstanceIdentifier: hotel-mysql
+      DBInstanceClass: db.t3.micro
+      Engine: mysql
+      EngineVersion: 8.4.13
+      AllocatedStorage: 20
+      MaxAllocatedStorage: 1000
+      StorageType: gp2
+      MultiAZ: false
+      PubliclyAccessible: false
+      StorageEncrypted: true
+      KmsKeyId: arn:aws:kms:us-east-1:109149227903:key/97265a84-711a-4eaa-83fd-f2193454509e
+      BackupRetentionPeriod: 7
+      PreferredBackupWindow: 09:57-10:27
+      PreferredMaintenanceWindow: sun:03:02-sun:03:32
+      DeletionProtection: false
+      MasterUsername: hoteladmin
+      AvailabilityZone:
+        Ref: Week3ExistingRdsAvailabilityZone
+      CACertificateIdentifier: rds-ca-rsa2048-g1
+      CopyTagsToSnapshot: true
+      AutoMinorVersionUpgrade: true
+      MonitoringInterval: 0
+      EnablePerformanceInsights: false
+      NetworkType: IPV4
+      DBSubnetGroupName:
+        Ref: DbSubnetGroup
+      VPCSecurityGroups:
+      - Ref: RdsSg
+      Port: 3306
+      DBParameterGroupName: default.mysql8.4
+      ManageMasterUserPassword: true
+      MasterUserSecret:
+        KmsKeyId: arn:aws:kms:us-east-1:109149227903:key/205d3f5e-7eaa-4e3e-9001-28f46960dd2d
+  Week3ExistingDynamoTable:
+    Type: AWS::DynamoDB::Table
+    Condition: Week3ManageData
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: hotel-notifications
+      AttributeDefinitions:
+      - AttributeName: event
+        AttributeType: S
+      - AttributeName: user
+        AttributeType: S
+      KeySchema:
+      - AttributeName: user
+        KeyType: HASH
+      - AttributeName: event
+        KeyType: RANGE
+      BillingMode: PAY_PER_REQUEST
+      TableClass: STANDARD
+      DeletionProtectionEnabled: false
+  Week3ExistingSigningSecret:
+    Type: AWS::SecretsManager::Secret
+    Condition: Week3ManageData
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      Name: stayviet/week2/signing
+      Tags:
+      - Key: Project
+        Value: HotelBooking
+      - Key: Environment
+        Value: Dev
+      - Key: Owner
+        Value: PhanNgocTrung-24110366
+      - Key: Week
+        Value: '2'
+      - Key: Name
+        Value: stayviet-week2-signing
+  Week3ExistingSharedDbSecret:
+    Type: AWS::SecretsManager::Secret
+    Condition: Week3ManageData
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      Name: stayviet/week2/shared-db
+      Tags:
+      - Key: Project
+        Value: HotelBooking
+      - Key: Environment
+        Value: Dev
+      - Key: Owner
+        Value: PhanNgocTrung-24110366
+      - Key: Week
+        Value: '2'
+      - Key: Name
+        Value: stayviet-week2-shared-db
+  Week3MonitoringTopic:
+    Type: AWS::SNS::Topic
+    Condition: Week3ManageMonitoring
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      TopicName: hotel-monitoring-alerts
+  Week3MonitoringSubscription:
+    Type: AWS::SNS::Subscription
+    Condition: Week3ManageMonitoring
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      TopicArn:
+        Ref: Week3MonitoringTopic
+      Protocol: email
+      Endpoint:
+        Ref: Week3MonitoringEmail
+  Week3AlarmBookingErrorRate:
+    Type: AWS::CloudWatch::Alarm
+    Condition: Week3ManageMonitoring
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      AlarmName: hotel-booking-error-rate
+      ActionsEnabled: false
+      AlarmActions:
+      - Ref: Week3MonitoringTopic
+      EvaluationPeriods: 2
+      DatapointsToAlarm: 2
+      Threshold: 5.0
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+      Metrics:
+      - Id: e1
+        Expression: IF(m2>0,100*m1/m2,0)
+        Label: Booking Error Rate
+        ReturnData: true
+      - Id: m2
+        MetricStat:
+          Metric:
+            Namespace: AWS/ApplicationELB
+            MetricName: RequestCount
+            Dimensions:
+            - Name: LoadBalancer
+              Value: app/hotel--Week2-Q2nCEhCOAeCN/240b63aeaf266091
+            - Name: TargetGroup
+              Value: targetgroup/hotel-Week2-NK0ROSJU3NZG/86ba652294b67c9e
+          Period: 60
+          Stat: Sum
+        ReturnData: false
+      - Id: m1
+        MetricStat:
+          Metric:
+            Namespace: AWS/ApplicationELB
+            MetricName: HTTPCode_Target_5XX_Count
+            Dimensions:
+            - Name: LoadBalancer
+              Value: app/hotel--Week2-Q2nCEhCOAeCN/240b63aeaf266091
+            - Name: TargetGroup
+              Value: targetgroup/hotel-Week2-NK0ROSJU3NZG/86ba652294b67c9e
+          Period: 60
+          Stat: Sum
+        ReturnData: false
+  Week3AlarmBookingHealth:
+    Type: AWS::CloudWatch::Alarm
+    Condition: Week3ManageMonitoring
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      AlarmName: hotel-booking-health
+      ActionsEnabled: false
+      AlarmActions:
+      - Ref: Week3MonitoringTopic
+      MetricName: HealthyHostCount
+      Namespace: AWS/ApplicationELB
+      Statistic: Minimum
+      Dimensions:
+      - Name: TargetGroup
+        Value: targetgroup/hotel-Week2-NK0ROSJU3NZG/86ba652294b67c9e
+      - Name: LoadBalancer
+        Value: app/hotel--Week2-Q2nCEhCOAeCN/240b63aeaf266091
+      Period: 60
+      EvaluationPeriods: 2
+      DatapointsToAlarm: 2
+      Threshold: 1.0
+      ComparisonOperator: LessThanThreshold
+      TreatMissingData: breaching
+  Week3AlarmFrontendErrorRate:
+    Type: AWS::CloudWatch::Alarm
+    Condition: Week3ManageMonitoring
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      AlarmName: hotel-frontend-error-rate
+      ActionsEnabled: false
+      AlarmActions:
+      - Ref: Week3MonitoringTopic
+      EvaluationPeriods: 2
+      DatapointsToAlarm: 2
+      Threshold: 5.0
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+      Metrics:
+      - Id: e1
+        Expression: IF(m2>0,100*m1/m2,0)
+        Label: Frontend Error Rate
+        ReturnData: true
+      - Id: m2
+        MetricStat:
+          Metric:
+            Namespace: AWS/ApplicationELB
+            MetricName: RequestCount
+            Dimensions:
+            - Name: LoadBalancer
+              Value: app/hotel--Week2-Q2nCEhCOAeCN/240b63aeaf266091
+            - Name: TargetGroup
+              Value: targetgroup/stayvi-Priva-GKGMGBQIO6UB/86f8cf75dff221fc
+          Period: 60
+          Stat: Sum
+        ReturnData: false
+      - Id: m1
+        MetricStat:
+          Metric:
+            Namespace: AWS/ApplicationELB
+            MetricName: HTTPCode_Target_5XX_Count
+            Dimensions:
+            - Name: LoadBalancer
+              Value: app/hotel--Week2-Q2nCEhCOAeCN/240b63aeaf266091
+            - Name: TargetGroup
+              Value: targetgroup/stayvi-Priva-GKGMGBQIO6UB/86f8cf75dff221fc
+          Period: 60
+          Stat: Sum
+        ReturnData: false
+  Week3AlarmFrontendHealth:
+    Type: AWS::CloudWatch::Alarm
+    Condition: Week3ManageMonitoring
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      AlarmName: hotel-frontend-health
+      ActionsEnabled: false
+      AlarmActions:
+      - Ref: Week3MonitoringTopic
+      MetricName: HealthyHostCount
+      Namespace: AWS/ApplicationELB
+      Statistic: Minimum
+      Dimensions:
+      - Name: TargetGroup
+        Value: targetgroup/stayvi-Priva-GKGMGBQIO6UB/86f8cf75dff221fc
+      - Name: LoadBalancer
+        Value: app/hotel--Week2-Q2nCEhCOAeCN/240b63aeaf266091
+      Period: 60
+      EvaluationPeriods: 2
+      DatapointsToAlarm: 2
+      Threshold: 1.0
+      ComparisonOperator: LessThanThreshold
+      TreatMissingData: breaching
+  Week3AlarmNotificationErrorRate:
+    Type: AWS::CloudWatch::Alarm
+    Condition: Week3ManageMonitoring
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      AlarmName: hotel-notification-error-rate
+      ActionsEnabled: false
+      AlarmActions:
+      - Ref: Week3MonitoringTopic
+      EvaluationPeriods: 2
+      DatapointsToAlarm: 2
+      Threshold: 5.0
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+      Metrics:
+      - Id: e1
+        Expression: IF(m2>0,100*m1/m2,0)
+        Label: Notification Error Rate
+        ReturnData: true
+      - Id: m2
+        MetricStat:
+          Metric:
+            Namespace: AWS/ApplicationELB
+            MetricName: RequestCount
+            Dimensions:
+            - Name: LoadBalancer
+              Value: app/hotel--Week2-Q2nCEhCOAeCN/240b63aeaf266091
+            - Name: TargetGroup
+              Value: targetgroup/hotel-Week2-B0DMIYYUZTVL/da05ae4f75a46f7e
+          Period: 60
+          Stat: Sum
+        ReturnData: false
+      - Id: m1
+        MetricStat:
+          Metric:
+            Namespace: AWS/ApplicationELB
+            MetricName: HTTPCode_Target_5XX_Count
+            Dimensions:
+            - Name: LoadBalancer
+              Value: app/hotel--Week2-Q2nCEhCOAeCN/240b63aeaf266091
+            - Name: TargetGroup
+              Value: targetgroup/hotel-Week2-B0DMIYYUZTVL/da05ae4f75a46f7e
+          Period: 60
+          Stat: Sum
+        ReturnData: false
+  Week3AlarmNotificationHealth:
+    Type: AWS::CloudWatch::Alarm
+    Condition: Week3ManageMonitoring
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      AlarmName: hotel-notification-health
+      ActionsEnabled: false
+      AlarmActions:
+      - Ref: Week3MonitoringTopic
+      MetricName: HealthyHostCount
+      Namespace: AWS/ApplicationELB
+      Statistic: Minimum
+      Dimensions:
+      - Name: TargetGroup
+        Value: targetgroup/hotel-Week2-B0DMIYYUZTVL/da05ae4f75a46f7e
+      - Name: LoadBalancer
+        Value: app/hotel--Week2-Q2nCEhCOAeCN/240b63aeaf266091
+      Period: 60
+      EvaluationPeriods: 1
+      DatapointsToAlarm: 1
+      Threshold: 1.0
+      ComparisonOperator: LessThanThreshold
+      TreatMissingData: missing
+  Week3AlarmRoomErrorRate:
+    Type: AWS::CloudWatch::Alarm
+    Condition: Week3ManageMonitoring
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      AlarmName: hotel-room-error-rate
+      ActionsEnabled: false
+      AlarmActions:
+      - Ref: Week3MonitoringTopic
+      EvaluationPeriods: 2
+      DatapointsToAlarm: 2
+      Threshold: 5.0
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+      Metrics:
+      - Id: e1
+        Expression: IF(m2>0,100*m1/m2,0)
+        Label: Room Error Rate
+        ReturnData: true
+      - Id: m2
+        MetricStat:
+          Metric:
+            Namespace: AWS/ApplicationELB
+            MetricName: RequestCount
+            Dimensions:
+            - Name: LoadBalancer
+              Value: app/hotel--Week2-Q2nCEhCOAeCN/240b63aeaf266091
+            - Name: TargetGroup
+              Value: targetgroup/hotel-Week2-BGIUAOLXHB5E/b3eb4c7d541bbe81
+          Period: 60
+          Stat: Sum
+        ReturnData: false
+      - Id: m1
+        MetricStat:
+          Metric:
+            Namespace: AWS/ApplicationELB
+            MetricName: HTTPCode_Target_5XX_Count
+            Dimensions:
+            - Name: LoadBalancer
+              Value: app/hotel--Week2-Q2nCEhCOAeCN/240b63aeaf266091
+            - Name: TargetGroup
+              Value: targetgroup/hotel-Week2-BGIUAOLXHB5E/b3eb4c7d541bbe81
+          Period: 60
+          Stat: Sum
+        ReturnData: false
+  Week3AlarmRoomHealth:
+    Type: AWS::CloudWatch::Alarm
+    Condition: Week3ManageMonitoring
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      AlarmName: hotel-room-health
+      ActionsEnabled: false
+      AlarmActions:
+      - Ref: Week3MonitoringTopic
+      MetricName: HealthyHostCount
+      Namespace: AWS/ApplicationELB
+      Statistic: Minimum
+      Dimensions:
+      - Name: TargetGroup
+        Value: targetgroup/hotel-Week2-BGIUAOLXHB5E/b3eb4c7d541bbe81
+      - Name: LoadBalancer
+        Value: app/hotel--Week2-Q2nCEhCOAeCN/240b63aeaf266091
+      Period: 60
+      EvaluationPeriods: 2
+      DatapointsToAlarm: 2
+      Threshold: 1.0
+      ComparisonOperator: LessThanThreshold
+      TreatMissingData: breaching
+  Week3AlarmUserErrorRate:
+    Type: AWS::CloudWatch::Alarm
+    Condition: Week3ManageMonitoring
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      AlarmName: hotel-user-error-rate
+      ActionsEnabled: false
+      AlarmActions:
+      - Ref: Week3MonitoringTopic
+      EvaluationPeriods: 2
+      DatapointsToAlarm: 2
+      Threshold: 5.0
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+      Metrics:
+      - Id: e1
+        Expression: IF(m2>0,100*m1/m2,0)
+        Label: Expression1
+        ReturnData: true
+      - Id: m2
+        MetricStat:
+          Metric:
+            Namespace: AWS/ApplicationELB
+            MetricName: RequestCount
+            Dimensions:
+            - Name: TargetGroup
+              Value: targetgroup/hotel-Week2-CKHLVNJPXAUW/5456de2ad897d9fe
+            - Name: LoadBalancer
+              Value: app/hotel--Week2-Q2nCEhCOAeCN/240b63aeaf266091
+          Period: 60
+          Stat: Sum
+        ReturnData: false
+      - Id: m1
+        MetricStat:
+          Metric:
+            Namespace: AWS/ApplicationELB
+            MetricName: HTTPCode_Target_5XX_Count
+            Dimensions:
+            - Name: TargetGroup
+              Value: targetgroup/hotel-Week2-CKHLVNJPXAUW/5456de2ad897d9fe
+            - Name: LoadBalancer
+              Value: app/hotel--Week2-Q2nCEhCOAeCN/240b63aeaf266091
+          Period: 60
+          Stat: Sum
+        ReturnData: false
+  Week3AlarmUserHealth:
+    Type: AWS::CloudWatch::Alarm
+    Condition: Week3ManageMonitoring
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      AlarmName: hotel-user-health
+      ActionsEnabled: false
+      AlarmActions:
+      - Ref: Week3MonitoringTopic
+      MetricName: HealthyHostCount
+      Namespace: AWS/ApplicationELB
+      Statistic: Minimum
+      Dimensions:
+      - Name: TargetGroup
+        Value: targetgroup/hotel-Week2-CKHLVNJPXAUW/5456de2ad897d9fe
+      - Name: LoadBalancer
+        Value: app/hotel--Week2-Q2nCEhCOAeCN/240b63aeaf266091
+      Period: 60
+      EvaluationPeriods: 2
+      DatapointsToAlarm: 2
+      Threshold: 1.0
+      ComparisonOperator: LessThanThreshold
+      TreatMissingData: breaching
+
 Outputs:
   Vpc:
     Value:
@@ -3734,3 +4759,19 @@ Outputs:
       Fn::GetAtt:
         - Week2InternalAlb
         - DNSName
+
+  # Week 3: existing Lab resources; activate import groups only via resource import or ownership transfer.
+  Week3HttpsEndpoint:
+    Condition: Week3ManageEdge
+    Value:
+      Fn::Sub: https://${Week3EdgeHttpEdgeApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/
+  Week3FrontendServiceName:
+    Condition: Week3ManageFrontendService
+    Value:
+      Fn::GetAtt:
+      - Week3FrontendService
+      - Name
+  Week3MonitoringTopicArn:
+    Condition: Week3ManageMonitoring
+    Value:
+      Ref: Week3MonitoringTopic
