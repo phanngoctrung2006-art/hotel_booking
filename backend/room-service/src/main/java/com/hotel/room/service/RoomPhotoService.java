@@ -1,5 +1,6 @@
 package com.hotel.room.service;
 
+import lombok.extern.slf4j.Slf4j;
 import com.hotel.room.dto.PhotoResponse;
 import com.hotel.common.enums.ErrorMessage;
 
@@ -19,6 +20,7 @@ import com.hotel.room.security.RoomAccessPolicy;
 import com.hotel.room.entity.HotelPhoto;
 
 @Service
+@Slf4j
 public class RoomPhotoService {
     private final RoomAccessPolicy roomAccessPolicy;
     private final HotelPhotoRepository photos;
@@ -37,12 +39,14 @@ public class RoomPhotoService {
         if(photos.findPhotoIds(hotelId,roomId).size()>=12) throw new ApiError(409, ErrorMessage.PHOTO_LIMIT);
         String id=UUID.randomUUID().toString();
         photos.save(new HotelPhoto(id, hotelId, roomId, image.mime(), image.bytes(), null));
+        CommitLog.afterCommit(() -> log.info("Room photo uploaded actorId={} hotelId={} roomId={}", actor.id(), hotelId, roomId));
         return new PhotoResponse(id, "/api/rooms/photos/" + id);
     }
 
     public void deletePhoto(Actor actor, long hotelId, String id) {
         roomAccessPolicy.manage(actor,hotelId);
         if(photos.deletePhoto(hotelId, id)==0) throw ApiError.missing();
+        log.info("Room photo deleted actorId={} hotelId={}", actor.id(), hotelId);
     }
 
     public StoredImage photo(String id) {

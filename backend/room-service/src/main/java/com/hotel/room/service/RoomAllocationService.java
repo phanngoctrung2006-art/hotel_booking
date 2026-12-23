@@ -1,5 +1,6 @@
 package com.hotel.room.service;
 
+import lombok.extern.slf4j.Slf4j;
 import com.hotel.common.dto.AllocationResponse;
 import com.hotel.common.enums.ErrorMessage;
 
@@ -32,6 +33,7 @@ import java.time.temporal.ChronoUnit;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class RoomAllocationService {
     private final RoomAccessPolicy roomAccessPolicy;
     private final RoomSearchService roomSearchService;
@@ -89,7 +91,10 @@ public class RoomAllocationService {
                     "roomTypeId", group.getKey(),"type",type.getName(),"subtotal",room.total()));
             }
         }
-        if (!shortages.isEmpty()) throw new ApiError(409, ErrorMessage.INSUFFICIENT_ROOMS, shortages);
+        if (!shortages.isEmpty()) {
+            log.warn("Room hold rejected bookingId={} hotelId={} shortageTypes={}", id, request.hotelId(), shortages.size());
+            throw new ApiError(409, ErrorMessage.INSUFFICIENT_ROOMS, shortages);
+        }
         Instant expires = request.deadline();
         var result = Map.of("rooms",rooms,"hotelName",hotel.getName(),"timeZone",hotel.getTimeZone(),"expiresAt",expires.toString(),"currency","VND");
         roomAllocationRepository.saveHold(expires, serialize(result), hash(request), id);
@@ -97,6 +102,7 @@ public class RoomAllocationService {
             for (LocalDate day = stay.checkIn(); day.isBefore(stay.checkOut()); day = day.plusDays(1))
                 entityManager.persist(new RoomNight(((Number) room.get("roomId")).longValue(), day, id));
         }
+        CommitLog.afterCommit(() -> log.info("Rooms reserved bookingId={} hotelId={} roomCount={}", id, request.hotelId(), rooms.size()));
         return json.convertValue(describe(row(id)), AllocationResponse.class);
     }
 
@@ -119,7 +125,9 @@ public class RoomAllocationService {
             expireHotel(hotel);
             roomAllocationRepository.confirmAllocation(id, Instant.now());
         }
-        return json.convertValue(describe(row(id)), AllocationResponse.class);
+        var result = json.convertValue(describe(row(id)), AllocationResponse.class);
+        CommitLog.afterCommit(() -> log.info("Room allocation confirmation processed bookingId={} hotelId={} state={}", id, hotel, result.state()));
+        return result;
     }
 
     @Transactional
@@ -128,6 +136,7 @@ public class RoomAllocationService {
         if (hotel != null) roomAccessPolicy.lockHotel(hotel);
         roomAllocationRepository.markReleased(id);
         roomAllocationRepository.releaseNights(id);
+        CommitLog.afterCommit(() -> log.info("Room allocation released bookingId={} hotelId={}", id, hotel));
         return json.convertValue(Map.of("state",AllocationState.RELEASED), AllocationResponse.class);
     }
 
@@ -176,12 +185,14 @@ public class RoomAllocationService {
         next.put("changeId",change.changeId());
         entityManager.persist(new AllocationChange(id, change.changeId(), serialize(next)));
         roomAllocationRepository.saveAllocationResult(serialize(next), id);
+        CommitLog.afterCommit(() -> log.info("Room allocation dates changed bookingId={} hotelId={} roomCount={}", id, hotel, newRooms.size()));
         return json.convertValue(next, AllocationResponse.class);
     }
 
     @Transactional
     public void expire() {
         var hotels = roomAllocationRepository.findHotelsWithExpiredHolds(Instant.now());
+        if (!hotels.isEmpty()) CommitLog.afterCommit(() -> log.info("Expired room holds processed hotels={}", hotels.size()));
         for (long hotel : hotels) {
             roomAccessPolicy.lockHotel(hotel);
             expireHotel(hotel);
