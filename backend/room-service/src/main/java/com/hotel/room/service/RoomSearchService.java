@@ -1,5 +1,6 @@
 package com.hotel.room.service;
 
+import lombok.extern.slf4j.Slf4j;
 import com.hotel.common.dto.PageResponse;
 import com.hotel.common.enums.ErrorMessage;
 
@@ -22,6 +23,7 @@ import org.springframework.data.domain.PageRequest;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class RoomSearchService {
     private final RoomTypeRepository roomTypes;
     private final HotelRepository hotelRepository;
@@ -65,6 +67,7 @@ public class RoomSearchService {
                 hotel.getDescription(), images.isEmpty() ? hotel.getImageUrl() : images.get(0), hotel.getTimeZone(),
                 null, hotelId == null ? null : images, hotelId == null ? null : hotelRepository.findHotelAmenities(hotelId), shown));
         }
+        log.info("Room search completed hotelId={} checkIn={} checkOut={} guests={} availableHotels={}", hotelId, checkIn, checkOut, guests, available.size());
         int from = Math.min(page * size, available.size());
         return new PageResponse<>(available.subList(from, Math.min(from + size, available.size())), available.size());
     }

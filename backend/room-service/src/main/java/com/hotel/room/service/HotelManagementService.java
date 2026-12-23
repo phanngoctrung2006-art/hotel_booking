@@ -1,5 +1,6 @@
 package com.hotel.room.service;
 
+import lombok.extern.slf4j.Slf4j;
 import com.hotel.common.ApiError;
 import com.hotel.common.Identity.Actor;
 import com.hotel.common.enums.ErrorMessage;
@@ -21,6 +22,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class HotelManagementService {
     private final HotelPhotoRepository photos;
     private final RoomAccessPolicy roomAccessPolicy;
@@ -36,6 +38,7 @@ public class HotelManagementService {
         var hotel = hotelMapper.toEntity(input);
         replaceAmenities(hotel, input.amenities());
         hotelRepository.save(hotel);
+        CommitLog.afterCommit(() -> log.info("Hotel created actorId={} hotelId={}", actor.id(), hotel.getId()));
     }
 
     @Transactional(readOnly = true)
@@ -67,6 +70,7 @@ public class HotelManagementService {
         validate(input);
         hotelMapper.update(input, hotel);
         replaceAmenities(hotel, input.amenities());
+        CommitLog.afterCommit(() -> log.info("Hotel updated actorId={} hotelId={}", actor.id(), hotelId));
     }
 
     private static void validate(HotelRequest input) {
