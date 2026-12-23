@@ -1,5 +1,6 @@
 package com.hotel.user.service;
 
+import lombok.extern.slf4j.Slf4j;
 import com.hotel.common.enums.ErrorMessage;
 
 import com.hotel.common.*;
@@ -13,6 +14,7 @@ import org.springframework.stereotype.Service;
 import com.hotel.user.entity.UserAccount;
 
 @Service
+@Slf4j
 public class GoogleAccountService {
     private final AccountSessions accountSessions;
     private final AccountRepository repository;
@@ -31,7 +33,7 @@ public class GoogleAccountService {
         String name = Objects.toString(token.getClaimAsString("name"),email);
         if (name.length() > 120) name = name.substring(0,120);
         var bySubject = repository.lockGoogleAccount(token.getSubject());
-        if (!bySubject.isEmpty()) return accountSessions.session(bySubject.get(0));
+        if (!bySubject.isEmpty()) return googleSession(bySubject.get(0));
         var existing = repository.lockAccount(email);
         if (existing.isPresent()) {
             var account = existing.get();
@@ -39,7 +41,7 @@ public class GoogleAccountService {
             if (account.googleSubject() != null || !GoogleIdentity.ownsEmail(token, email))
                 throw new ApiError(409, ErrorMessage.ACCOUNT_ALREADY_REGISTERED);
             account.linkGoogle(token.getSubject());
-            return accountSessions.session(account);
+            return googleSession(account);
         }
         if (!GoogleIdentity.ownsEmail(token, email))
             throw new ApiError(409, ErrorMessage.ACCOUNT_ALREADY_REGISTERED);
@@ -50,6 +52,12 @@ public class GoogleAccountService {
         }
         var row = repository.getByEmail(email);
         if (!token.getSubject().equals(row.googleSubject())) throw accountSessions.unauthenticated();
-        return accountSessions.session(row);
+        return googleSession(row);
+    }
+
+    private SessionResponse googleSession(UserAccount account) {
+        var session = accountSessions.session(account);
+        CommitLog.afterCommit(() -> log.info("Authentication successful method=GOOGLE userId={} role={}", account.id(), account.role()));
+        return session;
     }
 }

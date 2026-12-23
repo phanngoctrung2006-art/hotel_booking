@@ -1,5 +1,6 @@
 package com.hotel.user.service;
 
+import lombok.extern.slf4j.Slf4j;
 import com.hotel.common.enums.ErrorMessage;
 import com.hotel.user.enums.OtpPurpose;
 
@@ -16,6 +17,7 @@ import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class RegistrationService {
     private final AccountSessions accountSessions;
     private final OtpService otpService;
@@ -35,7 +37,8 @@ public class RegistrationService {
             throw new ApiError(409, ErrorMessage.ACCOUNT_EXISTS);
         String hash = encoder.encode(input.password());
         try {
-            repository.saveAndFlush(UserAccount.registration(email, name, hash));
+            var account = repository.saveAndFlush(UserAccount.registration(email, name, hash));
+            CommitLog.afterCommit(() -> log.info("Registration created userId={}", account.id()));
         } catch (DataIntegrityViolationException duplicate) {
             throw new ApiError(409, ErrorMessage.ACCOUNT_EXISTS);
         }
@@ -88,6 +91,9 @@ public class RegistrationService {
         otpService.acceptCode(email, resumed ? OtpPurpose.RESUME : OtpPurpose.REGISTER, input.code());
         if (resumed) account.updateRegistration(account.name(), encoder.encode(input.password()));
         repository.verifyUser(email);
-        return accountSessions.session(repository.getByEmail(email));
+        var verified = repository.getByEmail(email);
+        var session = accountSessions.session(verified);
+        CommitLog.afterCommit(() -> log.info("Registration verified userId={}", verified.id()));
+        return session;
     }
 }
