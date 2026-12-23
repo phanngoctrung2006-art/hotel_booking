@@ -1,11 +1,12 @@
-"""Scale the five existing StayViet ECS services to zero before a foundation update.
+"""Scale the five StayViet ECS services to zero, then temporarily stop RDS.
 
 Run from AWS CloudShell in the Learner Lab, or with a temporary authenticated
-AWS SDK session. By default this only shows current desired and running counts.
+AWS SDK session. By default this only shows ECS counts and the RDS status.
 """
 
 import argparse
 import sys
+import time
 
 import boto3
 from botocore.exceptions import BotoCoreError, ClientError
@@ -14,6 +15,7 @@ from botocore.exceptions import BotoCoreError, ClientError
 REGION = "us-east-1"
 ACCOUNT = "109149227903"
 CLUSTER = "hotel-cluster"
+DB_INSTANCE = "hotel-mysql"
 SERVICES = (
     "hotel-frontend",
     "stayviet-user-869d47c0",
@@ -40,9 +42,45 @@ def print_counts(services):
         print(f"{name}: desired={service['desiredCount']} running={service['runningCount']} pending={service['pendingCount']}")
 
 
+def describe_database(rds):
+    result = rds.describe_db_instances(DBInstanceIdentifier=DB_INSTANCE)
+    instances = result["DBInstances"]
+    expected_arn = f"arn:aws:rds:{REGION}:{ACCOUNT}:db:{DB_INSTANCE}"
+    if len(instances) != 1 or instances[0]["DBInstanceArn"] != expected_arn:
+        raise RuntimeError("The expected StayViet RDS instance could not be verified.")
+    database = instances[0]
+    if database["Engine"] != "mysql" or database.get("DBClusterIdentifier"):
+        raise RuntimeError(f"Unexpected database engine or cluster configuration for {DB_INSTANCE}.")
+    return database
+
+
+def stop_database(rds):
+    database = describe_database(rds)
+    status = database["DBInstanceStatus"]
+    if status == "stopped":
+        print(f"{DB_INSTANCE}: already stopped.")
+        return
+    if status != "stopping":
+        if status != "available":
+            raise RuntimeError(f"{DB_INSTANCE} is {status}; wait until it is available before retrying.")
+        rds.stop_db_instance(DBInstanceIdentifier=DB_INSTANCE)
+        print(f"{DB_INSTANCE}: stop requested.", flush=True)
+
+    deadline = time.monotonic() + 20 * 60
+    while time.monotonic() < deadline:
+        status = describe_database(rds)["DBInstanceStatus"]
+        if status == "stopped":
+            print(f"{DB_INSTANCE}: stopped. Database storage and backups are retained.")
+            return
+        if status not in ("available", "stopping"):
+            raise RuntimeError(f"Unexpected RDS status while stopping {DB_INSTANCE}: {status}.")
+        time.sleep(15)
+    raise RuntimeError(f"Timed out waiting for {DB_INSTANCE} to stop; check its status in RDS Console.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--apply", action="store_true", help="Stop the five application services and wait for zero tasks.")
+    parser.add_argument("--apply", action="store_true", help="Stop the five ECS services, then temporarily stop hotel-mysql.")
     args = parser.parse_args()
 
     session = boto3.Session(region_name=REGION)
@@ -50,8 +88,11 @@ def main():
     if who["Account"] != ACCOUNT:
         raise RuntimeError("The authenticated account is not the verified StayViet Learner Lab.")
     ecs = session.client("ecs", endpoint_url=f"https://ecs.{REGION}.amazonaws.com")
+    rds = session.client("rds", endpoint_url=f"https://rds.{REGION}.amazonaws.com")
     services = describe_services(ecs)
     print_counts(services)
+    database = describe_database(rds)
+    print(f"{DB_INSTANCE}: status={database['DBInstanceStatus']}")
     if not args.apply:
         return
 
@@ -64,8 +105,9 @@ def main():
     print_counts(services)
     if any(service[key] != 0 for service in services.values()
            for key in ("desiredCount", "runningCount", "pendingCount")):
-        raise RuntimeError("At least one service still has tasks. Do not proceed with the foundation update.")
+        raise RuntimeError("At least one service still has tasks. RDS shutdown cannot proceed.")
     print("All five StayViet application services have zero tasks.")
+    stop_database(rds)
 
 
 if __name__ == "__main__":

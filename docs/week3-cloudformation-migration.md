@@ -23,14 +23,14 @@ SNS từ chối đọc thuộc tính và subscription của topic `RedshiftSNS` 
 
 ## Update thông thường trước khi hợp nhất quyền quản lý
 
-1. Trước mỗi lần Update, đặt cả năm application service về zero và đợi không còn task chạy. Từ AWS CloudShell với script trong repo:
+1. Với Update thông thường chỉ thay đổi ECS và cấu hình hạ tầng, đặt cả năm application service về zero rồi dừng tạm RDS. Từ AWS CloudShell với script trong repo:
 
    ```bash
    python3 scripts/foundation-scale-to-zero.py
    python3 scripts/foundation-scale-to-zero.py --apply
    ```
 
-   Lệnh đầu chỉ kiểm kê. Lệnh sau dừng đúng năm ECS Service đã xác minh. RDS, DynamoDB, ALB, API Gateway, SNS/SQS, ECR và S3 không có DesiredCount của ECS và không bị dừng hoặc xóa bởi script. CloudFormation có thể giữ nguyên DesiredCount đã khai báo khi tài nguyên bị thay đổi bên ngoài stack, vì vậy bước này cũng xử lý trường hợp một Update không có thay đổi.
+   Lệnh đầu chỉ kiểm kê. Lệnh sau dừng đúng năm ECS Service đã xác minh, đợi DesiredCount, RunningCount và PendingCount đều về 0, rồi yêu cầu RDS dừng tạm `hotel-mysql` và xác nhận trạng thái `stopped`. Có thể chạy lại an toàn nếu RDS đang dừng hoặc đã dừng. ALB, DynamoDB, API Gateway, SNS/SQS, ECR và S3 được giữ lại. RDS tự khởi động sau tối đa 7 ngày và vẫn tính phí lưu trữ, bản sao lưu trong thời gian dừng. Khi change set cần thao tác trên chính RDS, khởi động database trước nếu AWS yêu cầu trạng thái `available`, sau đó chạy script lại khi hoàn tất. Khởi động lại RDS trước khi tăng số task backend. CloudFormation có thể giữ nguyên DesiredCount đã khai báo khi tài nguyên bị thay đổi bên ngoài stack, vì vậy bước này cũng xử lý trường hợp một Update không có thay đổi.
 
 2. Vào CloudFormation, chọn stack `hotel-foundation`, chọn **Create change set for current stack** và upload template. Giữ nguyên các tham số tuần 1/2 đã dùng trên stack; bốn tham số `Week2*Count` chỉ chấp nhận `0`. Các tham số ARN task definition mới có giá trị mặc định là revision thực tế đã kiểm kê.
 3. Giữ tất cả `Week3Import*` là `false` ở lần Update này. Sau khi một nhóm đã được import thành công, giữ giá trị `true` cho nhóm đó trong các lần Update sau.
