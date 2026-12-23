@@ -1,5 +1,6 @@
 package com.hotel.notification.service;
 
+import lombok.extern.slf4j.Slf4j;
 import com.hotel.notification.mapper.NotificationMapper;
 import com.hotel.notification.dto.*;
 import com.hotel.common.enums.ErrorMessage;
@@ -15,6 +16,7 @@ import java.util.Map;
 import org.springframework.stereotype.Service;
 
 @Service
+@Slf4j
 public class NotificationService {
     private final NotificationRepository repository;
     private final NotificationQueue queue;
@@ -39,8 +41,10 @@ public class NotificationService {
         if (event.isOtp() && !mailer.configured()) throw new ApiError(503, ErrorMessage.SMTP_UNAVAILABLE);
         try {
             queue.publish(json.writeValueAsString(event));
+            log.info("SNS event published bookingId={} eventId={} type={}", event.bookingId(), event.eventId(), event.type());
             return new QueuedResponse(true);
         } catch (Exception e) {
+            log.warn("SNS publish failed bookingId={} eventId={} error={}", event.bookingId(), event.eventId(), e.getClass().getSimpleName());
             throw new ApiError(503, ErrorMessage.QUEUE_UNAVAILABLE);
         }
     }
@@ -66,7 +70,11 @@ public class NotificationService {
 
     public boolean deliver(NotificationEvent event) {
         var claim = repository.claimDelivery(event);
-        if (claim.owner() == null) return claim.alreadySent();
+        if (claim.owner() == null) {
+            log.debug("Notification claim unavailable bookingId={} eventId={} alreadySent={}", event.bookingId(), event.eventId(), claim.alreadySent());
+            return claim.alreadySent();
+        }
+        log.info("DynamoDB delivery claimed bookingId={} eventId={} type={}", event.bookingId(), event.eventId(), event.type());
         try {
             mailer.send(event);
         } catch (RuntimeException failure) {
@@ -79,6 +87,7 @@ public class NotificationService {
         }
         // Do not release on an ambiguous completion write; the lease bounds recovery.
         repository.markSent(event, claim.owner());
+        log.info("DynamoDB delivery marked sent bookingId={} eventId={} type={}", event.bookingId(), event.eventId(), event.type());
         return true;
     }
 
