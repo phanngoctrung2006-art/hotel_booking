@@ -1,5 +1,6 @@
 package com.hotel.booking.service;
 
+import lombok.extern.slf4j.Slf4j;
 import com.hotel.booking.dto.DocumentResponse;
 import com.hotel.booking.entity.GuestDocument;
 import com.hotel.booking.enums.DocumentType;
@@ -16,6 +17,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class GuestDocumentService {
     private final GuestDocumentRepository guestDocumentRepository;
 
@@ -29,7 +31,9 @@ public class GuestDocumentService {
         }
         var image = ImageUpload.read(file);
         var document = new GuestDocument(actor.id(), docType, image.mime(), image.bytes());
-        return new DocumentResponse(guestDocumentRepository.save(document).getId());
+        var saved = guestDocumentRepository.save(document);
+        log.info("Guest document uploaded userId={} documentType={}", actor.id(), docType);
+        return new DocumentResponse(saved.getId());
     }
 
     public StoredImage document(Actor actor, String documentId) {

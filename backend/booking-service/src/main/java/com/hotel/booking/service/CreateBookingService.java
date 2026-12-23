@@ -1,5 +1,6 @@
 package com.hotel.booking.service;
 
+import lombok.extern.slf4j.Slf4j;
 import com.hotel.booking.entity.BookingRecord;
 import com.hotel.common.enums.UserRole;
 import com.hotel.common.enums.ErrorMessage;
@@ -25,6 +26,7 @@ import org.springframework.web.client.*;
 import java.time.temporal.ChronoUnit;
 
 @Service
+@Slf4j
 public class CreateBookingService {
     private final BookingRecoveryService bookingRecoveryService;
     private final BookingQueryService bookingQueryService;
@@ -69,11 +71,13 @@ public class CreateBookingService {
             var existing = repository.findByUserIdAndIdempotencyKey(actor.id(), key).orElseThrow(() -> e);
             return replay(existing, hash);
         }
+        log.info("Booking created bookingId={} userId={} hotelId={} roomCount={}", id, actor.id(), request.hotelId(), request.slots().size());
         return result(id);
     }
 
     private BookingOutcome replay(BookingRecord existing, String hash) {
         if (!hash.equals(existing.requestHash())) throw new ApiError(409, ErrorMessage.IDEMPOTENCY_KEY_REUSED);
+        log.info("Booking request replayed bookingId={}", existing.id());
         return result(existing.id());
     }
 

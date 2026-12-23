@@ -1,5 +1,6 @@
 package com.hotel.booking.service;
 
+import lombok.extern.slf4j.Slf4j;
 import com.hotel.common.enums.UserRole;
 import com.hotel.common.enums.ErrorMessage;
 
@@ -10,8 +11,6 @@ import java.time.*;
 import java.util.*;
 import com.hotel.booking.entity.BookingRecord;
 import com.hotel.booking.entity.StayRecord;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.transaction.support.TransactionTemplate;
 import com.hotel.booking.dto.*;
@@ -22,8 +21,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.*;
 
 @Service
+@Slf4j
 public class StayService {
-    private static final Logger LOGGER = LoggerFactory.getLogger(StayService.class);
     private static final int COMPLETION_BATCH_SIZE = 100;
     private final BookingQueryService bookingQueryService;
     private final BookingRecoveryService bookingRecoveryService;
@@ -66,6 +65,7 @@ public class StayService {
                 default -> throw ApiError.invalid(ErrorMessage.INVALID_STAY_ACTION);
             }
         });
+        log.info("Stay action completed bookingId={} roomId={} staffId={} action={}", id, roomId, actor.id(), input.action());
         return bookingQueryService.view(bookingQueryService.row(id));
     }
 
@@ -82,7 +82,7 @@ public class StayService {
                     completeIfReady(current, allocation, assignedRoomIds(allocation), Instant.now());
                 });
             } catch (RuntimeException failure) {
-                LOGGER.warn("Could not settle checkout for booking {}: {}", id, failure.getClass().getSimpleName());
+                log.warn("Could not settle checkout for booking {}: {}", id, failure.getClass().getSimpleName());
             }
         }
         // Continue past pending or malformed rows; wrap so rows changing later are revisited.
