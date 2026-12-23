@@ -1,5 +1,6 @@
 package com.hotel.user.service;
 
+import lombok.extern.slf4j.Slf4j;
 import com.hotel.common.enums.NotificationText;
 import com.hotel.common.enums.ErrorMessage;
 import com.hotel.user.enums.OtpPurpose;
@@ -20,6 +21,7 @@ import com.hotel.common.enums.NotificationEventType;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class OtpService {
     private final Clock clock;
     private final VerificationRepository verificationRepository;
@@ -43,10 +45,13 @@ public class OtpService {
         verification.issue(encoder.encode(code), now);
         verificationRepository.saveAndFlush(verification);
         try {
-            notification.publish(Map.of("eventId",UUID.randomUUID().toString(),"type",NotificationEventType.OTP.name(),
+            String eventId = UUID.randomUUID().toString();
+            notification.publish(Map.of("eventId",eventId,"type",NotificationEventType.OTP.name(),
                 "email",email,"subject",purpose == OtpPurpose.RESET ? NotificationText.RESET_PASSWORD.getText() : NotificationText.VERIFY_EMAIL.getText(),
                 "message",NotificationText.OTP.getText().formatted(code)));
+            log.info("OTP event queued purpose={} eventId={}", purpose, eventId);
         } catch (RestClientException e) {
+            log.warn("OTP event publish failed purpose={} error={}", purpose, e.getClass().getSimpleName());
             throw new ApiError(503, ErrorMessage.EMAIL_UNAVAILABLE);
         }
         return verification.expiresAt();
@@ -68,8 +73,10 @@ public class OtpService {
         boolean validFormat = code != null && code.matches("[0-9]{6}");
         if (!validFormat || !encoder.matches(code, verification.passwordHash())) {
             verification.recordFailure();
+            log.warn("OTP verification rejected purpose={}", purpose);
             throw AccountSessions.invalidField("code", validFormat ? ErrorMessage.OTP_INVALID : ErrorMessage.INVALID_OTP_FORMAT);
         }
         verificationRepository.delete(verification);
+        CommitLog.afterCommit(() -> log.info("OTP verification successful purpose={}", purpose));
     }
 }

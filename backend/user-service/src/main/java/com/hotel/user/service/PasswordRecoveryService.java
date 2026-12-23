@@ -1,5 +1,6 @@
 package com.hotel.user.service;
 
+import lombok.extern.slf4j.Slf4j;
 import com.hotel.user.enums.OtpPurpose;
 
 import com.hotel.common.*;
@@ -14,6 +15,7 @@ import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class PasswordRecoveryService {
     private final AccountSessions accountSessions;
     private final OtpService otpService;
@@ -47,6 +49,7 @@ public class PasswordRecoveryService {
         repository.lockAccount(email);
         otpService.acceptCode(email,OtpPurpose.RESET,input.code());
         repository.setPassword(encoder.encode(input.password()), email);
+        CommitLog.afterCommit(() -> log.info("Password reset successful"));
         return new PasswordResetResponse(true);
     }
 }

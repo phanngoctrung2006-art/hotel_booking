@@ -1,5 +1,6 @@
 package com.hotel.user.service;
 
+import lombok.extern.slf4j.Slf4j;
 import com.hotel.common.enums.UserRole;
 import com.hotel.common.enums.ErrorMessage;
 
@@ -11,6 +12,7 @@ import com.hotel.common.Identity.Actor;
 import org.springframework.stereotype.Service;
 
 @Service
+@Slf4j
 public class StaffAssignmentService {
     private final AccountSessions accountSessions;
     private final AccountRepository repository;
@@ -25,6 +27,7 @@ public class StaffAssignmentService {
         currentActor(actor.id()).require(UserRole.ADMIN);
         if (assignment.hotelId() < 1) throw ApiError.invalid(ErrorMessage.INVALID_HOTEL);
         if (repository.assignStaff(assignment.hotelId(), accountSessions.email(assignment.email())) == 0) throw ApiError.missing();
+        log.info("Staff assignment updated actorId={} hotelId={}", actor.id(), assignment.hotelId());
     }
 
     public List<StaffResponse> list(Actor actor) {
@@ -37,6 +40,7 @@ public class StaffAssignmentService {
     public void revoke(Actor actor, long id) {
         currentActor(actor.id()).require(UserRole.ADMIN);
         if (repository.revokeStaff(id) == 0) throw ApiError.missing();
+        log.info("Staff role revoked actorId={} staffId={}", actor.id(), id);
     }
 
     public Identity.Actor currentActor(long id) {
