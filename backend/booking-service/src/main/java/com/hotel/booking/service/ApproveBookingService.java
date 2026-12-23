@@ -1,5 +1,6 @@
 package com.hotel.booking.service;
 
+import lombok.extern.slf4j.Slf4j;
 import com.hotel.booking.dto.BookingResponse;
 import com.hotel.booking.enums.BookingStatus;
 import com.hotel.booking.repository.BookingRepository;
@@ -12,6 +13,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class ApproveBookingService {
     private final BookingQueryService query;
     private final BookingRepository repository;
@@ -31,6 +33,8 @@ public class ApproveBookingService {
         if (current.status() != BookingStatus.APPROVAL_PENDING)
             throw new ApiError(409, ErrorMessage.BOOKING_NOT_APPROVABLE);
         recovery.advance(id);
-        return query.detail(actor, id);
+        var result = query.detail(actor, id);
+        log.info("Staff approval processed bookingId={} staffId={} hotelId={} status={}", id, actor.id(), actor.hotelId(), result.status());
+        return result;
     }
 }

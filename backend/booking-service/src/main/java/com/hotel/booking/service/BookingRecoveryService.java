@@ -1,6 +1,7 @@
 package com.hotel.booking.service;
 
 
+import lombok.extern.slf4j.Slf4j;
 import com.hotel.common.enums.NotificationText;
 import com.hotel.common.enums.ErrorCode;
 import com.hotel.booking.enums.BookingStatus;
@@ -30,6 +31,7 @@ import com.hotel.common.enums.AllocationState;
 import com.hotel.common.enums.NotificationEventType;
 
 @Service
+@Slf4j
 public class BookingRecoveryService {
     private final BookingQueryService bookingQueryService;
     private final BookingRepository repository;
@@ -124,6 +126,7 @@ public class BookingRecoveryService {
             else if (allocation.state() == AllocationState.EXPIRED || allocation.state() == AllocationState.RELEASED)
                 transition(id,BookingStatus.PENDING,BookingStatus.EXPIRED,()->repository.expirePending(id));
         } catch (HttpClientErrorException e) {
+            log.warn("Booking processing rejected bookingId={} state={} httpStatus={}", id, state, e.getStatusCode().value());
             if (Set.of(400,409).contains(e.getStatusCode().value())) {
                 if (BookingStatus.CHANGE_PENDING.equals(state)) {
                     transition(id,BookingStatus.CHANGE_PENDING,BookingStatus.CONFIRMED,()->repository.rejectChange(e.getResponseBodyAsString(), id, bookingQueryService.map(current.changeRequest()).get("changeId")));
@@ -133,6 +136,7 @@ public class BookingRecoveryService {
             }
         } catch (RestClientException e) {
             // The worker retries using the durable booking ID and state.
+            log.warn("Booking processing deferred bookingId={} state={} error={}", id, state, e.getClass().getSimpleName());
         } catch (JacksonException e) { throw new IllegalStateException(e); }
     }
 
@@ -160,16 +164,19 @@ public class BookingRecoveryService {
     }
 
     private void failBooking(long id, BookingStatus previous, String failure) {
-        tx.executeWithoutResult(unused -> {
+        boolean changed = Boolean.TRUE.equals(tx.execute(unused -> {
             if (repository.failBooking(failure, id, previous) == 1) {
                 recordHistory(id, previous, BookingStatus.FAILED);
                 guestDocumentRepository.detachDocuments(id);
+                return true;
             }
-        });
+            return false;
+        }));
+        if (changed) log.warn("Booking failed bookingId={} previousStatus={}", id, previous);
     }
 
     void complete(long id,BookingRecord current,BookingStatus previous,BookingStatus status,NotificationEventType event,AllocationResponse allocation) {
-        tx.executeWithoutResult(unused -> {
+        String committedEvent = tx.execute(unused -> {
             int changed;
             if (allocation != null) {
                 var checkIn=current.checkIn().atTime(14,0)
@@ -177,13 +184,13 @@ public class BookingRecoveryService {
                 if (!checkIn.isAfter(Instant.now())) {
                     if(repository.requestRelease(id, previous)==1)
                         recordHistory(id,previous,BookingStatus.RELEASE_PENDING);
-                    return;
+                    return null;
                 }
                 changed=repository.confirmBooking(status, write(allocation), checkIn, checkIn.minus(Duration.ofHours(24)), id, previous);
             } else {
                 changed=repository.finishCancellation(status, id, previous);
             }
-            if (changed==0) return;
+            if (changed==0) return null;
             recordHistory(id,previous,status);
             String eventId=UUID.randomUUID().toString();
             boolean confirmed=BookingStatus.CONFIRMED.equals(status);
@@ -191,15 +198,19 @@ public class BookingRecoveryService {
             bookingOutboxRepository.insertEvent(eventId, id, event, write(
                 Map.of("eventId",eventId,"bookingId",id,"type",event.name(),"schemaVersion",1,"occurredAt",Instant.now().toString(),
                     "userId",current.userId(),"email",current.email(),"subject",subject,"message",subject+" #"+id)));
+            return eventId;
         });
+        if (committedEvent != null) log.info("Booking finalized and outbox saved bookingId={} status={} eventId={} type={}", id, status, committedEvent, event);
     }
 
     int transition(long id,BookingStatus previous,BookingStatus next,IntSupplier update) {
-        return Objects.requireNonNull(tx.execute(unused->{
+        int result = Objects.requireNonNull(tx.execute(unused->{
             int changed=update.getAsInt();
             if(changed==1) recordHistory(id,previous,next);
             return changed;
         }));
+        if (result == 1) log.info("Booking state changed bookingId={} previousStatus={} status={}", id, previous, next);
+        return result;
     }
 
     void recordHistory(long id,BookingStatus previous,BookingStatus next) {
