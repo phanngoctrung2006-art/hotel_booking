@@ -1,4 +1,5 @@
 "use client";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
 
 import { useEffect, useState, type FormEvent } from "react";
 import { useStayViet } from "@/components/layout/StayVietProvider";
@@ -16,14 +17,16 @@ function searchKey(value: string) {
 }
 
 export function StaffScreen() {
+  const { t } = useLanguage();
   const { session } = useStayViet();
-  if (!session) return <section className="shell page-gap"><p>Đăng nhập bằng tài khoản quản trị để xem nhân viên.</p></section>;
+  if (!session) return <section className="shell page-gap"><p>{t("Đăng nhập bằng tài khoản quản trị để xem nhân viên.")}</p></section>;
   if (session.user.role !== "ADMIN")
-    return <section className="shell page-gap"><p>Màn hình này dành cho quản trị viên.</p></section>;
+    return <section className="shell page-gap"><p>{t("Màn hình này dành cho quản trị viên.")}</p></section>;
   return <StaffManagement key={session.token} session={session} />;
 }
 
 function StaffManagement({ session }: { session: Session }) {
+  const { t, text } = useLanguage();
   const { busy, setNotice, work } = useStayViet();
   const [staff, setStaff] = useState<Staff[] | null>(null);
   const [hotels, setHotels] = useState<HotelOption[]>([]);
@@ -73,58 +76,58 @@ function StaffManagement({ session }: { session: Session }) {
   }
 
   return <section className="shell page-gap stack">
-    <h1 className="page-title">Quản lý nhân viên</h1>
-    {loadError && <p role="alert">{loadError}</p>}
+    <h1 className="page-title">{t("Quản lý nhân viên")}</h1>
+    {loadError && <p role="alert">{text(loadError)}</p>}
     <form className="panel management-form" onSubmit={assign}>
-      <label>Email tài khoản đã xác thực
+      <label>{t("Email tài khoản đã xác thực")}
         <input type="email" required value={email} onChange={event => setEmail(event.target.value)}/>
       </label>
-      <label>Khách sạn
+      <label>{t("Khách sạn")}
         <select required value={hotelId} onChange={event => setHotelId(event.target.value)}>
-          <option value="">Chọn khách sạn</option>
+          <option value="">{t("Chọn khách sạn")}</option>
           {hotels.map(hotel => <option key={hotel.id} value={hotel.id}>{hotel.name}</option>)}
         </select>
       </label>
-      <button type="submit" className="primary" disabled={busy || !hotels.length}>Lưu phân công</button>
+      <button type="submit" className="primary" disabled={busy || !hotels.length}>{t("Lưu phân công")}</button>
     </form>
-    <div className="panel management-form" role="search" aria-label="Tìm nhân viên">
-      <label>Tên hoặc email
+    <div className="panel management-form" role="search" aria-label={t("Tìm nhân viên")}>
+      <label>{t("Tên hoặc email")}
         <input type="search" value={search} onChange={event => {
           setSearch(event.target.value);
           setPage(0);
         }}/>
       </label>
-      <label>Lọc theo khách sạn
+      <label>{t("Lọc theo khách sạn")}
         <select value={hotelFilter} onChange={event => {
           setHotelFilter(event.target.value);
           setPage(0);
         }}>
-          <option value="">Tất cả khách sạn</option>
+          <option value="">{t("Tất cả khách sạn")}</option>
           {hotels.map(hotel => <option key={hotel.id} value={hotel.id}>{hotel.name}</option>)}
         </select>
       </label>
     </div>
-    {staff === null && !loadError && <p role="status">Đang tải danh sách nhân viên…</p>}
-    {staff?.length === 0 && <p>Chưa có nhân viên được phân công.</p>}
-    {!!staff?.length && visibleStaff.length === 0 && <p role="status">Không tìm thấy nhân viên phù hợp.</p>}
+    {staff === null && !loadError && <p role="status">{t("Đang tải danh sách nhân viên…")}</p>}
+    {staff?.length === 0 && <p>{t("Chưa có nhân viên được phân công.")}</p>}
+    {!!staff?.length && visibleStaff.length === 0 && <p role="status">{t("Không tìm thấy nhân viên phù hợp.")}</p>}
     {pageStaff.map(member => <article key={member.id} className="panel section-head">
       <div>
         <h2>{member.name}</h2>
         <p>{member.email}</p>
-        <p>{hotels.find(hotel => hotel.id === member.hotelId)?.name || "Khách sạn #" + member.hotelId}</p>
+        <p>{hotels.find(hotel => hotel.id === member.hotelId)?.name || t("Khách sạn #") + member.hotelId}</p>
       </div>
       <div className="stack">
         <button type="button" className="outline" disabled={busy} onClick={() => {
           setEmail(member.email);
           setHotelId(String(member.hotelId));
-        }}>Đổi phân công</button>
-        <button type="button" className="danger" disabled={busy} onClick={() => setSelected(member)}>Thu hồi quyền</button>
+        }}>{t("Đổi phân công")}</button>
+        <button type="button" className="danger" disabled={busy} onClick={() => setSelected(member)}>{t("Thu hồi quyền")}</button>
       </div>
     </article>)}
     <Pagination page={currentPage} total={visibleStaff.length} size={staffPageSize} disabled={busy} onSelect={setPage}/>
-    {selected && <ConfirmDialog title="Thu hồi quyền nhân viên"
-      message={selected.name + " sẽ trở về vai trò khách hàng và mất quyền vận hành khách sạn."}
-      confirmLabel="Thu hồi quyền" destructive disabled={busy} onDismiss={() => setSelected(undefined)}
+    {selected && <ConfirmDialog title={t("Thu hồi quyền nhân viên")}
+      message={selected.name + " " + t("sẽ trở về vai trò khách hàng và mất quyền vận hành khách sạn.")}
+      confirmLabel={t("Thu hồi quyền")} destructive disabled={busy} onDismiss={() => setSelected(undefined)}
       onConfirm={() => void work(async () => {
         await request("/api/auth/staff/" + selected.id, session, { method: "DELETE" });
         setStaff(previous => previous?.filter(member => member.id !== selected.id) ?? null);

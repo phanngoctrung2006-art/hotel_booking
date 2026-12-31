@@ -1,4 +1,5 @@
 "use client";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
 
 import { ArrowDown, ArrowUpRight, Compass, MapPin, Mountain, Waves, Waypoints } from "lucide-react";
 import { useState } from "react";
@@ -34,19 +35,19 @@ function DestinationArtwork({ theme, index }: { theme: DestinationTheme; index: 
 function DestinationCard({ destination, theme, index, onSelect }: {
   destination: Destination; theme: DestinationTheme; index: number; onSelect: (city: string) => void;
 }) {
+  const { t, text } = useLanguage();
   const [photoFailed, setPhotoFailed] = useState(false);
   return <li>
     <button className={styles.destinationCard} type="button" data-destination={destination.city}
-      aria-label={"Tìm phòng tại " + destination.city} onClick={() => onSelect(destination.city)}>
+      aria-label={t("Tìm phòng tại") + " " + destination.city} onClick={() => onSelect(destination.city)}>
       <span className={styles.cardArt} data-tone={destination.tone} aria-hidden="true">
         {photoFailed ? <DestinationArtwork theme={theme} index={index}/> : <>
           <img className={styles.cardPhoto} src={destination.photo} alt="" width={640} height={360}
             loading="lazy" decoding="async" onError={() => setPhotoFailed(true)}/>
-          <span className={styles.photoLabel}>Ảnh minh họa</span>
         </>}
       </span>
       <span className={styles.cardBody}>
-        <span className={styles.cardCopy}><strong>{destination.city}</strong><span>{destination.detail}</span></span>
+        <span className={styles.cardCopy}><strong>{destination.city}</strong><span>{text(destination.detail)}</span></span>
         <span className={styles.cardArrow} aria-hidden="true"><ArrowUpRight size={17}/></span>
       </span>
     </button>
@@ -54,23 +55,24 @@ function DestinationCard({ destination, theme, index, onSelect }: {
 }
 
 export function HomeScreen() {
+  const { t, text } = useLanguage();
   const { find } = useStayViet();
   return <>
     <section className={"shell " + styles.welcome} aria-labelledby="home-heading">
       <div className={styles.hero} data-home-hero>
         <div className={styles.heroPhoto} aria-hidden="true"/>
         <div className={styles.heroContent}>
-          <span className={styles.heroKicker}><Compass size={17} aria-hidden="true"/> KHÁM PHÁ VIỆT NAM</span>
-          <h1 id="home-heading">Đi để khám phá.<br/><em>Ở để nhớ.</em></h1>
-          <p>Từ bờ biển miền Trung đến những con phố cũ, tìm chỗ nghỉ cho chuyến đi theo cách của bạn.</p>
-          <a className={styles.browse} href="#destinations">Xem điểm đến <ArrowDown size={16} aria-hidden="true"/></a>
+          <span className={styles.heroKicker}><Compass size={17} aria-hidden="true"/> {t("KHÁM PHÁ VIỆT NAM")}</span>
+          <h1 id="home-heading">{t("Đi để khám phá.")}<br/><em>{t("Ở để nhớ.")}</em></h1>
+          <p>{t("Từ bờ biển miền Trung đến những con phố cũ, tìm chỗ nghỉ cho chuyến đi theo cách của bạn.")}</p>
+          <a className={styles.browse} href="#destinations">{t("Xem điểm đến")} <ArrowDown size={16} aria-hidden="true"/></a>
         </div>
-        <span className={styles.heroCaption}><MapPin size={15} aria-hidden="true"/> Không gian nghỉ dưỡng <span>·</span> Ảnh minh họa</span>
+        <span className={styles.heroCaption}><MapPin size={15} aria-hidden="true"/> {t("Không gian nghỉ dưỡng")}</span>
       </div>
       <div id="home-search" className={styles.searchDock} data-home-search aria-labelledby="home-search-heading" role="group">
         <div className={styles.searchHeading}>
-          <h2 id="home-search-heading">Lên lịch chuyến đi</h2>
-          <span>Chọn nơi bạn muốn đến và ngày lưu trú.</span>
+          <h2 id="home-search-heading">{t("Lên lịch chuyến đi")}</h2>
+          <span>{t("Chọn nơi bạn muốn đến và ngày lưu trú.")}</span>
         </div>
         <SearchForm/>
       </div>
@@ -79,12 +81,12 @@ export function HomeScreen() {
     <section className={"shell " + styles.places} id="destinations" aria-labelledby="destinations-heading" data-home-destinations>
       <header className={styles.placesHeader}>
         <div>
-          <span className={styles.editorial}>GỢI Ý CHUYẾN ĐI</span>
-          <h2 id="destinations-heading">Chọn điểm đến</h2>
-          <p>Thích biển, núi hay phố? Chọn một nơi để tìm phòng theo ngày đã chọn.</p>
+          <span className={styles.editorial}>{t("GỢI Ý CHUYẾN ĐI")}</span>
+          <h2 id="destinations-heading">{t("Chọn điểm đến")}</h2>
+          <p>{t("Thích biển, núi hay phố? Chọn một nơi để tìm phòng theo ngày đã chọn.")}</p>
         </div>
-        <nav className={styles.collectionNav} aria-label="Bộ sưu tập điểm đến">
-          {destinationCollections.map(collection => <a key={collection.id} href={"#destinations-" + collection.id}>{collection.name}</a>)}
+        <nav className={styles.collectionNav} aria-label={t("Bộ sưu tập điểm đến")}>
+          {destinationCollections.map(collection => <a key={collection.id} href={"#destinations-" + collection.id}>{text(collection.name)}</a>)}
         </nav>
       </header>
       {destinationCollections.map((collection, index) => {
@@ -94,7 +96,7 @@ export function HomeScreen() {
           data-destination-collection={collection.id}>
           <div className={styles.collectionHeader}>
             <span className={styles.collectionIcon} aria-hidden="true"><Mark size={21}/></span>
-            <div><h3 id={id + "-heading"}>{collection.name}</h3><p>{collection.caption}</p></div>
+            <div><h3 id={id + "-heading"}>{text(collection.name)}</h3><p>{text(collection.caption)}</p></div>
             <span className={styles.collectionNumber} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
           </div>
           <ul className={styles.cards}>
@@ -103,7 +105,7 @@ export function HomeScreen() {
           </ul>
         </section>;
       })}
-      <p className={styles.photoCredits}><a href="/photos/destinations/credits.txt">Nguồn ảnh</a></p>
+      <p className={styles.photoCredits}><a href="/photos/destinations/credits.txt">{t("Nguồn ảnh")}</a></p>
     </section>
   </>;
 }

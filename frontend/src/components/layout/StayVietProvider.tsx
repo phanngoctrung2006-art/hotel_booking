@@ -1,4 +1,5 @@
 "use client";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { createContext, Suspense, useContext, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { clearOtp, saveOtp, type OtpDelivery } from "@/lib/auth/otp";
@@ -27,6 +28,7 @@ function ObserveRouteQuery({ onChange }: { onChange: (value: RouteLocation) => v
 export const newGuest = (): Guest => ({ name:"", documentId:"", entryKey:crypto.randomUUID() });
 
 function useStayVietState() {
+  const { language, text, rooms } = useLanguage();
   const path = usePathname();
   const router = useRouter();
   const screen = screenForPath(path);
@@ -36,6 +38,7 @@ function useStayVietState() {
   const [cities, setCities] = useState(suggestedCities);
   const [routeLocation, setRouteLocation] = useState<RouteLocation>();
   const routeQuery = routeLocation?.path === path ? routeLocation.query : undefined;
+  const bookingLogin = path === authPaths.login && new URLSearchParams(routeQuery).get("next") === "bookings";
   const routeKey = routeQuery === undefined ? undefined : path + "?" + routeQuery;
   const [searchResults, setSearchResults] = useState<{ key: string; items: Hotel[]; total: number }>();
   const [searchRevision, setSearchRevision] = useState(0);
@@ -70,7 +73,15 @@ function useStayVietState() {
     if (screen === "account") router.push(authPaths[next] || authPaths.login);
   }
   const [email, setEmail] = useState("");
-  const [error, setError] = useState("");
+  const [failure, setError] = useState<string | RequestError>("");
+  const error = typeof failure === "string" ? failure : failure.details?.map(detail => {
+    if (detail.field) return detail.field + ": " + text(detail.message || failure.message);
+    const { name, available, requested } = detail;
+    if (!name || available == null || requested == null) return text(failure.message);
+    return language === "en"
+      ? `${name}: ${available} ${rooms(available)} available. You selected ${requested}.`
+      : `${name} còn ${available} phòng, bạn đã chọn ${requested}.`;
+  }).join(" ") || failure.message;
   const [notice, setNotice] = useState("");
   const [workCount, setWorkCount] = useState(0);
   const busy = workCount > 0;
@@ -220,6 +231,7 @@ function useStayVietState() {
     setSession(data);
     storeSession(data);
     nextAfterLogin.current = null;
+    if (bookingLogin) return navigate("bookings");
     navigate(data.user.role === "CUSTOMER" ? target || "home" : "admin");
   }
   async function work(action: () => Promise<void>, signal?: AbortSignal) {
@@ -228,7 +240,7 @@ function useStayVietState() {
     catch (e) {
       if (signal?.aborted || (e instanceof RequestError && e.sessionRejected)) return;
       setError(e instanceof RequestError && e.details?.length
-        ? e.details.map(d => d.field ? d.field + ": " + (d.message || e.message) : d.name + " còn " + d.available + " phòng, bạn đã chọn " + d.requested + ".").join(" ")
+        ? e
         : e instanceof Error ? e.message : "Có lỗi xảy ra.");
     } finally { setWorkCount(count => count - 1); }
   }
@@ -242,8 +254,8 @@ function useStayVietState() {
       callback: ({credential}) => { void work(async () => saveSession(await request<Session>("/api/auth/google", null, {method:"POST",body:JSON.stringify({credential})}))); },
     });
     googleMount.current.replaceChildren();
-    google.accounts.id.renderButton(googleMount.current,{theme:"outline",size:"large",locale:"vi"});
-  }, [googleReady, googleId, screen, mode]);
+    google.accounts.id.renderButton(googleMount.current,{theme:"outline",size:"large",locale:language});
+  }, [googleReady, googleId, screen, mode, language, bookingLogin]);
 
   const status = booking && bookingStatusCode(booking.status);
   useEffect(() => {
@@ -352,7 +364,7 @@ function useStayVietState() {
     });
   }
   function openBookings(page=0,status="") {
-    if (!session) {navigate("account",authPaths.login);return;}
+    if (!session) { navigate("account", authPaths.login + "?next=bookings"); return; }
     if (screen !== "bookings") navigate("bookings");
     setOrderPage(page); setOrderStatus(status);
   }
@@ -456,7 +468,7 @@ function useStayVietState() {
   }
   const selection=hotel?.types.reduce((total,item)=>total+(quantities[item.id]||0),0)||0;
 
-  return { screen, session, city, dates: screen === "checkout" && checkout ? checkout.dates : dates, cities, hotels, hotelCount, searchPage, amenities, filters, hotel, selectedPhoto, quantities, slots, bookings, bookingCount, orderPage, orderStatus, booking, notices, mode, email, error, notice, busy, uploadCount, googleId, googleMount, selection, setCity, setDates, setFilters, setSelectedPhoto, setQuantities, setSlots, setBooking, setNotices, setMode, setEmail, setError, setNotice, setGoogleReady, navigate, find, openHotel, beginBooking, patchGuest, upload, confirm, openBookings, openBooking, openNotices, account, logout, viewDocument, work, setRouteLocation };
+  return { screen, bookingLogin, session, city, dates: screen === "checkout" && checkout ? checkout.dates : dates, cities, hotels, hotelCount, searchPage, amenities, filters, hotel, selectedPhoto, quantities, slots, bookings, bookingCount, orderPage, orderStatus, booking, notices, mode, email, error, notice, busy, uploadCount, googleId, googleMount, selection, setCity, setDates, setFilters, setSelectedPhoto, setQuantities, setSlots, setBooking, setNotices, setMode, setEmail, setError, setNotice, setGoogleReady, navigate, find, openHotel, beginBooking, patchGuest, upload, confirm, openBookings, openBooking, openNotices, account, logout, viewDocument, work, setRouteLocation };
 }
 
 const StayVietContext = createContext<ReturnType<typeof useStayVietState> | null>(null);
