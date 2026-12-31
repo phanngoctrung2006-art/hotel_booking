@@ -2,7 +2,7 @@
 
 - **Sinh viên thực hiện:** Phan Ngọc Trung — MSSV: 24110366 (làm cá nhân)
 - **Giảng viên hướng dẫn:** Thầy Huỳnh Xuân Phụng
-- **Thời gian thực hiện trong tuần:** [Điền số giờ thực tế, VD: 16 giờ]
+- **Thời gian thực hiện trong tuần:** [16 giờ]
 - **Môi trường triển khai:** AWS Academy Learner Lab (`us-east-1`), Stack chính `hotel-foundation`
 - **Repository GitHub:** https://github.com/phanngoctrung2006-art/hotel_booking
 

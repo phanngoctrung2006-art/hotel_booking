@@ -1,0 +1,50 @@
+StayViet | AWS us-east-1 | 1 VU | 1 order | hotel 9101 | Standard 9111 | 2027-01-11 to 2027-01-12
+Start UTC 2026-12-28T07:25:47.938+00:00
+time="2026-12-28T14:25:56+07:00" level=info msg="Test booking 5 is awaiting approval" source=console
+
+
+  █ THRESHOLDS 
+
+    booking_failed
+    ✓ 'rate==0' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 6       0.769777/s
+    checks_succeeded...: 100.00% 6 out of 6
+    checks_failed......: 0.00%   0 out of 6
+
+    ✓ login HTTP 200
+    ✓ search HTTP 200
+    ✓ upload HTTP 200
+    ✓ create HTTP 202
+    ✓ detail HTTP 200
+    ✓ booking held and awaiting staff approval
+
+    CUSTOM
+    booking_failed.................: 0.00%  0 out of 1
+    booking_flow_duration..........: avg=7.79s med=7.79s    max=7.79s p(95)=7.79s
+    booking_success................: 1      0.128296/s
+
+    HTTP
+    http_req_duration..............: avg=1.18s med=365.65ms max=3.94s p(95)=3.34s
+      { expected_response:true }...: avg=1.18s med=365.65ms max=3.94s p(95)=3.34s
+    http_req_failed................: 0.00%  0 out of 5
+    http_reqs......................: 5      0.641481/s
+
+    EXECUTION
+    iteration_duration.............: avg=7.79s med=7.79s    max=7.79s p(95)=7.79s
+    iterations.....................: 1      0.128296/s
+    vus............................: 1      min=1      max=1
+    vus_max........................: 1      min=1      max=1
+
+    NETWORK
+    data_received..................: 8.6 kB 1.1 kB/s
+    data_sent......................: 3.2 kB 413 B/s
+
+
+
+
+End UTC 2026-12-28T07:25:56.589+00:00 | k6 exit 0
+Booking #5 | status Đang chờ nhân viên xác nhận | allocation None

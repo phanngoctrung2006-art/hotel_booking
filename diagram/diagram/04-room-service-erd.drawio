@@ -1,113 +1,496 @@
-<?xml version='1.0' encoding='utf-8'?>
-<mxfile host="app.diagrams.net" version="24.7.17" compressed="false">
-  <diagram id="04-room-service-erd" name="04  |  ERD — Room Service">
-    <mxGraphModel dx="1420" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1850" pageHeight="1930" math="0" shadow="0" background="#FFFFFF">
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram name="04  |  Khách sạn, tồn phòng và phân bổ" id="04-room-service-erd">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1560" pageHeight="1330" background="#F6F9FB" pageScale="1" tooltips="1" connect="1" arrows="1">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="2" value="04  |  ERD — Room Service" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=29;fontColor=#17365D;fontStyle=1;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="35" y="22" width="1780" height="42" />
+        <mxCell id="2" parent="1" vertex="1" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#102D43;strokeColor=none;">
+          <mxGeometry x="0" y="0" width="1560" height="119" as="geometry" />
         </mxCell>
-        <mxCell id="3" value="MySQL • room_db • Quản lý nhiều khách sạn, phòng, giá theo ngày và giữ phòng" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;fontColor=#526579;fontStyle=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="35" y="68" width="1780" height="28" />
+        <mxCell id="3" parent="1" vertex="1" value="STAYVIET    /    ERD   •   ROOM SERVICE" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=15;fontColor=#7CE1CC;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="36" y="10" width="1285" height="25" as="geometry" />
         </mxCell>
-        <mxCell id="4" value="" style="fillColor=#CBD5E1;strokeColor=none;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="35" y="105" width="1780" height="3" />
+        <mxCell id="4" parent="1" vertex="1" value="Khách sạn, tồn phòng và phân bổ" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=31;fontColor=#FFFFFF;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="34" y="34" width="1400" height="44" as="geometry" />
         </mxCell>
-        <mxCell id="5" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:12px&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background:#237A57;color:white;padding:9px;font-size:15px;text-align:center&quot;&gt;&lt;b&gt;hotels&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;PK id&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;BIGINT&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;name&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;VARCHAR(160)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;address&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;VARCHAR(255)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;city&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;VARCHAR(100)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;description&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;TEXT NULL&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;status&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;VARCHAR(20)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;created_at&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;DATETIME(6)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;updated_at&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;DATETIME(6)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;time_zone&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;VARCHAR(64)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;strokeColor=#237A57;fillColor=#FFFFFF;align=left;verticalAlign=top;spacing=0;overflow=fill;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="50" y="165" width="340" height="281" />
+        <mxCell id="5" parent="1" vertex="1" value="room_db    /    Mũi tên từ bảng cha đến bảng con (1 → 0..N). Duy nhất một bản ghi tồn cho mỗi phòng và đêm." style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=17;fontColor=#D3E3EC;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="36" y="79" width="1465" height="28" as="geometry" />
         </mxCell>
-        <mxCell id="6" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:12px&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background:#237A57;color:white;padding:9px;font-size:15px;text-align:center&quot;&gt;&lt;b&gt;hotel_images&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;PK id&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;BIGINT&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;FK hotel_id&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;BIGINT&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;image_url&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;VARCHAR(512)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;is_primary&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;BOOLEAN&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;sort_order&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;INT&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;strokeColor=#237A57;fillColor=#FFFFFF;align=left;verticalAlign=top;spacing=0;overflow=fill;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="470" y="165" width="340" height="173" />
+        <mxCell id="6" parent="1" vertex="1" value="04" style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=1;fontSize=42;fontColor=#7CE1CC;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="1425" y="19" width="110" height="66" as="geometry" />
         </mxCell>
-        <mxCell id="7" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:12px&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background:#237A57;color:white;padding:9px;font-size:15px;text-align:center&quot;&gt;&lt;b&gt;room_types&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;PK id&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;BIGINT&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;FK hotel_id&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;BIGINT&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;name&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;VARCHAR(100)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;capacity&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;INT&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;base_price&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;DECIMAL(12,2)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;description&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;TEXT NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;strokeColor=#237A57;fillColor=#FFFFFF;align=left;verticalAlign=top;spacing=0;overflow=fill;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="50" y="500" width="340" height="200" />
+        <mxCell id="7" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#006E66;">
+          <mxGeometry x="36" y="158" width="440" height="282" as="geometry" />
         </mxCell>
-        <mxCell id="8" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:12px&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background:#237A57;color:white;padding:9px;font-size:15px;text-align:center&quot;&gt;&lt;b&gt;rooms&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;PK id&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;BIGINT&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;FK room_type_id&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;BIGINT&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;room_number&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;VARCHAR(30)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;status&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;VARCHAR(20)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;created_at&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;DATETIME(6)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;updated_at&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;DATETIME(6)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;strokeColor=#237A57;fillColor=#FFFFFF;align=left;verticalAlign=top;spacing=0;overflow=fill;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="470" y="500" width="340" height="200" />
+        <mxCell id="8" parent="7" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;fillColor=#006E66;strokeColor=none;">
+          <mxGeometry x="0.0" y="0.0" width="440" height="48" as="geometry" />
         </mxCell>
-        <mxCell id="9" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:12px&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background:#237A57;color:white;padding:9px;font-size:15px;text-align:center&quot;&gt;&lt;b&gt;room_images&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;PK id&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;BIGINT&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;FK room_id&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;BIGINT&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;image_url&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;VARCHAR(512)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;is_primary&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;BOOLEAN&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;sort_order&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;INT&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;strokeColor=#237A57;fillColor=#FFFFFF;align=left;verticalAlign=top;spacing=0;overflow=fill;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="920" y="165" width="340" height="173" />
+        <mxCell id="9" parent="7" vertex="1" value="hotels" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=20;fontColor=#FFFFFF;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="12.0" y="0.0" width="417" height="48" as="geometry" />
         </mxCell>
-        <mxCell id="10" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:12px&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background:#237A57;color:white;padding:9px;font-size:15px;text-align:center&quot;&gt;&lt;b&gt;amenities&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;PK id&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;BIGINT&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;UQ name&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;VARCHAR(100)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;description&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;VARCHAR(255) NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;strokeColor=#237A57;fillColor=#FFFFFF;align=left;verticalAlign=top;spacing=0;overflow=fill;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="1430" y="165" width="340" height="119" />
+        <mxCell id="10" parent="7" vertex="1" value="PK  id" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=16;fontColor=#006E66;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="50.0" width="268.4" height="32" as="geometry" />
         </mxCell>
-        <mxCell id="11" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:12px&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background:#237A57;color:white;padding:9px;font-size:15px;text-align:center&quot;&gt;&lt;b&gt;room_amenities&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;PK, FK room_id&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;BIGINT&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;PK, FK amenity_id&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;BIGINT&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;strokeColor=#237A57;fillColor=#FFFFFF;align=left;verticalAlign=top;spacing=0;overflow=fill;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="1430" y="510" width="340" height="92" />
+        <mxCell id="11" parent="7" vertex="1" value="BIGINT" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.6" y="50.0" width="153.4" height="32" as="geometry" />
         </mxCell>
-        <mxCell id="12" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:12px&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background:#237A57;color:white;padding:9px;font-size:15px;text-align:center&quot;&gt;&lt;b&gt;room_inventory&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;PK, FK room_id&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;BIGINT&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;PK stay_date&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;DATE&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;FK reservation_id&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;BIGINT NULL&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;status&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;VARCHAR(20)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;updated_at&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;DATETIME(6)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;strokeColor=#237A57;fillColor=#FFFFFF;align=left;verticalAlign=top;spacing=0;overflow=fill;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="50" y="935" width="360" height="173" />
+        <mxCell id="12" parent="7" vertex="1" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#F6F9FB;strokeColor=none;">
+          <mxGeometry x="2.0" y="82.0" width="436" height="32" as="geometry" />
         </mxCell>
-        <mxCell id="13" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:12px&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background:#237A57;color:white;padding:9px;font-size:15px;text-align:center&quot;&gt;&lt;b&gt;room_prices&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;PK, FK room_id&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;BIGINT&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;PK price_date&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;DATE&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;price&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;DECIMAL(12,2)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;currency&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;CHAR(3)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;strokeColor=#237A57;fillColor=#FFFFFF;align=left;verticalAlign=top;spacing=0;overflow=fill;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="470" y="935" width="340" height="146" />
+        <mxCell id="13" parent="7" vertex="1" value="name" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=16;fontColor=#17384B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="82.0" width="268.4" height="32" as="geometry" />
         </mxCell>
-        <mxCell id="14" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:12px&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background:#237A57;color:white;padding:9px;font-size:15px;text-align:center&quot;&gt;&lt;b&gt;room_reservations&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;PK id&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;BIGINT&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;FK room_id&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;BIGINT&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;FK allocation_booking_id&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;BIGINT&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;request_key (UQ)&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;VARCHAR(100)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;check_in&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;DATE&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;check_out&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;DATE&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;expires_at&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;DATETIME(6) NULL&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;status&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;VARCHAR(20)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;created_at&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;DATETIME(6)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;slot_id&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;VARCHAR(64)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;subtotal&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;DECIMAL(14,2)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;currency&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;CHAR(3)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;strokeColor=#237A57;fillColor=#FFFFFF;align=left;verticalAlign=top;spacing=0;overflow=fill;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="920" y="900" width="385" height="362" />
+        <mxCell id="14" parent="7" vertex="1" value="VARCHAR(160)" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.6" y="82.0" width="153.4" height="32" as="geometry" />
         </mxCell>
-        <mxCell id="15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=12;fontColor=#526579;labelBackgroundColor=#FFFFFF;strokeColor=#526579;strokeWidth=1.6;endArrow=ERzeroToMany;endFill=1;dashed=0;startArrow=ERmandOne;startFill=0;endFill=0;exitX=1;exitY=0.3;entryX=0;entryY=0.3;" edge="1" parent="1" source="5" target="6">
-          <mxGeometry as="geometry" relative="1" />
+        <mxCell id="15" parent="7" vertex="1" value="city" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=16;fontColor=#17384B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="114.0" width="268.4" height="32" as="geometry" />
         </mxCell>
-        <mxCell id="16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=12;fontColor=#526579;labelBackgroundColor=#FFFFFF;strokeColor=#526579;strokeWidth=1.6;endArrow=ERzeroToMany;endFill=1;dashed=0;startArrow=ERmandOne;startFill=0;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="5" target="7">
-          <mxGeometry as="geometry" relative="1" />
+        <mxCell id="16" parent="7" vertex="1" value="VARCHAR(100)" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.6" y="114.0" width="153.4" height="32" as="geometry" />
         </mxCell>
-        <mxCell id="17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=12;fontColor=#526579;labelBackgroundColor=#FFFFFF;strokeColor=#526579;strokeWidth=1.6;endArrow=ERzeroToMany;endFill=1;dashed=0;startArrow=ERmandOne;startFill=0;endFill=0;exitX=1;exitY=0.35;entryX=0;entryY=0.35;" edge="1" parent="1" source="7" target="8">
-          <mxGeometry as="geometry" relative="1" />
+        <mxCell id="17" parent="7" vertex="1" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#F6F9FB;strokeColor=none;">
+          <mxGeometry x="2.0" y="146.0" width="436" height="32" as="geometry" />
         </mxCell>
-        <mxCell id="18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=12;fontColor=#526579;labelBackgroundColor=#FFFFFF;strokeColor=#526579;strokeWidth=1.6;endArrow=ERzeroToMany;endFill=1;dashed=0;startArrow=ERmandOne;startFill=0;endFill=0;exitX=0.75;exitY=0;entryX=0;entryY=0.75;" edge="1" parent="1" source="8" target="9">
-          <mxGeometry as="geometry" relative="1">
+        <mxCell id="18" parent="7" vertex="1" value="address" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=16;fontColor=#17384B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="146.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="19" parent="7" vertex="1" value="VARCHAR(255)" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.6" y="146.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="20" parent="7" vertex="1" value="description" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=16;fontColor=#17384B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="178.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="21" parent="7" vertex="1" value="TEXT" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.6" y="178.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="22" parent="7" vertex="1" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#F6F9FB;strokeColor=none;">
+          <mxGeometry x="2.0" y="210.0" width="436" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="23" parent="7" vertex="1" value="image_url" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=16;fontColor=#17384B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="210.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="24" parent="7" vertex="1" value="VARCHAR(512)" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.6" y="210.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="25" parent="7" vertex="1" value="time_zone" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=16;fontColor=#17384B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="242.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="26" parent="7" vertex="1" value="VARCHAR(64)" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.6" y="242.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="27" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#006E66;">
+          <mxGeometry x="560" y="158" width="440" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="28" parent="27" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;fillColor=#006E66;strokeColor=none;">
+          <mxGeometry x="0.0" y="0.0" width="440" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="29" parent="27" vertex="1" value="room_types" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=20;fontColor=#FFFFFF;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="12.0" y="0.0" width="417" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="30" parent="27" vertex="1" value="PK  id" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=16;fontColor=#006E66;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="50.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="31" parent="27" vertex="1" value="BIGINT" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.6" y="50.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="32" parent="27" vertex="1" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#F6F9FB;strokeColor=none;">
+          <mxGeometry x="2.0" y="82.0" width="436" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="33" parent="27" vertex="1" value="FK  hotel_id" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=16;fontColor=#006E66;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="82.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="34" parent="27" vertex="1" value="BIGINT" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.6" y="82.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="35" parent="27" vertex="1" value="name" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=16;fontColor=#17384B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="114.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="36" parent="27" vertex="1" value="VARCHAR(100)" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.6" y="114.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="37" parent="27" vertex="1" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#F6F9FB;strokeColor=none;">
+          <mxGeometry x="2.0" y="146.0" width="436" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="38" parent="27" vertex="1" value="capacity" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=16;fontColor=#17384B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="146.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="39" parent="27" vertex="1" value="INT" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.6" y="146.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="40" parent="27" vertex="1" value="base_price" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=16;fontColor=#17384B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="178.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="41" parent="27" vertex="1" value="DECIMAL(14,0)" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.6" y="178.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="42" parent="27" vertex="1" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#F6F9FB;strokeColor=none;">
+          <mxGeometry x="2.0" y="210.0" width="436" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="43" parent="27" vertex="1" value="UQ  hotel_id + name" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=16;fontColor=#006E66;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="210.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="44" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#006E66;">
+          <mxGeometry x="1084" y="158" width="440" height="218" as="geometry" />
+        </mxCell>
+        <mxCell id="45" parent="44" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;fillColor=#006E66;strokeColor=none;">
+          <mxGeometry x="0.0" y="0.0" width="440" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="46" parent="44" vertex="1" value="rooms" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=20;fontColor=#FFFFFF;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="12.0" y="0.0" width="417" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="47" parent="44" vertex="1" value="PK  id" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=16;fontColor=#006E66;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="50.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="48" parent="44" vertex="1" value="BIGINT" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.5999999999999" y="50.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="49" parent="44" vertex="1" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#F6F9FB;strokeColor=none;">
+          <mxGeometry x="2.0" y="82.0" width="436" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="50" parent="44" vertex="1" value="FK  room_type_id" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=16;fontColor=#006E66;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="82.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="51" parent="44" vertex="1" value="BIGINT" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.5999999999999" y="82.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="52" parent="44" vertex="1" value="number" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=16;fontColor=#17384B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="114.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="53" parent="44" vertex="1" value="VARCHAR(40)" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.5999999999999" y="114.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="54" parent="44" vertex="1" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#F6F9FB;strokeColor=none;">
+          <mxGeometry x="2.0" y="146.0" width="436" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="55" parent="44" vertex="1" value="active" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=16;fontColor=#17384B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="146.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="56" parent="44" vertex="1" value="BOOLEAN" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.5999999999999" y="146.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="57" parent="44" vertex="1" value="UQ  room_type_id + number" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=16;fontColor=#006E66;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="178.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="58" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#245B99;">
+          <mxGeometry x="36" y="525" width="440" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="59" parent="58" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;fillColor=#245B99;strokeColor=none;">
+          <mxGeometry x="0.0" y="0.0" width="440" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="60" parent="58" vertex="1" value="hotel_amenities" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=20;fontColor=#FFFFFF;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="12.0" y="0.0" width="417" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="61" parent="58" vertex="1" value="PK, FK  hotel_id" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=16;fontColor=#245B99;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="50.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="62" parent="58" vertex="1" value="BIGINT" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.6" y="50.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="63" parent="58" vertex="1" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#F6F9FB;strokeColor=none;">
+          <mxGeometry x="2.0" y="82.0" width="436" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="64" parent="58" vertex="1" value="PK  label" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=16;fontColor=#245B99;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="82.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="65" parent="58" vertex="1" value="VARCHAR(80)" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.6" y="82.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="66" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#245B99;">
+          <mxGeometry x="560" y="525" width="440" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="67" parent="66" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;fillColor=#245B99;strokeColor=none;">
+          <mxGeometry x="0.0" y="0.0" width="440" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="68" parent="66" vertex="1" value="hotel_photos" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=20;fontColor=#FFFFFF;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="12.0" y="0.0" width="417" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="69" parent="66" vertex="1" value="PK  id" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=16;fontColor=#245B99;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="50.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="70" parent="66" vertex="1" value="CHAR(36)" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.6" y="50.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="71" parent="66" vertex="1" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#F6F9FB;strokeColor=none;">
+          <mxGeometry x="2.0" y="82.0" width="436" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="72" parent="66" vertex="1" value="FK  hotel_id" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=16;fontColor=#245B99;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="82.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="73" parent="66" vertex="1" value="BIGINT" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.6" y="82.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="74" parent="66" vertex="1" value="FK  room_id" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=16;fontColor=#245B99;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="114.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="75" parent="66" vertex="1" value="BIGINT ?" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.6" y="114.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="76" parent="66" vertex="1" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#F6F9FB;strokeColor=none;">
+          <mxGeometry x="2.0" y="146.0" width="436" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="77" parent="66" vertex="1" value="mime" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=16;fontColor=#17384B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="146.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="78" parent="66" vertex="1" value="VARCHAR(25)" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.6" y="146.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="79" parent="66" vertex="1" value="content" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=16;fontColor=#17384B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="178.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="80" parent="66" vertex="1" value="MEDIUMBLOB" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.6" y="178.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="81" parent="66" vertex="1" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#F6F9FB;strokeColor=none;">
+          <mxGeometry x="2.0" y="210.0" width="436" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="82" parent="66" vertex="1" value="uploaded_at" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=16;fontColor=#17384B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="210.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="83" parent="66" vertex="1" value="DATETIME(6)" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.6" y="210.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="84" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#245B99;">
+          <mxGeometry x="1084" y="525" width="440" height="154" as="geometry" />
+        </mxCell>
+        <mxCell id="85" parent="84" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;fillColor=#245B99;strokeColor=none;">
+          <mxGeometry x="0.0" y="0.0" width="440" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="86" parent="84" vertex="1" value="room_prices" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=20;fontColor=#FFFFFF;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="12.0" y="0.0" width="417" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="87" parent="84" vertex="1" value="PK, FK  room_id" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=16;fontColor=#245B99;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="50.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="88" parent="84" vertex="1" value="BIGINT" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.5999999999999" y="50.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="89" parent="84" vertex="1" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#F6F9FB;strokeColor=none;">
+          <mxGeometry x="2.0" y="82.0" width="436" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="90" parent="84" vertex="1" value="PK  price_date" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=16;fontColor=#245B99;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="82.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="91" parent="84" vertex="1" value="DATE" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.5999999999999" y="82.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="92" parent="84" vertex="1" value="price" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=16;fontColor=#17384B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="114.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="93" parent="84" vertex="1" value="DECIMAL(14,0)" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.5999999999999" y="114.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="94" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#65429C;">
+          <mxGeometry x="36" y="862" width="440" height="154" as="geometry" />
+        </mxCell>
+        <mxCell id="95" parent="94" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;fillColor=#65429C;strokeColor=none;">
+          <mxGeometry x="0.0" y="0.0" width="440" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="96" parent="94" vertex="1" value="allocation_changes" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=20;fontColor=#FFFFFF;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="12.0" y="0.0" width="417" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="97" parent="94" vertex="1" value="PK, FK  booking_id" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=16;fontColor=#65429C;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="50.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="98" parent="94" vertex="1" value="BIGINT" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.6" y="50.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="99" parent="94" vertex="1" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#F6F9FB;strokeColor=none;">
+          <mxGeometry x="2.0" y="82.0" width="436" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="100" parent="94" vertex="1" value="PK  change_id" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=16;fontColor=#65429C;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="82.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="101" parent="94" vertex="1" value="CHAR(36)" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.6" y="82.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="102" parent="94" vertex="1" value="result" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=16;fontColor=#17384B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="114.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="103" parent="94" vertex="1" value="JSON" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.6" y="114.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="104" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#65429C;">
+          <mxGeometry x="560" y="862" width="440" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="105" parent="104" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;fillColor=#65429C;strokeColor=none;">
+          <mxGeometry x="0.0" y="0.0" width="440" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="106" parent="104" vertex="1" value="allocations" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=20;fontColor=#FFFFFF;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="12.0" y="0.0" width="417" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="107" parent="104" vertex="1" value="PK  booking_id" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=16;fontColor=#65429C;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="50.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="108" parent="104" vertex="1" value="BIGINT" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.6" y="50.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="109" parent="104" vertex="1" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#F6F9FB;strokeColor=none;">
+          <mxGeometry x="2.0" y="82.0" width="436" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="110" parent="104" vertex="1" value="hotel_id" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=16;fontColor=#17384B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="82.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="111" parent="104" vertex="1" value="BIGINT ?" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.6" y="82.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="112" parent="104" vertex="1" value="state" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=16;fontColor=#17384B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="114.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="113" parent="104" vertex="1" value="VARCHAR(20)" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.6" y="114.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="114" parent="104" vertex="1" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#F6F9FB;strokeColor=none;">
+          <mxGeometry x="2.0" y="146.0" width="436" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="115" parent="104" vertex="1" value="expires_at" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=16;fontColor=#17384B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="146.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="116" parent="104" vertex="1" value="DATETIME(6) ?" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.6" y="146.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="117" parent="104" vertex="1" value="result" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=16;fontColor=#17384B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="178.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="118" parent="104" vertex="1" value="JSON ?" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.6" y="178.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="119" parent="104" vertex="1" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#F6F9FB;strokeColor=none;">
+          <mxGeometry x="2.0" y="210.0" width="436" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="120" parent="104" vertex="1" value="payload_hash" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=16;fontColor=#17384B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="210.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="121" parent="104" vertex="1" value="CHAR(64) ?" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.6" y="210.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="122" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#65429C;">
+          <mxGeometry x="1084" y="862" width="440" height="154" as="geometry" />
+        </mxCell>
+        <mxCell id="123" parent="122" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;fillColor=#65429C;strokeColor=none;">
+          <mxGeometry x="0.0" y="0.0" width="440" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="124" parent="122" vertex="1" value="room_inventory" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=20;fontColor=#FFFFFF;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="12.0" y="0.0" width="417" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="125" parent="122" vertex="1" value="PK, FK  room_id" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=16;fontColor=#65429C;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="50.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="126" parent="122" vertex="1" value="BIGINT" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.5999999999999" y="50.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="127" parent="122" vertex="1" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#F6F9FB;strokeColor=none;">
+          <mxGeometry x="2.0" y="82.0" width="436" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="128" parent="122" vertex="1" value="PK  stay_date" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=16;fontColor=#65429C;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="82.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="129" parent="122" vertex="1" value="DATE" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.5999999999999" y="82.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="130" parent="122" vertex="1" value="FK  booking_id" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=16;fontColor=#65429C;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="114.0" width="268.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="131" parent="122" vertex="1" value="BIGINT" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="281.5999999999999" y="114.0" width="153.4" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="132" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#455F72;strokeWidth=2;endArrow=block;endFill=1;dashed=0;dashPattern=4 4;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" source="7" target="27">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="476" y="299.0" as="sourcePoint" />
+            <mxPoint x="560" y="283.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="133" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#455F72;strokeWidth=2;endArrow=block;endFill=1;dashed=0;dashPattern=4 4;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" source="27" target="44">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1000" y="283.0" as="sourcePoint" />
+            <mxPoint x="1084" y="267.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="134" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#455F72;strokeWidth=2;endArrow=block;endFill=1;dashed=0;dashPattern=4 4;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" source="7" target="58">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="256.0" y="440" as="sourcePoint" />
+            <mxPoint x="256.0" y="525" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="135" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#455F72;strokeWidth=2;endArrow=block;endFill=1;dashed=0;dashPattern=4 4;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" source="44" target="84">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1304.0" y="376" as="sourcePoint" />
+            <mxPoint x="1304.0" y="525" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="136" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#455F72;strokeWidth=2;endArrow=block;endFill=1;dashed=0;dashPattern=4 4;exitX=0.8;exitY=1;exitPerimeter=0;entryX=0.25;entryY=0;entryPerimeter=0;" source="7" target="66">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="388.0" y="440" as="sourcePoint" />
+            <mxPoint x="670.0" y="525" as="targetPoint" />
             <Array as="points">
-              <mxPoint x="725" y="390" />
-              <mxPoint x="870" y="390" />
+              <mxPoint x="388" y="479" />
+              <mxPoint x="670" y="479" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=12;fontColor=#526579;labelBackgroundColor=#FFFFFF;strokeColor=#526579;strokeWidth=1.6;endArrow=ERzeroToMany;endFill=1;dashed=0;startArrow=ERmandOne;startFill=0;endFill=0;exitX=1;exitY=0.3;entryX=0;entryY=0.5;" edge="1" parent="1" source="8" target="11">
-          <mxGeometry as="geometry" relative="1" />
-        </mxCell>
-        <mxCell id="20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=12;fontColor=#526579;labelBackgroundColor=#FFFFFF;strokeColor=#526579;strokeWidth=1.6;endArrow=ERzeroToMany;endFill=1;dashed=0;startArrow=ERmandOne;startFill=0;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="10" target="11">
-          <mxGeometry as="geometry" relative="1" />
-        </mxCell>
-        <mxCell id="21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=12;fontColor=#526579;labelBackgroundColor=#FFFFFF;strokeColor=#526579;strokeWidth=1.6;endArrow=ERzeroToMany;endFill=1;dashed=0;startArrow=ERmandOne;startFill=0;endFill=0;exitX=0.15;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="8" target="12">
-          <mxGeometry as="geometry" relative="1">
+        <mxCell id="137" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#455F72;strokeWidth=2;endArrow=block;endFill=1;dashed=0;dashPattern=4 4;exitX=0.2;exitY=1;exitPerimeter=0;entryX=0.75;entryY=0;entryPerimeter=0;" source="44" target="66">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1172.0" y="376" as="sourcePoint" />
+            <mxPoint x="890.0" y="525" as="targetPoint" />
             <Array as="points">
-              <mxPoint x="520" y="810" />
-              <mxPoint x="230" y="810" />
+              <mxPoint x="1172" y="479" />
+              <mxPoint x="890" y="479" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="22" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=12;fontColor=#526579;labelBackgroundColor=#FFFFFF;strokeColor=#526579;strokeWidth=1.6;endArrow=ERzeroToMany;endFill=1;dashed=0;startArrow=ERmandOne;startFill=0;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="8" target="13">
-          <mxGeometry as="geometry" relative="1" />
-        </mxCell>
-        <mxCell id="23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=12;fontColor=#526579;labelBackgroundColor=#FFFFFF;strokeColor=#526579;strokeWidth=1.6;endArrow=ERzeroToMany;endFill=1;dashed=0;startArrow=ERmandOne;startFill=0;endFill=0;exitX=0.85;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="8" target="14">
-          <mxGeometry as="geometry" relative="1">
+        <mxCell id="138" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#455F72;strokeWidth=2;endArrow=block;endFill=1;dashed=0;dashPattern=4 4;exitX=0.92;exitY=1;exitPerimeter=0;entryX=0.92;entryY=0;entryPerimeter=0;" source="44" target="122">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1488.8" y="376" as="sourcePoint" />
+            <mxPoint x="1488.8" y="862" as="targetPoint" />
             <Array as="points">
-              <mxPoint x="760" y="850" />
-              <mxPoint x="1110" y="850" />
+              <mxPoint x="1488.8" y="436" />
+              <mxPoint x="1543" y="436" />
+              <mxPoint x="1543" y="768" />
+              <mxPoint x="1488.8" y="768" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="24" value="0..1 : 0..N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=12;fontColor=#526579;labelBackgroundColor=#FFFFFF;strokeColor=#526579;strokeWidth=1.6;endArrow=ERzeroToMany;endFill=1;dashed=0;exitX=0.5;exitY=1;entryX=0.5;entryY=1;startArrow=ERzeroToOne;endFill=0;" edge="1" parent="1" source="14" target="12">
-          <mxGeometry as="geometry" relative="1">
-            <Array as="points">
-              <mxPoint x="1110" y="1200" />
-              <mxPoint x="230" y="1200" />
-            </Array>
+        <mxCell id="139" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#65429C;strokeWidth=2;endArrow=block;endFill=1;dashed=0;dashPattern=4 4;exitX=0;exitY=0.35;exitPerimeter=0;entryX=1;entryY=0.35;entryPerimeter=0;" source="104" target="94">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="560" y="949.5" as="sourcePoint" />
+            <mxPoint x="476" y="915.9" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="25" value="Quy tắc dữ liệu: UNIQUE(hotel_id, name) cho loại phòng; số phòng duy nhất theo khách sạn (kiểm tra trong transaction hoặc bổ sung hotel_id + khóa ngoại nhất quán). Giá ≥ 0, capacity &gt; 0; check_out &gt; check_in. Giá theo ngày ưu tiên hơn giá cơ bản. Ngày lưu trú tính [check_in, check_out)." style="shape=note;size=15;fillColor=#FFF8E6;strokeColor=#C89B41;fontSize=13;align=left;verticalAlign=middle;spacing=12;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="1370" y="685" width="400" height="300" />
+        <mxCell id="140" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#65429C;strokeWidth=2;endArrow=block;endFill=1;dashed=0;dashPattern=4 4;exitX=1;exitY=0.35;exitPerimeter=0;entryX=0;entryY=0.35;entryPerimeter=0;" source="104" target="122">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1000" y="949.5" as="sourcePoint" />
+            <mxPoint x="1084" y="915.9" as="targetPoint" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="26" value="Một giao dịch khóa tồn theo (room_id, stay_date) cho mọi suất và mọi đêm. Thiếu một loại thì rollback cả nhóm. Room giữ giá và ánh xạ slot_id → phòng. UNIQUE(allocation_booking_id, slot_id) cho các suất của nhóm cấp ban đầu." style="shape=note;size=15;fillColor=#FFF8E6;strokeColor=#C89B41;fontSize=13;align=left;verticalAlign=middle;spacing=12;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="50" y="1580" width="1720" height="115" />
+        <mxCell id="141" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=12;fillColor=#F0EBFB;strokeColor=none;">
+          <mxGeometry x="36" y="1142" width="1488" height="42" as="geometry" />
         </mxCell>
-        <mxCell id="27" value="Theo booking_id, gọi lại hold/confirm/release trả trạng thái hiện có. HELD hết hạn mặc định sau 5 phút, không gia hạn khi retry. BOOKED chỉ giải phóng qua release. Lưu RELEASED kể cả khi release đến trước hold để chặn cấp lại; khi chưa có hold, dữ liệu yêu cầu có thể để trống.&lt;br&gt;&lt;br&gt;Tìm theo tỉnh/thành phố, nhóm theo khách sạn và loại. Chỉ đếm phòng trống suốt [check_in, check_out)." style="shape=note;size=15;fillColor=#FFF8E6;strokeColor=#C89B41;fontSize=13;align=left;verticalAlign=middle;spacing=12;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="50" y="1730" width="1750" height="145" />
+        <mxCell id="142" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#65429C;strokeColor=none;">
+          <mxGeometry x="36" y="1142" width="5" height="42" as="geometry" />
         </mxCell>
-        <mxCell id="allocation" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:12px&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background:#237A57;color:white;padding:9px;font-size:15px;text-align:center&quot;&gt;&lt;b&gt;room_allocations&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;PK booking_id (ngoài)&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;BIGINT&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;hotel_id&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;BIGINT NULL&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;request_hash&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;CHAR(64) NULL&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;status&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;VARCHAR(24)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;expires_at&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;DATETIME(6) NULL&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;updated_at&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;DATETIME(6)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;strokeColor=#237A57;fillColor=#FFFFFF;align=left;verticalAlign=top;spacing=0;overflow=fill;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="920" y="1320" width="385" height="200" />
+        <mxCell id="143" parent="1" vertex="1" value="booking_id liên kết logic với Booking. Giá theo ngày được ưu tiên trước giá cơ bản. Ảnh phòng có room_id, ảnh khách sạn để trống." style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=17;fontColor=#65429C;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="51" y="1142" width="1462" height="42" as="geometry" />
         </mxCell>
-        <mxCell id="allocation-reservations" value="1 : 0..N" style="edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=0;entryX=0.5;entryY=1;endArrow=ERmany;startArrow=ERone;strokeColor=#237A57;html=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="allocation" target="14">
-          <mxGeometry as="geometry" relative="1" />
+        <mxCell id="144" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=12;fillColor=#EEF3F6;strokeColor=none;">
+          <mxGeometry x="36" y="1207" width="1488" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="145" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#455F72;strokeColor=none;">
+          <mxGeometry x="36" y="1207" width="5" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="146" parent="1" vertex="1" value="PK   Khóa chính     /     FK   Khóa ngoại     /     UQ   Duy nhất     /     ?   Có thể trống     /     Nét đứt   Liên kết logic" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=17;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="51" y="1207" width="1462" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="147" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#C9D9E2;strokeWidth=1;endArrow=none;endFill=1;dashed=0;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="36" y="1279" as="sourcePoint" />
+            <mxPoint x="1524" y="1279" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="148" parent="1" vertex="1" value="Nguồn: room-service / Flyway V1–V4   •   RoomAllocationService, RoomPhotoService." style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="36" y="1285" width="1238" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="149" parent="1" vertex="1" value="STAYVIET    /    04   •   23" style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=1;fontSize=14;fontColor=#006E66;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="1296" y="1285" width="230" height="36" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

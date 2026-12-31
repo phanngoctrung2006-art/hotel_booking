@@ -4,6 +4,7 @@
 - Sinh viên thực hiện Phan Ngọc Trung — MSSV 24110366, làm cá nhân
 - Giảng viên hướng dẫn Thầy Huỳnh Xuân Phụng
 - Thời gian thực hiện trong tuần 16 giờ
+- Mức sử dụng AI trong tuần 3 https://github.com/phanngoctrung2006-art/hotel_booking/blob/e3e0afe62250f27b2ce55d099be82e25e8b61b9e/AI_Usage.md
 - Môi trường triển khai AWS Academy Learner Lab, Region us-east-1, ECS cluster hotel-cluster, stack chính hotel-foundation
 - Repository GitHub [phanngoctrung2006-art/hotel_booking](https://github.com/phanngoctrung2006-art/hotel_booking)
 
