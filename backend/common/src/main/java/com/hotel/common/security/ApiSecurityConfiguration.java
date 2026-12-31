@@ -35,6 +35,7 @@ public class ApiSecurityConfiguration {
                 .requestMatchers(HttpMethod.GET, "/actuator/health", "/api/rooms", "/api/rooms/destinations",
                     "/api/rooms/amenities", "/api/rooms/photos/*").permitAll()
                 .requestMatchers("/api/auth/staff", "/api/auth/staff/*").hasRole("ADMIN")
+                .requestMatchers("/api/auth/password").hasAnyRole("CUSTOMER", "STAFF", "ADMIN")
                 .requestMatchers(HttpMethod.POST, "/api/rooms/admin/hotels").hasRole("ADMIN")
                 .requestMatchers("/api/rooms/admin/**").hasAnyRole("ADMIN", "STAFF")
                 .requestMatchers(HttpMethod.POST, "/api/bookings", "/api/bookings/documents").hasRole("CUSTOMER")
