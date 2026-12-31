@@ -1,6 +1,8 @@
 "use client";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
 
-import { ArrowLeft, ArrowRight, Compass, Eye, EyeOff, MapPin, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, Compass, MapPin, ShieldCheck } from "lucide-react";
+import { PasswordInput } from "./PasswordInput";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { clearOtp, loadOtp, saveOtp, type OtpDelivery, type OtpSession } from "@/lib/auth/otp";
@@ -32,58 +34,38 @@ function focusField(errors: AuthErrors) {
 function AuthInput({ field, label, error, hintId, ...props }: InputHTMLAttributes<HTMLInputElement> & {
   field: AuthField; label: string; error?: string; hintId?: string;
 }) {
+  const { text } = useLanguage();
   const id = fieldId(field);
   return <div className={styles.field}>
     <label htmlFor={id}>{label}</label>
     <input {...props} id={id} name={field} aria-invalid={!!error}
       aria-describedby={[hintId, error && id + "-error"].filter(Boolean).join(" ") || undefined} />
-    {error && <p id={id + "-error"} className={styles.fieldError}>{error}</p>}
-  </div>;
-}
-
-function PasswordInput({ field, label, value, error, newPassword, onChange, onBlur }: {
-  field: "password" | "confirmPassword"; label: string; value: string; error?: string;
-  newPassword: boolean; onChange: (value: string) => void; onBlur: () => void;
-}) {
-  const [visible, setVisible] = useState(false);
-  const id = fieldId(field);
-  const hintId = field === "password" && newPassword ? "auth-password-hint" : undefined;
-  return <div className={styles.field}>
-    <label htmlFor={id}>{label}</label>
-    <div className={styles.passwordControl}>
-      <input id={id} name={field} type={visible ? "text" : "password"} autoComplete={newPassword ? "new-password" : "current-password"}
-        required value={value} onChange={event => onChange(event.target.value)} onBlur={onBlur}
-        aria-invalid={!!error} aria-describedby={[hintId, error && id + "-error"].filter(Boolean).join(" ") || undefined} />
-      <button type="button" className={styles.reveal} aria-controls={id}
-        aria-label={(visible ? "Ẩn " : "Hiện ") + label.toLocaleLowerCase("vi-VN")} onClick={() => setVisible(!visible)}>
-        {visible ? <EyeOff size={19} aria-hidden="true"/> : <Eye size={19} aria-hidden="true"/>}
-      </button>
-    </div>
-    {hintId && <small id={hintId} className={styles.fieldHint}>Ít nhất 8 ký tự, không vượt quá 72 byte.</small>}
-    {error && <p id={id + "-error"} className={styles.fieldError}>{error}</p>}
+    {error && <p id={id + "-error"} className={styles.fieldError}>{text(error)}</p>}
   </div>;
 }
 
 function Strength({ password }: { password: string }) {
+  const { t, text } = useLanguage();
   const strength = password ? passwordStrength(password) : undefined;
   const filled = strength === "strong" ? 3 : strength === "normal" ? 2 : strength === "weak" ? 1 : 0;
   return <div className={styles.strength} data-password-strength={strength ?? "empty"}>
     <div className={styles.strengthCaption}>
-      <span>Độ mạnh mật khẩu</span>
-      <strong aria-live="polite">{strength ? strengthLabels[strength] : "Chưa nhập"}</strong>
+      <span>{t("Độ mạnh mật khẩu")}</span>
+      <strong aria-live="polite">{strength ? text(strengthLabels[strength]) : t("Chưa nhập")}</strong>
     </div>
     <div className={styles.strengthBars} aria-hidden="true">
       {[0, 1, 2].map(bar => <span key={bar} data-active={bar < filled}/>)}
     </div>
     <details className={styles.strengthHelp}>
-      <summary>Cách tính độ mạnh</summary>
-      <p><strong>Yếu:</strong> dưới 8 ký tự hoặc có ít hơn 2 nhóm. <strong>Bình thường:</strong> từ 8 ký tự và có ít nhất 2 nhóm, chưa đạt mức mạnh. <strong>Mạnh:</strong> từ 12 ký tự và có ít nhất 3 nhóm.</p>
-      <p>Nhóm gồm chữ thường, chữ hoa, chữ số và ký hiệu. Đây là gợi ý, không phải yêu cầu bắt buộc hay bảo đảm an toàn.</p>
+      <summary>{t("Cách tính độ mạnh")}</summary>
+      <p><strong>{t("Yếu:")}</strong> {t("dưới 8 ký tự hoặc có ít hơn 2 nhóm.")} <strong>{t("Bình thường:")}</strong> {t("từ 8 ký tự và có ít nhất 2 nhóm, chưa đạt mức mạnh.")} <strong>{t("Mạnh:")}</strong> {t("từ 12 ký tự và có ít nhất 3 nhóm.")}</p>
+      <p>{t("Nhóm gồm chữ thường, chữ hoa, chữ số và ký hiệu. Đây là gợi ý, không phải yêu cầu bắt buộc hay bảo đảm an toàn.")}</p>
     </details>
   </div>;
 }
 
 function AccountScreen({ mode }: { mode: AuthMode }) {
+  const { t, text } = useLanguage();
   const { account, busy, email, error, googleId, googleMount, notice, setEmail, setError, setNotice } = useStayViet();
   const [fields, setFields] = useState<Omit<AuthValues, "email">>({ name: "", code: "", password: "", confirmPassword: "" });
   const [touched, setTouched] = useState<Partial<Record<AuthField, boolean>>>({});
@@ -247,79 +229,79 @@ function AccountScreen({ mode }: { mode: AuthMode }) {
     <dialog ref={dialog} className={styles.verificationDialog} aria-labelledby="resume-verification"
       onClose={() => setResume(null)} onCancel={event => { if (submitting) event.preventDefault(); }}>
       {resume && <>
-        <h2 id="resume-verification">Tiếp tục xác thực email?</h2>
-        <p>{resume.message}</p>
-        {formError && <p role="alert" className={styles.formError}>{formError}</p>}
+        <h2 id="resume-verification">{t("Tiếp tục xác thực email?")}</h2>
+        <p>{text(resume.message)}</p>
+        {formError && <p role="alert" className={styles.formError}>{text(formError)}</p>}
         <div className={styles.dialogActions}>
-          <button type="button" className="outline" disabled={submitting} onClick={() => dialog.current?.close()}>Để sau</button>
+          <button type="button" className="outline" disabled={submitting} onClick={() => dialog.current?.close()}>{t("Để sau")}</button>
           <button type="button" className="primary" disabled={submitting}
             onClick={() => void requestOtp(resume.email, true)}>
-            {submitting ? "Đang yêu cầu mã…" : "Tiếp tục xác thực"}
+            {submitting ? t("Đang yêu cầu mã…") : t("Tiếp tục xác thực")}
           </button>
         </div>
       </>}
     </dialog>
     <div className={styles.layout}>
-      <aside className={styles.travel} aria-label="Khám phá cùng StayViet">
-        <div className={styles.travelMark}><Compass size={17} aria-hidden="true"/> StayViet <span>•</span> VIỆT NAM</div>
+      <aside className={styles.travel} aria-label={t("Khám phá cùng StayViet")}>
+        <div className={styles.travelMark}><Compass size={17} aria-hidden="true"/> StayViet <span>•</span> {t("VIỆT NAM")}</div>
         <div className={styles.travelCopy}>
-          <span className={styles.travelEyebrow}>KHỞI HÀNH THEO CÁCH CỦA BẠN</span>
-          <p>Đi xa một chút.<br/>Ở lại thật thoải mái.</p>
-          <span>Chọn một nơi dừng chân cho chuyến đi của bạn.</span>
+          <span className={styles.travelEyebrow}>{t("KHỞI HÀNH THEO CÁCH CỦA BẠN")}</span>
+          <p>{t("Đi xa một chút.")}<br/>{t("Ở lại thật thoải mái.")}</p>
+          <span>{t("Chọn một nơi dừng chân cho chuyến đi của bạn.")}</span>
         </div>
-        <div className={styles.travelFooter}><MapPin size={16} aria-hidden="true"/> Những kỳ nghỉ tại Việt Nam</div>
+        <div className={styles.travelFooter}><MapPin size={16} aria-hidden="true"/> {t("Những kỳ nghỉ tại Việt Nam")}</div>
       </aside>
       <div className={styles.content}>
-        <Link href="/" className={styles.back} onClick={clearMessages}><ArrowLeft size={16} aria-hidden="true"/> Về trang chủ</Link>
+        <Link href="/" className={styles.back} onClick={clearMessages}><ArrowLeft size={16} aria-hidden="true"/> {t("Về trang chủ")}</Link>
         <div className={styles.intro}>
-          <span className={styles.eyebrow}>{page.step}</span>
-          <h1 id="auth-heading">{page.heading}</h1>
-          <p>{page.description}</p>
+          <span className={styles.eyebrow}>{text(page.step)}</span>
+          <h1 id="auth-heading">{text(page.heading)}</h1>
+          <p>{text(page.description)}</p>
         </div>
 
-        {notice && <p className={styles.notice} role="status">{notice}</p>}
-        {!resume && (formError || error) && <p className={styles.formError} role="alert">{formError || error}</p>}
+        {notice && <p className={styles.notice} role="status">{text(notice)}</p>}
+        {!resume && (formError || error) && <p className={styles.formError} role="alert">{text(formError || error)}</p>}
         <form className={styles.form} data-auth-mode={mode} noValidate onSubmit={submit} aria-busy={submitting}>
-          {mode === "register" && <AuthInput field="name" label="Họ và tên" autoComplete="name" maxLength={120} required
+          {mode === "register" && <AuthInput field="name" label={t("Họ và tên")} autoComplete="name" maxLength={120} required
             value={fields.name} error={visibleError("name")} onChange={event => change("name", event.target.value)} onBlur={() => touch("name")} />}
           <AuthInput field="email" label="Email" type="email" autoComplete={mode === "login" ? "username" : "email"} autoCapitalize="none"
             spellCheck={false} required maxLength={254} placeholder="ban@example.com" value={email} error={visibleError("email")}
             readOnly={!!activeOtp} onChange={event => change("email", event.target.value)} onBlur={() => touch("email")} />
-          {(mode === "verify" || mode === "reset") && <AuthInput field="code" label="Mã OTP" inputMode="numeric" autoComplete="one-time-code"
-            placeholder="6 chữ số" required value={fields.code} error={visibleError("code")}
+          {(mode === "verify" || mode === "reset") && <AuthInput field="code" label={t("Mã OTP")} inputMode="numeric" autoComplete="one-time-code"
+            placeholder={t("6 chữ số")} required value={fields.code} error={visibleError("code")}
             onChange={event => change("code", event.target.value)} onBlur={() => touch("code")} />}
           {otpMode && <div className={styles.otpActions}>
-            {activeOtp && <span>{remaining > 0 ? "Mã hết hạn sau " + displayTime : "Mã đã hết hạn."}</span>}
+            {activeOtp && <span>{remaining > 0 ? t("Mã hết hạn sau") + " " + displayTime : t("Mã đã hết hạn.")}</span>}
             <button type="button" className="outline" disabled={submitting || busy || remaining > 0 || !!errors.email}
-              onClick={() => void requestOtp(email.trim(), mode === "verify" && !activeOtp)}>Gửi lại OTP</button>
+              onClick={() => void requestOtp(email.trim(), mode === "verify" && !activeOtp)}>{t("Gửi lại OTP")}</button>
           </div>}
-          {(mode === "login" || newPassword) && <PasswordInput field="password" label={(mode === "reset" || resumed) ? "Mật khẩu mới" : "Mật khẩu"} newPassword={newPassword}
+          {(mode === "login" || newPassword) && <PasswordInput field="password" label={(mode === "reset" || resumed) ? t("Mật khẩu mới") : t("Mật khẩu")} newPassword={newPassword}
             value={fields.password} error={visibleError("password")} onChange={value => change("password", value)} onBlur={() => touch("password")} />}
           {newPassword && <>
             <Strength password={fields.password}/>
-            <PasswordInput field="confirmPassword" label="Xác nhận mật khẩu" newPassword
+            <PasswordInput field="confirmPassword" label={t("Xác nhận mật khẩu")} newPassword
               value={fields.confirmPassword} error={visibleError("confirmPassword")}
               onChange={value => change("confirmPassword", value)} onBlur={() => touch("confirmPassword")} />
           </>}
-          {mode === "login" && <Link className={styles.forgot} href={authPaths.forgot} onClick={clearMessages}>Quên mật khẩu?</Link>}
+          {mode === "login" && <Link className={styles.forgot} href={authPaths.forgot} onClick={clearMessages}>{t("Quên mật khẩu?")}</Link>}
           <button type="submit" className={"primary " + styles.submit} disabled={submitting || busy || (!!activeOtp && remaining === 0)}>
-            {submitting ? "Đang xử lý…" : page.submit}
+            {submitting ? t("Đang xử lý…") : text(page.submit)}
             {!submitting && <ArrowRight size={18} aria-hidden="true"/>}
           </button>
         </form>
 
         {mode === "login" && googleId && <div className={styles.google}>
-          <div className={styles.divider}><span>Hoặc tiếp tục với</span></div>
+          <div className={styles.divider}><span>{t("Hoặc tiếp tục với")}</span></div>
           <div ref={googleMount}/>
         </div>}
         <p className={styles.switchMode}>
-          {mode === "login" ? <>Chưa có tài khoản? <Link href={authPaths.register} onClick={clearMessages}>Tạo tài khoản</Link></>
-            : mode === "register" ? <>Đã có tài khoản? <Link href={authPaths.login} onClick={clearMessages}>Đăng nhập</Link></>
-            : mode === "reset" ? <>Chưa có mã? <Link href={authPaths.forgot} onClick={clearMessages}>Yêu cầu mã mới</Link></>
-            : <Link href={authPaths.login} onClick={clearMessages}>Quay lại đăng nhập</Link>}
+          {mode === "login" ? <>{t("Chưa có tài khoản?")} <Link href={authPaths.register} onClick={clearMessages}>{t("Tạo tài khoản")}</Link></>
+            : mode === "register" ? <>{t("Đã có tài khoản?")} <Link href={authPaths.login} onClick={clearMessages}>{t("Đăng nhập")}</Link></>
+            : mode === "reset" ? <>{t("Chưa có mã?")} <Link href={authPaths.forgot} onClick={clearMessages}>{t("Yêu cầu mã mới")}</Link></>
+            : <Link href={authPaths.login} onClick={clearMessages}>{t("Quay lại đăng nhập")}</Link>}
         </p>
-        {mode === "reset" && <Link className={styles.resetBack} href={authPaths.login} onClick={clearMessages}>Quay lại đăng nhập</Link>}
-        <div className={styles.note}><ShieldCheck size={16} aria-hidden="true"/><span>Không chia sẻ mật khẩu hoặc mã OTP với người khác.</span></div>
+        {mode === "reset" && <Link className={styles.resetBack} href={authPaths.login} onClick={clearMessages}>{t("Quay lại đăng nhập")}</Link>}
+        <div className={styles.note}><ShieldCheck size={16} aria-hidden="true"/><span>{t("Không chia sẻ mật khẩu hoặc mã OTP với người khác.")}</span></div>
       </div>
     </div>
   </section>;

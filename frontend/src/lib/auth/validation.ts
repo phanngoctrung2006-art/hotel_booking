@@ -22,6 +22,18 @@ export function validatesNewPassword(mode: AuthMode) {
   return mode === "register" || mode === "reset";
 }
 
+export function validateNewPassword(password: string, confirmPassword: string): AuthErrors {
+  const errors: AuthErrors = {};
+  if (!password) errors.password = "Vui lòng nhập mật khẩu.";
+  else if (Array.from(password).length < PASSWORD_MIN) errors.password = "Mật khẩu cần ít nhất 8 ký tự.";
+  else if (new TextEncoder().encode(password).length > PASSWORD_MAX_BYTES) {
+    errors.password = "Mật khẩu vượt giới hạn 72 byte. Hãy rút ngắn mật khẩu.";
+  }
+  if (!confirmPassword) errors.confirmPassword = "Vui lòng nhập lại mật khẩu.";
+  else if (confirmPassword !== password) errors.confirmPassword = "Mật khẩu xác nhận không khớp.";
+  return errors;
+}
+
 export function validateAuth(mode: AuthMode, fields: AuthValues, resumed = false): AuthErrors {
   const errors: AuthErrors = {};
   const email = fields.email.trim();
@@ -37,21 +49,9 @@ export function validateAuth(mode: AuthMode, fields: AuthValues, resumed = false
     if (!fields.code) errors.code = "Vui lòng nhập mã OTP.";
     else if (!/^[0-9]{6}$/.test(fields.code)) errors.code = "Mã OTP phải có đúng 6 chữ số.";
   }
-  if (mode === "login" || validatesNewPassword(mode) || resumed) {
-    if (!fields.password) errors.password = "Vui lòng nhập mật khẩu.";
-    else if (validatesNewPassword(mode) || resumed) {
-      if (Array.from(fields.password).length < PASSWORD_MIN) {
-        errors.password = "Mật khẩu cần ít nhất 8 ký tự.";
-      } else if (new TextEncoder().encode(fields.password).length > PASSWORD_MAX_BYTES) {
-        errors.password = "Mật khẩu vượt giới hạn 72 byte. Hãy rút ngắn mật khẩu.";
-      }
-    }
-  }
+  if (mode === "login" && !fields.password) errors.password = "Vui lòng nhập mật khẩu.";
   if (validatesNewPassword(mode) || resumed) {
-    if (!fields.confirmPassword) errors.confirmPassword = "Vui lòng nhập lại mật khẩu.";
-    else if (fields.confirmPassword !== fields.password) {
-      errors.confirmPassword = "Mật khẩu xác nhận không khớp.";
-    }
+    Object.assign(errors, validateNewPassword(fields.password, fields.confirmPassword));
   }
   return errors;
 }

@@ -1,4 +1,5 @@
 "use client";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
 
 import { useEffect, useId, useRef } from "react";
 import styles from "./ConfirmDialog.module.css";
@@ -14,6 +15,7 @@ type Props = {
 };
 
 export function ConfirmDialog({ title, message, confirmLabel, destructive, disabled, onDismiss, onConfirm }: Props) {
+  const { text, t } = useLanguage();
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const messageId = useId();
@@ -26,9 +28,9 @@ export function ConfirmDialog({ title, message, confirmLabel, destructive, disab
   return <dialog ref={dialog} className={styles.dialog} aria-labelledby={titleId}
     aria-describedby={messageId} onClose={onDismiss}>
     <h2 id={titleId}>{title}</h2>
-    <p id={messageId}>{message}</p>
+    <p id={messageId}>{text(message)}</p>
     <div className={styles.actions}>
-      <button type="button" className="outline" autoFocus onClick={() => dialog.current?.close()}>Quay lại</button>
+      <button type="button" className="outline" autoFocus onClick={() => dialog.current?.close()}>{t("Quay lại")}</button>
       <button type="button" className={destructive ? "danger" : "primary"} disabled={disabled} onClick={() => {
         dialog.current?.close();
         onConfirm();

@@ -1,3 +1,4 @@
+import { LanguageProvider } from "@/lib/i18n/LanguageProvider";
 import type { Metadata } from "next";
 import "./style.css";
 import { SiteFrame } from "../components/layout/SiteFrame";
@@ -9,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <html lang="vi"><body><StayVietProvider><SiteFrame>{children}</SiteFrame></StayVietProvider></body></html>;
+  return <html lang="vi"><body><LanguageProvider><StayVietProvider><SiteFrame>{children}</SiteFrame></StayVietProvider></LanguageProvider></body></html>;
 }

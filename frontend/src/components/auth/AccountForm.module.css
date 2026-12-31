@@ -222,5 +222,8 @@
   color: #173434;
 }
 .verificationDialog::backdrop { background: rgb(14 33 33 / 55%); }
+.verificationDialog { margin: auto; max-height: calc(100dvh - 32px); }
+.verificationDialog h2 { margin-bottom: 18px; font-size: 1.4rem; }
+.verificationDialog .dialogActions { margin-top: 8px; }
 .dialogActions, .otpActions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .dialogActions { justify-content: flex-end; margin-top: 20px; }
