@@ -4,7 +4,7 @@
 
 **Thời gian thực hiện** 27–31/12/2026 · **Tổng cộng** 16,5 giờ
 
-**Dự kiến nộp** 19:00 ngày 31/12/2026 (giờ Việt Nam, UTC+7)
+**Nộp báo cáo (UTC+7)** 31/12/2026 18:34
 
 **Môi trường** AWS Academy Learner Lab, `us-east-1` và máy local
 
