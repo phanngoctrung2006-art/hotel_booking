@@ -1,300 +1,289 @@
-<?xml version='1.0' encoding='utf-8'?>
-<mxfile host="app.diagrams.net" version="24.7.17" compressed="false">
-  <diagram id="10-cancel-booking-sequence" name="10  |  Sequence Diagram — Hủy đặt phòng">
-    <mxGraphModel dx="1420" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2015" pageHeight="2175" math="0" shadow="0" background="#FFFFFF">
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram name="10  |  Hủy đơn và trả phòng về tồn" id="10-cancel-booking-sequence">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1504" pageHeight="1510" background="#F6F9FB" pageScale="1" tooltips="1" connect="1" arrows="1">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="2" value="10  |  Sequence Diagram — Hủy đặt phòng" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=29;fontColor=#17365D;fontStyle=1;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="35" y="22" width="1945" height="42" />
+        <mxCell id="2" parent="1" vertex="1" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#102D43;strokeColor=none;">
+          <mxGeometry x="0" y="0" width="1504" height="119" as="geometry" />
         </mxCell>
-        <mxCell id="3" value="Luồng hủy • Kiểm tra quyền, giải phóng phòng, phát sự kiện bất đồng bộ" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;fontColor=#526579;fontStyle=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="35" y="68" width="1945" height="28" />
+        <mxCell id="3" parent="1" vertex="1" value="STAYVIET    /    SƠ ĐỒ TUẦN TỰ" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=15;fontColor=#7CE1CC;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="36" y="10" width="1229" height="25" as="geometry" />
         </mxCell>
-        <mxCell id="4" value="" style="fillColor=#CBD5E1;strokeColor=none;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="35" y="105" width="1945" height="3" />
+        <mxCell id="4" parent="1" vertex="1" value="Hủy đơn và trả phòng về tồn" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=31;fontColor=#FFFFFF;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="34" y="34" width="1344" height="44" as="geometry" />
         </mxCell>
-        <mxCell id="5" value="Customer" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#2563A6;fillColor=#F1F6FC;fontSize=15;align=center;verticalAlign=middle;spacing=8;fontSize=13;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="8.0" y="140" width="124" height="64" />
+        <mxCell id="5" parent="1" vertex="1" value="Khách chỉ được hủy đơn đã xác nhận của mình khi còn ít nhất 24 giờ trước 14:00 ngày nhận phòng theo giờ khách sạn." style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=17;fontColor=#D3E3EC;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="36" y="79" width="1409" height="28" as="geometry" />
         </mxCell>
-        <mxCell id="6" value="" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#526579;labelBackgroundColor=#FFFFFF;strokeColor=#526579;strokeWidth=1.5;dashed=1;endArrow=none;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="70.0" y="204" />
-            <mxPoint as="targetPoint" x="70.0" y="1835" />
+        <mxCell id="6" parent="1" vertex="1" value="10" style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=1;fontSize=42;fontColor=#7CE1CC;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="1369" y="19" width="110" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=16;fillColor=#102D43;strokeColor=none;">
+          <mxGeometry x="38" y="144" width="276" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" vertex="1" value="Khách / Next.js" style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=1;fontSize=19;fontColor=#FFFFFF;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="41" y="144" width="270" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="9" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#9DB3C2;strokeWidth=1;endArrow=none;endFill=1;dashed=1;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="176" y="201" as="sourcePoint" />
+            <mxPoint x="176" y="1413" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="7" value="Next.js" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#2563A6;fillColor=#F1F6FC;fontSize=15;align=center;verticalAlign=middle;spacing=8;fontSize=13;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="195.5" y="140" width="124" height="64" />
+        <mxCell id="10" parent="1" vertex="1" value="Khách / Next.js" style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=1;fontSize=15;fontColor=#102D43;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="40" y="1414" width="272" height="36" as="geometry" />
         </mxCell>
-        <mxCell id="8" value="" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#526579;labelBackgroundColor=#FFFFFF;strokeColor=#526579;strokeWidth=1.5;dashed=1;endArrow=none;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="257.5" y="204" />
-            <mxPoint as="targetPoint" x="257.5" y="1835" />
+        <mxCell id="11" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=16;fillColor=#006E66;strokeColor=none;">
+          <mxGeometry x="326" y="144" width="276" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" vertex="1" value="Booking" style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=1;fontSize=19;fontColor=#FFFFFF;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="329" y="144" width="270" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="13" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#9DB3C2;strokeWidth=1;endArrow=none;endFill=1;dashed=1;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="464" y="201" as="sourcePoint" />
+            <mxPoint x="464" y="1413" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="9" value="ALB" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#2563A6;fillColor=#F1F6FC;fontSize=15;align=center;verticalAlign=middle;spacing=8;fontSize=13;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="383.0" y="140" width="124" height="64" />
+        <mxCell id="14" parent="1" vertex="1" value="Booking" style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=1;fontSize=15;fontColor=#006E66;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="328" y="1414" width="272" height="36" as="geometry" />
         </mxCell>
-        <mxCell id="10" value="" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#526579;labelBackgroundColor=#FFFFFF;strokeColor=#526579;strokeWidth=1.5;dashed=1;endArrow=none;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="445.0" y="204" />
-            <mxPoint as="targetPoint" x="445.0" y="1835" />
+        <mxCell id="15" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=16;fillColor=#245B99;strokeColor=none;">
+          <mxGeometry x="614" y="144" width="276" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="1" vertex="1" value="booking_db" style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=1;fontSize=19;fontColor=#FFFFFF;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="617" y="144" width="270" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="17" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#9DB3C2;strokeWidth=1;endArrow=none;endFill=1;dashed=1;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="752" y="201" as="sourcePoint" />
+            <mxPoint x="752" y="1413" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="11" value="Booking Service" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#2563A6;fillColor=#F1F6FC;fontSize=15;align=center;verticalAlign=middle;spacing=8;fontSize=13;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="570.5" y="140" width="124" height="64" />
+        <mxCell id="18" parent="1" vertex="1" value="booking_db" style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=1;fontSize=15;fontColor=#245B99;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="616" y="1414" width="272" height="36" as="geometry" />
         </mxCell>
-        <mxCell id="12" value="" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#526579;labelBackgroundColor=#FFFFFF;strokeColor=#526579;strokeWidth=1.5;dashed=1;endArrow=none;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="632.5" y="204" />
-            <mxPoint as="targetPoint" x="632.5" y="1835" />
+        <mxCell id="19" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=16;fillColor=#65429C;strokeColor=none;">
+          <mxGeometry x="902" y="144" width="276" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="20" parent="1" vertex="1" value="Room" style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=1;fontSize=19;fontColor=#FFFFFF;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="905" y="144" width="270" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="21" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#9DB3C2;strokeWidth=1;endArrow=none;endFill=1;dashed=1;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1040" y="201" as="sourcePoint" />
+            <mxPoint x="1040" y="1413" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="13" value="booking_db" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#2563A6;fillColor=#F1F6FC;fontSize=15;align=center;verticalAlign=middle;spacing=8;fontSize=13;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="758.0" y="140" width="124" height="64" />
+        <mxCell id="22" parent="1" vertex="1" value="Room" style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=1;fontSize=15;fontColor=#65429C;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="904" y="1414" width="272" height="36" as="geometry" />
         </mxCell>
-        <mxCell id="14" value="" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#526579;labelBackgroundColor=#FFFFFF;strokeColor=#526579;strokeWidth=1.5;dashed=1;endArrow=none;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="820.0" y="204" />
-            <mxPoint as="targetPoint" x="820.0" y="1835" />
+        <mxCell id="23" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=16;fillColor=#994C0B;strokeColor=none;">
+          <mxGeometry x="1190" y="144" width="276" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="24" parent="1" vertex="1" value="room_db" style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=1;fontSize=19;fontColor=#FFFFFF;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="1193" y="144" width="270" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="25" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#9DB3C2;strokeWidth=1;endArrow=none;endFill=1;dashed=1;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1328" y="201" as="sourcePoint" />
+            <mxPoint x="1328" y="1413" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="15" value="Room Service" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#2563A6;fillColor=#F1F6FC;fontSize=15;align=center;verticalAlign=middle;spacing=8;fontSize=13;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="945.5" y="140" width="124" height="64" />
+        <mxCell id="26" parent="1" vertex="1" value="room_db" style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=1;fontSize=15;fontColor=#994C0B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="1192" y="1414" width="272" height="36" as="geometry" />
         </mxCell>
-        <mxCell id="16" value="" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#526579;labelBackgroundColor=#FFFFFF;strokeColor=#526579;strokeWidth=1.5;dashed=1;endArrow=none;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="1007.5" y="204" />
-            <mxPoint as="targetPoint" x="1007.5" y="1835" />
+        <mxCell id="27" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=12;fillColor=#E0F4EF;strokeColor=none;">
+          <mxGeometry x="36" y="218" width="1432" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="28" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#006E66;strokeColor=none;">
+          <mxGeometry x="36" y="218" width="5" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="29" parent="1" vertex="1" value="01    Xác thực chủ đơn và hạn hủy" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=17;fontColor=#006E66;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="51" y="218" width="1406" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="30" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#17384B;strokeWidth=2;endArrow=block;endFill=1;dashed=0;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="176" y="320" as="sourcePoint" />
+            <mxPoint x="464" y="320" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="17" value="room_db" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#2563A6;fillColor=#F1F6FC;fontSize=15;align=center;verticalAlign=middle;spacing=8;fontSize=13;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="1133.0" y="140" width="124" height="64" />
+        <mxCell id="31" parent="1" vertex="1" value="01   PATCH /api/bookings/{id}/cancel" style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=0;fontSize=17;fontColor=#17384B;fillColor=#F6F9FB;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="169.5" y="273" width="301" height="32" as="geometry" />
         </mxCell>
-        <mxCell id="18" value="" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#526579;labelBackgroundColor=#FFFFFF;strokeColor=#526579;strokeWidth=1.5;dashed=1;endArrow=none;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="1195.0" y="204" />
-            <mxPoint as="targetPoint" x="1195.0" y="1835" />
+        <mxCell id="32" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#17384B;strokeWidth=2;endArrow=block;endFill=1;dashed=0;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="464" y="386" as="sourcePoint" />
+            <mxPoint x="752" y="386" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="19" value="SNS" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#2563A6;fillColor=#F1F6FC;fontSize=15;align=center;verticalAlign=middle;spacing=8;fontSize=13;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="1320.5" y="140" width="124" height="64" />
+        <mxCell id="33" parent="1" vertex="1" value="02   Khóa đơn và đọc trạng thái, thời gian nhận phòng" style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=0;fontSize=17;fontColor=#17384B;fillColor=#F6F9FB;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="391.5" y="339" width="433" height="32" as="geometry" />
         </mxCell>
-        <mxCell id="20" value="" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#526579;labelBackgroundColor=#FFFFFF;strokeColor=#526579;strokeWidth=1.5;dashed=1;endArrow=none;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="1382.5" y="204" />
-            <mxPoint as="targetPoint" x="1382.5" y="1835" />
+        <mxCell id="34" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#65429C;strokeWidth=2;endArrow=block;endFill=1;dashed=1;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="752" y="452" as="sourcePoint" />
+            <mxPoint x="464" y="452" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="21" value="SQS" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#2563A6;fillColor=#F1F6FC;fontSize=15;align=center;verticalAlign=middle;spacing=8;fontSize=13;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="1508.0" y="140" width="124" height="64" />
+        <mxCell id="35" parent="1" vertex="1" value="03   Dữ liệu đơn và thời hạn theo múi giờ khách sạn" style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=0;fontSize=17;fontColor=#65429C;fillColor=#F6F9FB;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="401.0" y="405" width="414" height="32" as="geometry" />
         </mxCell>
-        <mxCell id="22" value="" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#526579;labelBackgroundColor=#FFFFFF;strokeColor=#526579;strokeWidth=1.5;dashed=1;endArrow=none;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="1570.0" y="204" />
-            <mxPoint as="targetPoint" x="1570.0" y="1835" />
+        <mxCell id="36" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#17384B;strokeWidth=2;endArrow=block;endFill=1;dashed=0;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="464" y="507" as="sourcePoint" />
+            <mxPoint x="464" y="526" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="516" y="507" />
+              <mxPoint x="516" y="526" />
+            </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="23" value="Notification" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#2563A6;fillColor=#F1F6FC;fontSize=15;align=center;verticalAlign=middle;spacing=8;fontSize=13;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="1695.5" y="140" width="124" height="64" />
+        <mxCell id="37" parent="1" vertex="1" value="04   Kiểm tra quyền và thời điểm hủy" style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=0;fontSize=17;fontColor=#17384B;fillColor=#F6F9FB;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="313.5" y="471" width="301" height="32" as="geometry" />
         </mxCell>
-        <mxCell id="24" value="" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#526579;labelBackgroundColor=#FFFFFF;strokeColor=#526579;strokeWidth=1.5;dashed=1;endArrow=none;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="1757.5" y="204" />
-            <mxPoint as="targetPoint" x="1757.5" y="1835" />
+        <mxCell id="38" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=12;fillColor=#FBE8EC;strokeColor=none;">
+          <mxGeometry x="36" y="535" width="1432" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="39" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#A03242;strokeColor=none;">
+          <mxGeometry x="36" y="535" width="5" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="40" parent="1" vertex="1" value="Từ chối nếu không phải chủ đơn. Quá hạn → 409, giữ nguyên đơn và tồn phòng." style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=17;fontColor=#A03242;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="51" y="535" width="1406" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="41" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=12;fillColor=#E6F0FC;strokeColor=none;">
+          <mxGeometry x="36" y="588" width="1432" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="42" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#245B99;strokeColor=none;">
+          <mxGeometry x="36" y="588" width="5" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="43" parent="1" vertex="1" value="Đơn đã CANCEL_PENDING hoặc CANCELLED → trả kết quả hiện có, không tạo lượt hủy mới." style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=17;fontColor=#245B99;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="51" y="588" width="1406" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="44" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=12;fillColor=#E0F4EF;strokeColor=none;">
+          <mxGeometry x="36" y="641" width="1432" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="45" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#006E66;strokeColor=none;">
+          <mxGeometry x="36" y="641" width="5" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="46" parent="1" vertex="1" value="02    Trả phòng và ghi nhận hủy" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=17;fontColor=#006E66;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="51" y="641" width="1406" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="47" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#17384B;strokeWidth=2;endArrow=block;endFill=1;dashed=0;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="464" y="743" as="sourcePoint" />
+            <mxPoint x="752" y="743" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="25" value="DynamoDB" style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#2563A6;fillColor=#F1F6FC;fontSize=15;align=center;verticalAlign=middle;spacing=8;fontSize=13;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="1883.0" y="140" width="124" height="64" />
+        <mxCell id="48" parent="1" vertex="1" value="05   Ghi CANCEL_PENDING và lịch sử" style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=0;fontSize=17;fontColor=#17384B;fillColor=#F6F9FB;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="457.0" y="696" width="302" height="32" as="geometry" />
         </mxCell>
-        <mxCell id="26" value="" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#526579;labelBackgroundColor=#FFFFFF;strokeColor=#526579;strokeWidth=1.5;dashed=1;endArrow=none;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="1945.0" y="204" />
-            <mxPoint as="targetPoint" x="1945.0" y="1835" />
+        <mxCell id="49" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#17384B;strokeWidth=2;endArrow=block;endFill=1;dashed=0;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="464" y="809" as="sourcePoint" />
+            <mxPoint x="1040" y="809" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="27" value="Chọn hủy đơn" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#2563A6;labelBackgroundColor=#FFFFFF;strokeColor=#2563A6;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="70.0" y="620" />
-            <mxPoint as="targetPoint" x="257.5" y="620" />
+        <mxCell id="50" parent="1" vertex="1" value="06   PUT /internal/room-allocations/{id}/release" style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=0;fontSize=17;fontColor=#17384B;fillColor=#F6F9FB;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="562.0" y="762" width="380" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="51" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#17384B;strokeWidth=2;endArrow=block;endFill=1;dashed=0;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1040" y="875" as="sourcePoint" />
+            <mxPoint x="1328" y="875" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="28" value="PATCH /api/bookings/{id}/cancel" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#2563A6;labelBackgroundColor=#FFFFFF;strokeColor=#2563A6;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="257.5" y="666" />
-            <mxPoint as="targetPoint" x="445.0" y="666" />
+        <mxCell id="52" parent="1" vertex="1" value="07   Xóa các đêm đã giữ và cập nhật phân bổ" style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=0;fontSize=17;fontColor=#17384B;fillColor=#F6F9FB;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="1002.0" y="828" width="364" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="53" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#65429C;strokeWidth=2;endArrow=block;endFill=1;dashed=1;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1328" y="941" as="sourcePoint" />
+            <mxPoint x="1040" y="941" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="29" value="Chuyển tiếp + JWT" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#2563A6;labelBackgroundColor=#FFFFFF;strokeColor=#2563A6;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="445.0" y="712" />
-            <mxPoint as="targetPoint" x="632.5" y="712" />
+        <mxCell id="54" parent="1" vertex="1" value="08   Hoàn tất giao dịch" style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=0;fontSize=17;fontColor=#65429C;fillColor=#F6F9FB;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="1085.5" y="894" width="197" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="55" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#65429C;strokeWidth=2;endArrow=block;endFill=1;dashed=1;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1040" y="1007" as="sourcePoint" />
+            <mxPoint x="464" y="1007" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="30" value="Kiểm tra người đặt, trạng thái và hạn hủy" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#2563A6;labelBackgroundColor=#FFFFFF;strokeColor=#2563A6;strokeWidth=1.5;dashed=0;endArrow=none;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="632.5" y="758" />
-            <mxPoint as="targetPoint" x="677.5" y="758" />
+        <mxCell id="56" parent="1" vertex="1" value="09   RELEASED" style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=0;fontSize=17;fontColor=#65429C;fillColor=#F6F9FB;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="685.0" y="960" width="134" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="57" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=12;fillColor=#FBE8EC;strokeColor=none;">
+          <mxGeometry x="36" y="1024" width="1432" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="58" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#A03242;strokeColor=none;">
+          <mxGeometry x="36" y="1024" width="5" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="59" parent="1" vertex="1" value="Nếu Room tạm thời không phản hồi, giữ CANCEL_PENDING. Worker tiếp tục xử lý theo mã đơn." style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=17;fontColor=#A03242;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="51" y="1024" width="1406" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="60" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#17384B;strokeWidth=2;endArrow=block;endFill=1;dashed=0;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="464" y="1126" as="sourcePoint" />
+            <mxPoint x="752" y="1126" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="31" value="" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#2563A6;labelBackgroundColor=#FFFFFF;strokeColor=#2563A6;strokeWidth=1.5;dashed=0;endArrow=none;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="677.5" y="758" />
-            <mxPoint as="targetPoint" x="677.5" y="778" />
+        <mxCell id="61" parent="1" vertex="1" value="10   Ghi CANCELLED, lịch sử và Outbox BOOKING_CANCELLED" style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=0;fontSize=17;fontColor=#17384B;fillColor=#F6F9FB;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="362.5" y="1079" width="491" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="62" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#65429C;strokeWidth=2;endArrow=block;endFill=1;dashed=1;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="464" y="1192" as="sourcePoint" />
+            <mxPoint x="176" y="1192" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="32" value="" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#2563A6;labelBackgroundColor=#FFFFFF;strokeColor=#2563A6;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="677.5" y="778" />
-            <mxPoint as="targetPoint" x="632.5" y="778" />
+        <mxCell id="63" parent="1" vertex="1" value="11   Hiển thị kết quả hủy cho khách" style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=0;fontSize=17;fontColor=#65429C;fillColor=#F6F9FB;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="175.0" y="1145" width="290" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="64" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=12;fillColor=#E0F4EF;strokeColor=none;">
+          <mxGeometry x="36" y="1209" width="1432" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="65" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#006E66;strokeColor=none;">
+          <mxGeometry x="36" y="1209" width="5" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="66" parent="1" vertex="1" value="03    Sau khi hủy" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=17;fontColor=#006E66;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="51" y="1209" width="1406" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="67" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#17384B;strokeWidth=2;endArrow=block;endFill=1;dashed=0;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="464" y="1300" as="sourcePoint" />
+            <mxPoint x="464" y="1319" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="516" y="1300" />
+              <mxPoint x="516" y="1319" />
+            </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="33" value="Ghi CANCEL_PENDING có điều kiện" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#2563A6;labelBackgroundColor=#FFFFFF;strokeColor=#2563A6;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="632.5" y="825" />
-            <mxPoint as="targetPoint" x="820.0" y="825" />
+        <mxCell id="68" parent="1" vertex="1" value="12   Phát sự kiện qua Notification • xem sơ đồ 18" style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=0;fontSize=17;fontColor=#17384B;fillColor=#F6F9FB;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="268.0" y="1264" width="392" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="69" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#17384B;strokeWidth=2;endArrow=block;endFill=1;dashed=0;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="464" y="1377" as="sourcePoint" />
+            <mxPoint x="752" y="1377" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="34" value="PUT /internal/room-allocations/{bookingId}/release" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#2563A6;labelBackgroundColor=#FFFFFF;strokeColor=#2563A6;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="632.5" y="871" />
-            <mxPoint as="targetPoint" x="1007.5" y="871" />
+        <mxCell id="70" parent="1" vertex="1" value="13   Dọn giấy tờ sau 30 ngày kể từ lúc hủy" style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=0;fontSize=17;fontColor=#17384B;fillColor=#F6F9FB;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="437.5" y="1330" width="341" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="71" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#C9D9E2;strokeWidth=1;endArrow=none;endFill=1;dashed=0;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="36" y="1459" as="sourcePoint" />
+            <mxPoint x="1468" y="1459" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="35" value="Giải phóng nguyên tử toàn bộ nhóm" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#2563A6;labelBackgroundColor=#FFFFFF;strokeColor=#2563A6;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="1007.5" y="917" />
-            <mxPoint as="targetPoint" x="1195.0" y="917" />
-          </mxGeometry>
+        <mxCell id="72" parent="1" vertex="1" value="Nguồn: Booking Service   /   Luồng hủy, tác vụ phục hồi và chính sách lưu giấy tờ." style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="36" y="1465" width="1182" height="36" as="geometry" />
         </mxCell>
-        <mxCell id="36" value="OK" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#237A57;labelBackgroundColor=#FFFFFF;strokeColor=#237A57;strokeWidth=1.5;dashed=1;endArrow=open;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="1195.0" y="963" />
-            <mxPoint as="targetPoint" x="1007.5" y="963" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="37" value="RELEASED / đã release" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#237A57;labelBackgroundColor=#FFFFFF;strokeColor=#237A57;strokeWidth=1.5;dashed=1;endArrow=open;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="1007.5" y="1009" />
-            <mxPoint as="targetPoint" x="632.5" y="1009" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="38" value="CANCELLED + lịch sử + Outbox" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#2563A6;labelBackgroundColor=#FFFFFF;strokeColor=#2563A6;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="632.5" y="1055" />
-            <mxPoint as="targetPoint" x="820.0" y="1055" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="39" value="200 đã hủy / 202 đang giải phóng" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#237A57;labelBackgroundColor=#FFFFFF;strokeColor=#237A57;strokeWidth=1.5;dashed=1;endArrow=open;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="632.5" y="1101" />
-            <mxPoint as="targetPoint" x="445.0" y="1101" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="40" value="Đã hủy" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#237A57;labelBackgroundColor=#FFFFFF;strokeColor=#237A57;strokeWidth=1.5;dashed=1;endArrow=open;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="445.0" y="1147" />
-            <mxPoint as="targetPoint" x="257.5" y="1147" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="41" value="Hiển thị trạng thái" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#237A57;labelBackgroundColor=#FFFFFF;strokeColor=#237A57;strokeWidth=1.5;dashed=1;endArrow=open;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="257.5" y="1193" />
-            <mxPoint as="targetPoint" x="70.0" y="1193" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="42" value="Luồng bất đồng bộ sau commit" style="rounded=0;fillColor=#E8EEF5;strokeColor=#CBD5E1;fontSize=12;fontStyle=1;align=left;spacingLeft=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="30" y="1216" width="1955" height="28" />
-        </mxCell>
-        <mxCell id="43" value="Publish BOOKING_CANCELLED" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#A83E78;labelBackgroundColor=#FFFFFF;strokeColor=#A83E78;strokeWidth=1.5;dashed=0;endArrow=open;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="632.5" y="1274" />
-            <mxPoint as="targetPoint" x="1382.5" y="1274" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="44" value="Chuyển message" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#A83E78;labelBackgroundColor=#FFFFFF;strokeColor=#A83E78;strokeWidth=1.5;dashed=0;endArrow=open;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="1382.5" y="1320" />
-            <mxPoint as="targetPoint" x="1570.0" y="1320" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="45" value="ReceiveMessage" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#A83E78;labelBackgroundColor=#FFFFFF;strokeColor=#A83E78;strokeWidth=1.5;dashed=0;endArrow=open;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="1757.5" y="1366" />
-            <mxPoint as="targetPoint" x="1570.0" y="1366" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="46" value="Message" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#237A57;labelBackgroundColor=#FFFFFF;strokeColor=#237A57;strokeWidth=1.5;dashed=1;endArrow=open;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="1570.0" y="1412" />
-            <mxPoint as="targetPoint" x="1757.5" y="1412" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="47" value="Ghi notification + event + delivery PENDING nguyên tử nếu bật email" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#2563A6;labelBackgroundColor=#FFFFFF;strokeColor=#2563A6;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="1757.5" y="1458" />
-            <mxPoint as="targetPoint" x="1945.0" y="1458" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="48" value="OK / đã xử lý" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#237A57;labelBackgroundColor=#FFFFFF;strokeColor=#237A57;strokeWidth=1.5;dashed=1;endArrow=open;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="1945.0" y="1504" />
-            <mxPoint as="targetPoint" x="1757.5" y="1504" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="49" value="DeleteMessage" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#A83E78;labelBackgroundColor=#FFFFFF;strokeColor=#A83E78;strokeWidth=1.5;dashed=0;endArrow=open;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="1757.5" y="1550" />
-            <mxPoint as="targetPoint" x="1570.0" y="1550" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="50" value="Trả 404 nếu không thấy đơn hoặc khác chủ. Trả 409 nếu quá hạn hoặc trạng thái không cho hủy. Nếu Room lỗi hoặc mất phản hồi, giữ CANCEL_PENDING và retry cùng ID, kể cả qua hạn nếu lệnh hủy đã được nhận đúng hạn. Hủy lặp sau CANCELLED trả 200." style="shape=note;size=15;fillColor=#FFF8E6;strokeColor=#C89B41;fontSize=13;align=left;verticalAlign=middle;spacing=12;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="40" y="1890" width="1935" height="85" />
-        </mxCell>
-        <mxCell id="51" value="Chỉ phát BOOKING_CANCELLED sau commit. Notification chống xử lý trùng theo eventId và gửi SMTP riêng. Tính 30 ngày lưu ảnh từ lúc đơn chuyển CANCELLED." style="shape=note;size=15;fillColor=#FFF8E6;strokeColor=#C89B41;fontSize=13;align=left;verticalAlign=middle;spacing=12;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="40" y="2010" width="1935" height="110" />
-        </mxCell>
-        <mxCell id="view-header" value="Xem đơn · Danh sách và chi tiết của người đặt" style="rounded=0;fillColor=#E8EEF5;strokeColor=#CBD5E1;fontSize=12;fontStyle=1;align=left;spacingLeft=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="30" y="220" width="1955" height="28" />
-        </mxCell>
-        <mxCell id="view-api" value="GET /api/bookings hoặc /{id} + JWT" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#2563A6;labelBackgroundColor=#FFFFFF;strokeColor=#2563A6;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="257.5" y="280" />
-            <mxPoint as="targetPoint" x="445" y="280" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="view-forward" value="Chuyển tiếp tới Booking" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#2563A6;labelBackgroundColor=#FFFFFF;strokeColor=#2563A6;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="445" y="330" />
-            <mxPoint as="targetPoint" x="632.5" y="330" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="view-query" value="Tra đơn theo userId từ JWT" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#2563A6;labelBackgroundColor=#FFFFFF;strokeColor=#2563A6;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="632.5" y="380" />
-            <mxPoint as="targetPoint" x="820" y="380" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="view-result" value="Đơn thuộc người đặt / không thấy" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#237A57;labelBackgroundColor=#FFFFFF;strokeColor=#237A57;strokeWidth=1.5;dashed=1;endArrow=open;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="820" y="430" />
-            <mxPoint as="targetPoint" x="632.5" y="430" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="view-ok" value="200: trạng thái, hạn hủy, canCancel / 404" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#237A57;labelBackgroundColor=#FFFFFF;strokeColor=#237A57;strokeWidth=1.5;dashed=1;endArrow=open;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="632.5" y="480" />
-            <mxPoint as="targetPoint" x="445" y="480" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="view-ui" value="Hiển thị đơn và hạn hủy" style="edgeStyle=none;html=1;fontFamily=Arial;fontSize=12;fontColor=#237A57;labelBackgroundColor=#FFFFFF;strokeColor=#237A57;strokeWidth=1.5;dashed=1;endArrow=open;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="445" y="530" />
-            <mxPoint as="targetPoint" x="257.5" y="530" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="cancel-header" value="Hủy toàn bộ đơn · Giờ check-in 14:00 theo giờ địa phương khách sạn, được hủy đến đúng mốc 24 giờ trước" style="rounded=0;fillColor=#E8EEF5;strokeColor=#CBD5E1;fontSize=12;fontStyle=1;align=left;spacingLeft=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="30" y="570" width="1955" height="28" />
+        <mxCell id="73" parent="1" vertex="1" value="STAYVIET    /    10   •   23" style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=1;fontSize=14;fontColor=#006E66;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="1240" y="1465" width="230" height="36" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

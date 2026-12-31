@@ -1,65 +1,203 @@
-<?xml version='1.0' encoding='utf-8'?>
-<mxfile host="app.diagrams.net" version="24.7.17" compressed="false">
-  <diagram id="06-notification-data-model" name="06  |  NoSQL Data Model — Notification Service">
-    <mxGraphModel dx="1420" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1550" pageHeight="1600" math="0" shadow="0" background="#FFFFFF">
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram name="06  |  Thông báo và trạng thái gửi thư" id="06-notification-data-model">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1420" pageHeight="922" background="#F6F9FB" pageScale="1" tooltips="1" connect="1" arrows="1">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="2" value="06  |  NoSQL Data Model — Notification Service" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=29;fontColor=#17365D;fontStyle=1;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="35" y="22" width="1430" height="42" />
+        <mxCell id="2" parent="1" vertex="1" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#102D43;strokeColor=none;">
+          <mxGeometry x="0" y="0" width="1420" height="119" as="geometry" />
         </mxCell>
-        <mxCell id="3" value="DynamoDB Local khi phát triển • Amazon DynamoDB khi triển khai • Thiết kế theo access pattern" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;fontColor=#526579;fontStyle=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="35" y="68" width="1430" height="28" />
+        <mxCell id="3" parent="1" vertex="1" value="STAYVIET    /    MÔ HÌNH DỮ LIỆU   •   NOTIFICATION" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=15;fontColor=#7CE1CC;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="36" y="10" width="1145" height="25" as="geometry" />
         </mxCell>
-        <mxCell id="4" value="" style="fillColor=#CBD5E1;strokeColor=none;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="35" y="105" width="1430" height="3" />
+        <mxCell id="4" parent="1" vertex="1" value="Thông báo và trạng thái gửi thư" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=31;fontColor=#FFFFFF;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="34" y="34" width="1260" height="44" as="geometry" />
         </mxCell>
-        <mxCell id="5" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:12px&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background:#7950A3;color:white;padding:9px;font-size:15px;text-align:center&quot;&gt;&lt;b&gt;Notifications&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;PK notification_id&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;String&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;event_id&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;String&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;user_id&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;String&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;booking_id&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;String&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;title&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;String&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;message&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;String&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;type&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;String&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;is_read&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;Boolean&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;created_at&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;String (UTC ISO 8601)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;read_at&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;String, tùy chọn&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;strokeColor=#7950A3;fillColor=#FFFFFF;align=left;verticalAlign=top;spacing=0;overflow=fill;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="70" y="175" width="410" height="308" />
+        <mxCell id="5" parent="1" vertex="1" value="DynamoDB    /    Một bảng hotel-notifications, dùng cặp khóa chuỗi user và event." style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=17;fontColor=#D3E3EC;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="36" y="79" width="1325" height="28" as="geometry" />
         </mxCell>
-        <mxCell id="6" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:12px&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background:#7950A3;color:white;padding:9px;font-size:15px;text-align:center&quot;&gt;&lt;b&gt;ProcessedEvents&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;PK event_id&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;String&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;event_type&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;String&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;processed_at&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;String (UTC)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;expires_at&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;Number (epoch giây, TTL)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;strokeColor=#7950A3;fillColor=#FFFFFF;align=left;verticalAlign=top;spacing=0;overflow=fill;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="1020" y="175" width="410" height="146" />
+        <mxCell id="6" parent="1" vertex="1" value="06" style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=1;fontSize=42;fontColor=#7CE1CC;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="1285" y="19" width="110" height="66" as="geometry" />
         </mxCell>
-        <mxCell id="7" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:12px&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background:#2563A6;color:white;padding:9px;font-size:15px;text-align:center&quot;&gt;&lt;b&gt;GSI: UserNotificationsIndex&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;Partition Key&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;user_id (String)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;Sort Key&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;created_at (String)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;Projection&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;ALL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;strokeColor=#2563A6;fillColor=#FFFFFF;align=left;verticalAlign=top;spacing=0;overflow=fill;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="550" y="175" width="400" height="119" />
+        <mxCell id="7" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#65429C;">
+          <mxGeometry x="45" y="175" width="483" height="346" as="geometry" />
         </mxCell>
-        <mxCell id="8" value="Chỉ mục phụ" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=12;fontColor=#2563A6;labelBackgroundColor=#FFFFFF;strokeColor=#2563A6;strokeWidth=1.6;endArrow=block;endFill=1;dashed=1;" edge="1" parent="1" source="5" target="7">
-          <mxGeometry as="geometry" relative="1" />
+        <mxCell id="8" parent="7" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;fillColor=#65429C;strokeColor=none;">
+          <mxGeometry x="0.0" y="0.0" width="483" height="48" as="geometry" />
         </mxCell>
-        <mxCell id="9" value="Ghi nguyên tử bằng TransactWriteItems" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=12;fontColor=#7950A3;labelBackgroundColor=#FFFFFF;strokeColor=#7950A3;strokeWidth=1.6;endArrow=block;endFill=1;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" edge="1" parent="1" source="6" target="5">
-          <mxGeometry as="geometry" relative="1">
-            <Array as="points">
-              <mxPoint x="1225" y="520" />
-              <mxPoint x="275" y="520" />
-            </Array>
+        <mxCell id="9" parent="7" vertex="1" value="hotel-notifications" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=20;fontColor=#FFFFFF;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="12.0" y="0.0" width="460" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="7" vertex="1" value="PK  user" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=16;fontColor=#65429C;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="50.0" width="294.63" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="7" vertex="1" value="String" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="309.12" y="50.0" width="168.88" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="7" vertex="1" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#F6F9FB;strokeColor=none;">
+          <mxGeometry x="2.0" y="82.0" width="479" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="7" vertex="1" value="SK  event" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=16;fontColor=#17384B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="82.0" width="294.63" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="7" vertex="1" value="String" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="309.12" y="82.0" width="168.88" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="7" vertex="1" value="at" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=16;fontColor=#17384B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="114.0" width="294.63" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="7" vertex="1" value="String" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="309.12" y="114.0" width="168.88" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="7" vertex="1" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#F6F9FB;strokeColor=none;">
+          <mxGeometry x="2.0" y="146.0" width="479" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="18" parent="7" vertex="1" value="title" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=16;fontColor=#17384B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="146.0" width="294.63" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="19" parent="7" vertex="1" value="String ?" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="309.12" y="146.0" width="168.88" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="20" parent="7" vertex="1" value="message" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=16;fontColor=#17384B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="178.0" width="294.63" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="21" parent="7" vertex="1" value="String ?" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="309.12" y="178.0" width="168.88" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="22" parent="7" vertex="1" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#F6F9FB;strokeColor=none;">
+          <mxGeometry x="2.0" y="210.0" width="479" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="23" parent="7" vertex="1" value="sent" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=16;fontColor=#17384B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="210.0" width="294.63" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="24" parent="7" vertex="1" value="Boolean" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="309.12" y="210.0" width="168.88" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="25" parent="7" vertex="1" value="readAt" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=16;fontColor=#17384B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="242.0" width="294.63" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="26" parent="7" vertex="1" value="String ?" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="309.12" y="242.0" width="168.88" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="27" parent="7" vertex="1" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#F6F9FB;strokeColor=none;">
+          <mxGeometry x="2.0" y="274.0" width="479" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="28" parent="7" vertex="1" value="deliveryOwner" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=16;fontColor=#17384B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="274.0" width="294.63" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="29" parent="7" vertex="1" value="String ?" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="309.12" y="274.0" width="168.88" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="30" parent="7" vertex="1" value="deliveryLeaseUntil" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=16;fontColor=#17384B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="10.0" y="306.0" width="294.63" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="31" parent="7" vertex="1" value="Number ?" style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="309.12" y="306.0" width="168.88" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="32" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#FFFFFF;strokeColor=#245B99;">
+          <mxGeometry x="675" y="163" width="695" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="33" parent="32" vertex="1" value="Thông báo đặt phòng" style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=1;fontSize=18;fontColor=#245B99;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="6.0" y="20.0" width="683" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="34" parent="32" vertex="1" value="user = ID khách dạng chuỗi   •   event = eventId&#10;Lưu tiêu đề và nội dung để hiển thị trên web." style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=0;fontSize=16;fontColor=#17384B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="6.0" y="49.0" width="683" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="35" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#245B99;strokeWidth=2;endArrow=block;endFill=1;dashed=0;dashPattern=4 4;exitX=1;exitY=0.12427745664739884;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" source="7" target="32">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="528" y="218.0" as="sourcePoint" />
+            <mxPoint x="675" y="218.0" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="10" value="MẪU TRUY VẤN (ACCESS PATTERNS)" style="rounded=1;arcSize=6;strokeColor=#526579;strokeWidth=1.5;dashed=1;fillColor=#F8FAFC;verticalAlign=top;align=left;spacingTop=9;spacingLeft=12;fontStyle=1;fontSize=15;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="70" y="590" width="1360" height="240" />
+        <mxCell id="36" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#FFFFFF;strokeColor=#245B99;">
+          <mxGeometry x="675" y="308" width="695" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="11" value="&lt;b&gt;1. Danh sách thông báo&lt;/b&gt;&lt;br&gt;Query GSI theo user_id;&lt;br&gt;sắp xếp created_at giảm dần." style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#7950A3;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="95" y="655" width="300" height="125" />
+        <mxCell id="37" parent="36" vertex="1" value="Thư xác minh OTP" style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=1;fontSize=18;fontColor=#245B99;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="6.0" y="20.0" width="683" height="26" as="geometry" />
         </mxCell>
-        <mxCell id="12" value="&lt;b&gt;2. Chi tiết thông báo&lt;/b&gt;&lt;br&gt;GetItem(notification_id);&lt;br&gt;kiểm tra quyền sở hữu." style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#7950A3;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="425" y="655" width="300" height="125" />
+        <mxCell id="38" parent="36" vertex="1" value="user = otp   •   event = eventId&#10;Theo dõi việc gửi, không lưu mã OTP vào nội dung thông báo." style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=0;fontSize=16;fontColor=#17384B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="6.0" y="49.0" width="683" height="42" as="geometry" />
         </mxCell>
-        <mxCell id="13" value="&lt;b&gt;3. Đánh dấu đã đọc&lt;/b&gt;&lt;br&gt;UpdateItem có điều kiện&lt;br&gt;user_id đúng người dùng." style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#7950A3;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="755" y="655" width="300" height="125" />
+        <mxCell id="39" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#245B99;strokeWidth=2;endArrow=block;endFill=1;dashed=0;dashPattern=4 4;exitX=1;exitY=0.5433526011560693;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" source="7" target="36">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="528" y="363.0" as="sourcePoint" />
+            <mxPoint x="675" y="363.0" as="targetPoint" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="14" value="&lt;b&gt;4. Chống xử lý trùng&lt;/b&gt;&lt;br&gt;Conditional Put event_id;&lt;br&gt;ghi cùng transaction." style="rounded=1;arcSize=9;strokeWidth=1.5;strokeColor=#7950A3;fillColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="1085" y="655" width="300" height="125" />
+        <mxCell id="40" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#FFFFFF;strokeColor=#245B99;">
+          <mxGeometry x="675" y="453" width="695" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="15" value="Chỉ xóa message SQS sau khi ghi thành công hoặc xác định đã xử lý. TTL phải dài hơn cửa sổ retry/redrive dự kiến; TTL xóa bất đồng bộ. GSI đọc eventual consistency. Không dùng Foreign Key hay JOIN." style="shape=note;size=15;fillColor=#FFF8E6;strokeColor=#C89B41;fontSize=13;align=left;verticalAlign=middle;spacing=12;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="70" y="850" width="1360" height="65" />
+        <mxCell id="41" parent="40" vertex="1" value="Truy vấn và đánh dấu đã đọc" style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=1;fontSize=18;fontColor=#245B99;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="6.0" y="20.0" width="683" height="26" as="geometry" />
         </mxCell>
-        <mxCell id="16" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:12px&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background:#7950A3;color:white;padding:9px;font-size:15px;text-align:center&quot;&gt;&lt;b&gt;NotificationPreferences&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;PK user_id&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;String&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;email_enabled&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;Boolean&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;updated_at&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;String UTC&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;strokeColor=#7950A3;fillColor=#FFFFFF;align=left;verticalAlign=top;spacing=0;overflow=fill;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="60" y="975" width="420" height="119" />
+        <mxCell id="42" parent="40" vertex="1" value="Query theo user của phiên đăng nhập. PATCH theo event.&#10;Chỉ ghi readAt lần đầu nếu bản ghi đã tồn tại." style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=0;fontSize=16;fontColor=#17384B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="6.0" y="49.0" width="683" height="42" as="geometry" />
         </mxCell>
-        <mxCell id="17" value="&lt;table style=&quot;border-collapse:collapse;width:100%;font-size:12px&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;background:#7950A3;color:white;padding:9px;font-size:15px;text-align:center&quot;&gt;&lt;b&gt;NotificationDeliveries&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;PK delivery_id&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;String (event_id#EMAIL)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;event_id&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;String&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;user_id&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;String&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;recipient&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;String&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;channel&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;String&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;status&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;String&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;attempt_count&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;Number&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;next_retry_at&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;Number&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;provider_message_id&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;String, tùy chọn&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0;white-space:nowrap&quot;&gt;&lt;b&gt;updated_at&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:4px 7px;border-bottom:1px solid #e2e8f0&quot;&gt;String UTC&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;lease_until&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Number, tùy chọn&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;strokeColor=#7950A3;fillColor=#FFFFFF;align=left;verticalAlign=top;spacing=0;overflow=fill;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="530" y="975" width="500" height="335" />
+        <mxCell id="43" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#245B99;strokeWidth=2;endArrow=block;endFill=1;dashed=0;dashPattern=4 4;exitX=1;exitY=0.9624277456647399;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" source="7" target="40">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="528" y="508.0" as="sourcePoint" />
+            <mxPoint x="675" y="508.0" as="targetPoint" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="18" value="Booking: TransactWriteItems ghi notification, processed event và delivery PENDING cùng lúc; xóa message sau khi lưu. Worker claim theo lease; gửi JavaMailSender / SMTP TLS rồi SENT hoặc RETRY/FAILED. GSI status + next_retry_at. SENT = SMTP chấp nhận, không bảo đảm giao thư; có thể gửi trùng khi timeout. OTP/reset: queue riêng, payload mã hóa và hạn ngắn; không lưu mã/token/nội dung bí mật vào DynamoDB." style="shape=note;size=15;fillColor=#FFF8E6;strokeColor=#C89B41;fontSize=13;align=left;verticalAlign=middle;spacing=12;html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B4D;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="1080" y="975" width="400" height="350" />
+        <mxCell id="44" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=12;fillColor=#F0EBFB;strokeColor=none;">
+          <mxGeometry x="36" y="609" width="1348" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="45" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#65429C;strokeColor=none;">
+          <mxGeometry x="36" y="609" width="5" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="46" parent="1" vertex="1" value="Cơ chế gửi có điều kiện    /    PK là khóa phân vùng, SK là khóa sắp xếp. Mỗi sự kiện có một khóa cố định." style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=1;fontSize=17;fontColor=#65429C;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="51" y="609" width="1322" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="47" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#FFFFFF;strokeColor=#65429C;">
+          <mxGeometry x="45" y="685" width="408" height="127" as="geometry" />
+        </mxCell>
+        <mxCell id="48" parent="47" vertex="1" value="Nhận quyền gửi" style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=1;fontSize=18;fontColor=#65429C;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="6.0" y="28.5" width="396" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="49" parent="47" vertex="1" value="Kiểm tra sent và thời hạn giữ quyền.&#10;Ghi chủ sở hữu tạm thời." style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=0;fontSize=16;fontColor=#17384B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="6.0" y="57.5" width="396" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="50" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#FFFFFF;strokeColor=#65429C;">
+          <mxGeometry x="506" y="685" width="408" height="127" as="geometry" />
+        </mxCell>
+        <mxCell id="51" parent="50" vertex="1" value="Gửi qua SMTP" style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=1;fontSize=18;fontColor=#65429C;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="6.0" y="28.5" width="396" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="52" parent="50" vertex="1" value="Nếu lỗi, nhả quyền và để SQS thử lại.&#10;Không xóa message ngay khi nhận." style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=0;fontSize=16;fontColor=#17384B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="6.0" y="57.5" width="396" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="53" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#455F72;strokeWidth=2;endArrow=block;endFill=1;dashed=0;dashPattern=4 4;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" source="47" target="50">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="453" y="748.5" as="sourcePoint" />
+            <mxPoint x="506" y="748.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="54" parent="1" vertex="1" value="" style="rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#FFFFFF;strokeColor=#65429C;">
+          <mxGeometry x="967" y="685" width="408" height="127" as="geometry" />
+        </mxCell>
+        <mxCell id="55" parent="54" vertex="1" value="Ghi nhận kết quả" style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=1;fontSize=18;fontColor=#65429C;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="6.0" y="28.5" width="396" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="56" parent="54" vertex="1" value="Đúng chủ sở hữu mới ghi sent = true.&#10;Xóa thông tin giữ quyền và xác nhận SQS." style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=0;fontSize=16;fontColor=#17384B;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="6.0" y="57.5" width="396" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="57" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#455F72;strokeWidth=2;endArrow=block;endFill=1;dashed=0;dashPattern=4 4;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" source="50" target="54">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="914" y="748.5" as="sourcePoint" />
+            <mxPoint x="967" y="748.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="58" edge="1" parent="1" style="edgeStyle=none;rounded=0;strokeColor=#C9D9E2;strokeWidth=1;endArrow=none;endFill=1;dashed=0;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="36" y="871" as="sourcePoint" />
+            <mxPoint x="1384" y="871" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="59" parent="1" vertex="1" value="Nguồn: NotificationService và repository DynamoDB   •   Ví dụ đơn #4: user = 74, eventId trùng với Outbox." style="text;html=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=3;fontFamily=Segoe UI;fontStyle=0;fontSize=15;fontColor=#455F72;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="36" y="877" width="1098" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="60" parent="1" vertex="1" value="STAYVIET    /    06   •   23" style="text;html=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fontFamily=Segoe UI;fontStyle=1;fontSize=14;fontColor=#006E66;fillColor=none;strokeColor=none;whiteSpace=nowrap;">
+          <mxGeometry x="1156" y="877" width="230" height="36" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
