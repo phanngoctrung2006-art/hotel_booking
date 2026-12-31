@@ -43,7 +43,7 @@ final class ApiAuthenticationFilter extends OncePerRequestFilter {
     }
 
     private static boolean requiresUser(String path) {
-        return path.equals("/api/auth/staff") || path.startsWith("/api/auth/staff/")
+        return path.equals("/api/auth/password") || path.equals("/api/auth/staff") || path.startsWith("/api/auth/staff/")
             || path.startsWith("/api/rooms/admin/")
             || path.equals("/api/bookings") || path.startsWith("/api/bookings/")
             || path.equals("/api/notifications") || path.startsWith("/api/notifications/");
